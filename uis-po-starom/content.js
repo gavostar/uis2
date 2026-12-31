@@ -15,7 +15,7 @@
   const EMBED = window.self !== window.top;
   const OFF_KEY = 'uis-po-starom:off';
   const S = '/auth/student/';
-  const PUBLIC = location.pathname === '/'; // úvodná stránka UIS pred prihlásením
+  const PUBLIC = location.pathname === '/' && !EMBED; // úvodná stránka UIS pred prihlásením
 
   const INSTAGRAM = 'double_g.__'; // odkaz v ozname na domovskej stránke
 
@@ -31,7 +31,8 @@
    * a pridávame ju do odkazov. Stránky, ktoré kreslíme sami, čítame vždy po slovensky a prekladáme. */
   const LANG_KEY = 'uis2:lang';
   const picked = store.get(LANG_KEY);
-  const LANG = ['sk', 'en', 'cz'].includes(picked) ? picked : ({ cs: 'cz', en: 'en' }[root.lang] || 'sk');
+  // Úvodná stránka má texty priamo z UIS, preto sa tam riadime jazykom, v ktorom prišla.
+  const LANG = !PUBLIC && ['sk', 'en', 'cz'].includes(picked) ? picked : ({ cs: 'cz', en: 'en' }[root.lang] || 'sk');
   const DICT = globalThis.UIS2_DICT || {};
   const names = {}; // slovenský názov predmetu → anglický
   function t(s, vars) {
@@ -1296,7 +1297,7 @@
 
   // Anglické názvy predmetov: raz za reláciu porovnáme slovenský a anglický e-index.
   async function loadNames() {
-    if (LANG !== 'en' || EMBED) return;
+    if (LANG !== 'en' || EMBED || PUBLIC) return;
     const key = 'uis2:nazvy';
     try {
       const saved = sessionStorage.getItem(key);
@@ -1335,7 +1336,7 @@
   // Názov a ikonka karty prehliadača.
   let pageTitle = '';
   function brandTab() {
-    if (EMBED || !document.head || !$('.user-info')) return;
+    if (EMBED || !document.head || !(PUBLIC || $('.user-info'))) return;
     pageTitle = document.title;
     document.title = 'UIS 2';
     $$('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="mask-icon"], link[rel="manifest"]').forEach((l) => l.remove());
@@ -1345,36 +1346,90 @@
       h('link', { rel: 'apple-touch-icon', href: globalThis.UIS2_ICON }));
   }
 
-  // Pred prihlásením UIS nemeníme, len dáme vedieť, že UIS 2 je zapnuté.
+  // Prihlasovaciu stránku nemeníme, len dáme vedieť, že UIS 2 je zapnuté.
   function hello() {
     const place = $('#stranka');
     if (!place || $('.po-hello')) return;
     const en = root.lang === 'en';
     place.before(h('div', { class: 'po-hello' },
-      h('p', {}, h('strong', {}, en ? 'UIS 2 is on.' : 'UIS 2 je zapnuté.'), en ? ' You will see the new look after you log in.' : ' Nový vzhľad uvidíš po prihlásení.'),
-      PUBLIC ? h('a', { href: '/auth/' }, en ? 'Log in' : 'Prihlásiť sa') : null));
+      h('p', {}, h('strong', {}, en ? 'UIS 2 is on.' : 'UIS 2 je zapnuté.'), en ? ' You will see the new look after you log in.' : ' Nový vzhľad uvidíš po prihlásení.')));
+  }
+
+  /* ---------- úvodná stránka is.euba.sk ----------
+   * Oznamy, nadpisy aj odkazy čítame z pôvodnej stránky, nič nie je napevno. */
+  function buildPublic() {
+    const main = $('#stranka main');
+    const groups = $$('.sekce-nadpis', main).map((n) => ({
+      title: txt(n),
+      links: $$('a[href]', n.closest('td')).map((a) => ({ text: txt(a), href: a.href, main: !!$('b', a) })),
+    })).filter((g) => g.links.length);
+    const isLogin = (l) => new URL(l.href).pathname === '/auth/';
+    const account = groups.find((g) => g.links.some(isLogin));
+    if (!account) return; // stránka vyzerá inak, než poznáme, necháme ju pôvodnú
+    const login = account.links.find(isLogin);
+    const rest = groups.filter((g) => g !== account);
+
+    // Všetko mimo tabuľky s odkazmi je oznam školy.
+    const news = [...main.children].filter((n) => !$('.sekce-nadpis', n) && txt(n) && !/^(SCRIPT|STYLE)$/.test(n.nodeName));
+    const pickLang = (code) => { store.set(LANG_KEY, code); location.assign(`/?lang=${code}`); };
+    const GLYPHS = ['edit-property', 'pen', 'folder-info', 'book', 'is4u', 'apps', 'info', 'info'];
+    const glyph = (g) => {
+      const id = $$('.sekce-nadpis', main).find((n) => txt(n) === g.title)?.closest('tr').querySelector('[data-sysid]')?.dataset.sysid;
+      return GLYPHS[GLYPHS.findIndex((x, i) => i % 2 === 0 && x === id) + 1] || 'folder';
+    };
+
+    const flip = h('button', {
+      class: 'po-btn po-flip', type: 'button',
+      onclick: () => { flip.textContent = t(root.classList.toggle('po-original') ? 'Nové zobrazenie' : 'Pôvodná stránka'); },
+    }, 'Pôvodná stránka');
+    const view = h('div', { class: 'po-view po-public-view' },
+      h('section', { class: 'po-login' },
+        h('div', {},
+          h('h2', {}, 'Vitaj v UIS'),
+          h('p', {}, 'Skúšky, rozvrh, predmety aj známky nájdeš po prihlásení.')),
+        h('a', { class: 'po-login-btn', href: picked ? setLang(login.href, picked) : login.href }, icon('person'), h('span', {}, 'Prihlásiť sa do UIS')),
+        h('ul', { class: 'po-login-more' }, account.links.filter((l) => l !== login).map((l) => h('li', {}, h('a', { href: l.href }, l.text))))),
+      news.map((n) => {
+        const img = $('img', n);
+        return h('div', { class: 'po-alert po-info po-news' }, img ? h('img', { src: img.src, alt: '' }) : null, h('p', {}, txt(n)));
+      }),
+      h('div', { class: 'po-groups' }, rest.map((g) => h('section', { class: 'po-group' },
+        h('h2', {}, icon(glyph(g)), h('span', {}, g.title)),
+        h('ul', {}, g.links.map((l) => h('li', {}, h('a', { class: l.main ? 'po-strong' : '', href: l.href }, l.text))))))));
+
+    const holder = $('#stranka');
+    holder.prepend(h('div', { class: 'po-pagehead' }, h('h1', {}, pageTitle || 'UIS'), flip), view);
+    document.body.prepend(h('header', { class: 'po-top' },
+      h('a', { class: 'po-logo', href: `/?lang=${LANG}` }, 'UIS2', h('small', {}, 'EUBA')),
+      h('span', { class: 'po-grow' }),
+      h('div', { class: 'po-langs', role: 'group', 'aria-label': 'Jazyk' }, [['SK', 'sk', 'Slovenčina'], ['EN', 'en', 'English'], ['CZ', 'cz', 'Čeština']].map(([l, c, full]) => h('button', {
+        type: 'button', title: full, 'aria-label': full, 'aria-pressed': String(c === LANG), onclick: () => pickLang(c),
+      }, l))),
+      menuButton([['Vypnúť nový vzhľad', () => { store.set(OFF_KEY, '1'); location.reload(); }]], 'Ďalšie možnosti')));
+    document.addEventListener('click', () => openMenu?.());
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenu?.(); });
+    $('#automatic-go-to-container')?.remove();
+    root.classList.add('po-on', 'po-public', 'po-has-view');
   }
 
   async function start() {
-    if (PUBLIC) { hello(); return; }
+    if (PUBLIC && picked && picked !== LANG && !here.lang) { location.replace(`/?lang=${picked}`); return; }
     brandTab();
     if (wrongLang()) return;
     await loadNames();
     carryLang();
-    try { build(); } catch (e) {
+    try { PUBLIC ? buildPublic() : build(); } catch (e) {
       console.error('[UIS2]', e);
-      root.classList.remove('po-on', 'po-has-view', 'po-embed');
+      root.classList.remove('po-on', 'po-has-view', 'po-embed', 'po-public');
       $$('.po-top,.po-nav,.po-shade,.po-view,.po-pagehead,.po-crumbs').forEach((n) => n.remove());
     } finally {
       root.classList.remove('po-loading');
     }
   }
 
-  if (PUBLIC && (EMBED || store.get(OFF_KEY))) return;
-
   if (store.get(OFF_KEY)) {
     if (EMBED) return;
-    const add = () => $('.user-info') && document.body.append(h('button', {
+    const add = () => (PUBLIC || $('.user-info')) && document.body.append(h('button', {
       class: 'po-reenable', type: 'button', onclick: () => { store.set(OFF_KEY, null); location.reload(); },
     }, 'Zapnúť nový vzhľad'));
     document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', add) : add();
@@ -1382,7 +1437,7 @@
   }
 
   if (document.readyState === 'loading') {
-    if (!PUBLIC) root.classList.add('po-loading');
+    root.classList.add('po-loading');
     if (EMBED) root.classList.add('po-frame');
     setTimeout(() => root.classList.remove('po-loading'), 3000); // poistka
     document.addEventListener('DOMContentLoaded', start);

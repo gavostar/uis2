@@ -188,4 +188,9 @@ globalThis.UIS2_DICT = {
   'Zatiaľ tu nič nie je.': ['Nothing here yet.', 'Zatím tu nic není.'],
   'Nevyplnené položky sú skryté ({n}).': ['Empty items are hidden ({n}).', 'Nevyplněné položky jsou skryté ({n}).'],
   'Aspoň 3 znaky': ['At least 3 characters', 'Alespoň 3 znaky'],
+
+  // úvodná stránka
+  'Prihlásiť sa do UIS': ['Log in to UIS', 'Přihlásit se do UIS'],
+  'Vitaj v UIS': ['Welcome to UIS', 'Vítej v UIS'],
+  'Skúšky, rozvrh, predmety aj známky nájdeš po prihlásení.': ['Log in to see your exams, timetable, courses and grades.', 'Zkoušky, rozvrh, předměty i známky najdeš po přihlášení.'],
 };

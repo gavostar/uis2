@@ -374,7 +374,7 @@ Potvrď tlačidlom **Install**.
 
 <a href="https://is.euba.sk/auth/"><img src="img/btn-uis.png" height="46" alt="Otvoriť UIS"></a>
 
-**Prihlás sa** v Safari. Nový vzhľad sa ukáže až po prihlásení.
+Nový vzhľad uvidíš hneď na úvodnej stránke. Prihlás sa v Safari ako vždy.
 
 <br>
 </details>
@@ -439,8 +439,8 @@ UIS otváraj vo Firefoxe.
 <summary><b>Všetko mám, ale UIS vyzerá po starom</b></summary>
 <br>
 
-- **Prihlás sa.** Nový vzhľad je až po prihlásení, úvodná stránka UIS zostáva pôvodná.
 - Obnov stránku UIS.
+- Prihlasovacia stránka s menom a heslom zostáva pôvodná, to je v poriadku. Ostatné stránky vyzerajú po novom.
 - Vpravo dole v UIS môže byť tlačidlo **Zapnúť nový vzhľad**, klikni naň.
 - Na počítači skontroluj, či je UIS2 medzi rozšíreniami zapnuté a či si nezmazal/a jeho priečinok.
 - Na iPhone otvor is.euba.sk, ťukni na ikonku pri adrese a na **Userscripts**. V zozname má byť **UIS 2**. Ak tam nie je, zopakuj krok 5.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         UIS 2
 // @namespace    https://github.com/gavostar/uis2
-// @version      0.4.1
+// @version      0.5.0
 // @description  Prehľadný vzhľad pre UIS Ekonomickej univerzity v Bratislave. Neoficiálne, zadarmo.
 // @author       double_g.__
 // @homepageURL  https://github.com/gavostar/uis2
@@ -418,7 +418,42 @@ html.po-on main table.po-mail > tbody > tr > td { vertical-align: top; }
 /* ---------- oznam pred prihlásením ---------- */
 .po-hello { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; box-sizing: border-box; max-width: 100vw; margin: 0; padding: 14px 18px; background: #0069cb; color: #fff; font: 16px/1.4 Roboto, -apple-system, "Segoe UI", Arial, sans-serif; }
 .po-hello p { flex: 1 1 220px; margin: 0; color: #fff; }
-.po-hello a, .po-hello a:hover { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 6px; background: #ffa600; color: #1d1600; font-weight: 700; text-decoration: none; }
+
+/* ---------- úvodná stránka is.euba.sk ---------- */
+html.po-on.po-public:not(.po-embed) #stranka { padding: calc(var(--top) + 24px) 28px 48px; }
+html.po-public #stranka main { box-sizing: border-box; max-width: 1120px; margin: 0 auto; overflow-x: auto; }
+.po-langs { display: flex; gap: 2px; }
+html.po-on .po-langs button, html.po-on .po-langs button:is(:hover, :focus, :active) { min-width: 40px; min-height: 36px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #fff; font: 600 14px/1 Roboto, Arial, sans-serif; cursor: pointer; }
+html.po-on .po-langs button:hover { background: rgb(0 0 0 / .14); }
+html.po-on .po-langs button[aria-pressed="true"] { background: #fff; color: var(--blue-d); }
+html.po-on .po-langs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.po-login { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 28px; margin-bottom: 16px; padding: 28px; border-radius: 10px; background: var(--blue); color: #fff; }
+.po-login h2 { font-size: 28px; line-height: 1.2; font-weight: 700; color: #fff; }
+.po-login p { margin-top: 6px; font-size: 16px; color: #fff; }
+.po-login .po-login-btn, .po-login .po-login-btn:hover { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 30px; border-radius: 8px; background: #ffa600; color: #1d1600; font-size: 18px; font-weight: 700; text-decoration: none; }
+.po-login .po-login-btn:hover { background: #ffb833; }
+.po-login a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.po-login-more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 24px; list-style: none; }
+.po-login-more a { display: inline-block; padding: 4px 0; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.po-news { display: flex; align-items: center; gap: 16px; }
+.po-news img { width: 52px; height: 52px; flex: none; object-fit: contain; }
+.po-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.po-group { padding: 18px 20px 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 3px rgb(0 0 0 / .1); }
+.po-group h2 { display: flex; align-items: center; gap: 11px; margin-bottom: 8px; font-size: 18px; font-weight: 700; color: var(--ink); }
+.po-group h2 .po-i { color: var(--blue); }
+.po-group ul { list-style: none; }
+.po-group li { border-top: 1px solid var(--line); }
+.po-group li a { display: flex; align-items: center; min-height: 44px; padding: 8px 0; overflow-wrap: anywhere; }
+.po-group .po-strong { font-weight: 600; }
+@media (max-width: 900px) {
+  html.po-on.po-public:not(.po-embed) #stranka { padding: calc(var(--top) + 16px) 14px 40px; }
+  .po-login { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
+  .po-login h2 { font-size: 24px; }
+  .po-login-more { flex-direction: column; }
+  .po-login-more a { min-height: 40px; padding: 8px 0; }
+  .po-groups { grid-template-columns: minmax(0, 1fr); }
+  html.po-on .po-langs button { min-width: 44px; min-height: 44px; }
+}
 `;
 
 const run = () => {
@@ -620,6 +655,11 @@ globalThis.UIS2_DICT = {
   'Zatiaľ tu nič nie je.': ['Nothing here yet.', 'Zatím tu nic není.'],
   'Nevyplnené položky sú skryté ({n}).': ['Empty items are hidden ({n}).', 'Nevyplněné položky jsou skryté ({n}).'],
   'Aspoň 3 znaky': ['At least 3 characters', 'Alespoň 3 znaky'],
+
+  // úvodná stránka
+  'Prihlásiť sa do UIS': ['Log in to UIS', 'Přihlásit se do UIS'],
+  'Vitaj v UIS': ['Welcome to UIS', 'Vítej v UIS'],
+  'Skúšky, rozvrh, predmety aj známky nájdeš po prihlásení.': ['Log in to see your exams, timetable, courses and grades.', 'Zkoušky, rozvrh, předměty i známky najdeš po přihlášení.'],
 };
 
 /* UIS2 – rozloženie UIS podľa AiS2.
@@ -639,7 +679,7 @@ globalThis.UIS2_DICT = {
   const EMBED = window.self !== window.top;
   const OFF_KEY = 'uis-po-starom:off';
   const S = '/auth/student/';
-  const PUBLIC = location.pathname === '/'; // úvodná stránka UIS pred prihlásením
+  const PUBLIC = location.pathname === '/' && !EMBED; // úvodná stránka UIS pred prihlásením
 
   const INSTAGRAM = 'double_g.__'; // odkaz v ozname na domovskej stránke
 
@@ -655,7 +695,8 @@ globalThis.UIS2_DICT = {
    * a pridávame ju do odkazov. Stránky, ktoré kreslíme sami, čítame vždy po slovensky a prekladáme. */
   const LANG_KEY = 'uis2:lang';
   const picked = store.get(LANG_KEY);
-  const LANG = ['sk', 'en', 'cz'].includes(picked) ? picked : ({ cs: 'cz', en: 'en' }[root.lang] || 'sk');
+  // Úvodná stránka má texty priamo z UIS, preto sa tam riadime jazykom, v ktorom prišla.
+  const LANG = !PUBLIC && ['sk', 'en', 'cz'].includes(picked) ? picked : ({ cs: 'cz', en: 'en' }[root.lang] || 'sk');
   const DICT = globalThis.UIS2_DICT || {};
   const names = {}; // slovenský názov predmetu → anglický
   function t(s, vars) {
@@ -1920,7 +1961,7 @@ globalThis.UIS2_DICT = {
 
   // Anglické názvy predmetov: raz za reláciu porovnáme slovenský a anglický e-index.
   async function loadNames() {
-    if (LANG !== 'en' || EMBED) return;
+    if (LANG !== 'en' || EMBED || PUBLIC) return;
     const key = 'uis2:nazvy';
     try {
       const saved = sessionStorage.getItem(key);
@@ -1959,7 +2000,7 @@ globalThis.UIS2_DICT = {
   // Názov a ikonka karty prehliadača.
   let pageTitle = '';
   function brandTab() {
-    if (EMBED || !document.head || !$('.user-info')) return;
+    if (EMBED || !document.head || !(PUBLIC || $('.user-info'))) return;
     pageTitle = document.title;
     document.title = 'UIS 2';
     $$('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="mask-icon"], link[rel="manifest"]').forEach((l) => l.remove());
@@ -1969,36 +2010,90 @@ globalThis.UIS2_DICT = {
       h('link', { rel: 'apple-touch-icon', href: globalThis.UIS2_ICON }));
   }
 
-  // Pred prihlásením UIS nemeníme, len dáme vedieť, že UIS 2 je zapnuté.
+  // Prihlasovaciu stránku nemeníme, len dáme vedieť, že UIS 2 je zapnuté.
   function hello() {
     const place = $('#stranka');
     if (!place || $('.po-hello')) return;
     const en = root.lang === 'en';
     place.before(h('div', { class: 'po-hello' },
-      h('p', {}, h('strong', {}, en ? 'UIS 2 is on.' : 'UIS 2 je zapnuté.'), en ? ' You will see the new look after you log in.' : ' Nový vzhľad uvidíš po prihlásení.'),
-      PUBLIC ? h('a', { href: '/auth/' }, en ? 'Log in' : 'Prihlásiť sa') : null));
+      h('p', {}, h('strong', {}, en ? 'UIS 2 is on.' : 'UIS 2 je zapnuté.'), en ? ' You will see the new look after you log in.' : ' Nový vzhľad uvidíš po prihlásení.')));
+  }
+
+  /* ---------- úvodná stránka is.euba.sk ----------
+   * Oznamy, nadpisy aj odkazy čítame z pôvodnej stránky, nič nie je napevno. */
+  function buildPublic() {
+    const main = $('#stranka main');
+    const groups = $$('.sekce-nadpis', main).map((n) => ({
+      title: txt(n),
+      links: $$('a[href]', n.closest('td')).map((a) => ({ text: txt(a), href: a.href, main: !!$('b', a) })),
+    })).filter((g) => g.links.length);
+    const isLogin = (l) => new URL(l.href).pathname === '/auth/';
+    const account = groups.find((g) => g.links.some(isLogin));
+    if (!account) return; // stránka vyzerá inak, než poznáme, necháme ju pôvodnú
+    const login = account.links.find(isLogin);
+    const rest = groups.filter((g) => g !== account);
+
+    // Všetko mimo tabuľky s odkazmi je oznam školy.
+    const news = [...main.children].filter((n) => !$('.sekce-nadpis', n) && txt(n) && !/^(SCRIPT|STYLE)$/.test(n.nodeName));
+    const pickLang = (code) => { store.set(LANG_KEY, code); location.assign(`/?lang=${code}`); };
+    const GLYPHS = ['edit-property', 'pen', 'folder-info', 'book', 'is4u', 'apps', 'info', 'info'];
+    const glyph = (g) => {
+      const id = $$('.sekce-nadpis', main).find((n) => txt(n) === g.title)?.closest('tr').querySelector('[data-sysid]')?.dataset.sysid;
+      return GLYPHS[GLYPHS.findIndex((x, i) => i % 2 === 0 && x === id) + 1] || 'folder';
+    };
+
+    const flip = h('button', {
+      class: 'po-btn po-flip', type: 'button',
+      onclick: () => { flip.textContent = t(root.classList.toggle('po-original') ? 'Nové zobrazenie' : 'Pôvodná stránka'); },
+    }, 'Pôvodná stránka');
+    const view = h('div', { class: 'po-view po-public-view' },
+      h('section', { class: 'po-login' },
+        h('div', {},
+          h('h2', {}, 'Vitaj v UIS'),
+          h('p', {}, 'Skúšky, rozvrh, predmety aj známky nájdeš po prihlásení.')),
+        h('a', { class: 'po-login-btn', href: picked ? setLang(login.href, picked) : login.href }, icon('person'), h('span', {}, 'Prihlásiť sa do UIS')),
+        h('ul', { class: 'po-login-more' }, account.links.filter((l) => l !== login).map((l) => h('li', {}, h('a', { href: l.href }, l.text))))),
+      news.map((n) => {
+        const img = $('img', n);
+        return h('div', { class: 'po-alert po-info po-news' }, img ? h('img', { src: img.src, alt: '' }) : null, h('p', {}, txt(n)));
+      }),
+      h('div', { class: 'po-groups' }, rest.map((g) => h('section', { class: 'po-group' },
+        h('h2', {}, icon(glyph(g)), h('span', {}, g.title)),
+        h('ul', {}, g.links.map((l) => h('li', {}, h('a', { class: l.main ? 'po-strong' : '', href: l.href }, l.text))))))));
+
+    const holder = $('#stranka');
+    holder.prepend(h('div', { class: 'po-pagehead' }, h('h1', {}, pageTitle || 'UIS'), flip), view);
+    document.body.prepend(h('header', { class: 'po-top' },
+      h('a', { class: 'po-logo', href: `/?lang=${LANG}` }, 'UIS2', h('small', {}, 'EUBA')),
+      h('span', { class: 'po-grow' }),
+      h('div', { class: 'po-langs', role: 'group', 'aria-label': 'Jazyk' }, [['SK', 'sk', 'Slovenčina'], ['EN', 'en', 'English'], ['CZ', 'cz', 'Čeština']].map(([l, c, full]) => h('button', {
+        type: 'button', title: full, 'aria-label': full, 'aria-pressed': String(c === LANG), onclick: () => pickLang(c),
+      }, l))),
+      menuButton([['Vypnúť nový vzhľad', () => { store.set(OFF_KEY, '1'); location.reload(); }]], 'Ďalšie možnosti')));
+    document.addEventListener('click', () => openMenu?.());
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenu?.(); });
+    $('#automatic-go-to-container')?.remove();
+    root.classList.add('po-on', 'po-public', 'po-has-view');
   }
 
   async function start() {
-    if (PUBLIC) { hello(); return; }
+    if (PUBLIC && picked && picked !== LANG && !here.lang) { location.replace(`/?lang=${picked}`); return; }
     brandTab();
     if (wrongLang()) return;
     await loadNames();
     carryLang();
-    try { build(); } catch (e) {
+    try { PUBLIC ? buildPublic() : build(); } catch (e) {
       console.error('[UIS2]', e);
-      root.classList.remove('po-on', 'po-has-view', 'po-embed');
+      root.classList.remove('po-on', 'po-has-view', 'po-embed', 'po-public');
       $$('.po-top,.po-nav,.po-shade,.po-view,.po-pagehead,.po-crumbs').forEach((n) => n.remove());
     } finally {
       root.classList.remove('po-loading');
     }
   }
 
-  if (PUBLIC && (EMBED || store.get(OFF_KEY))) return;
-
   if (store.get(OFF_KEY)) {
     if (EMBED) return;
-    const add = () => $('.user-info') && document.body.append(h('button', {
+    const add = () => (PUBLIC || $('.user-info')) && document.body.append(h('button', {
       class: 'po-reenable', type: 'button', onclick: () => { store.set(OFF_KEY, null); location.reload(); },
     }, 'Zapnúť nový vzhľad'));
     document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', add) : add();
@@ -2006,7 +2101,7 @@ globalThis.UIS2_DICT = {
   }
 
   if (document.readyState === 'loading') {
-    if (!PUBLIC) root.classList.add('po-loading');
+    root.classList.add('po-loading');
     if (EMBED) root.classList.add('po-frame');
     setTimeout(() => root.classList.remove('po-loading'), 3000); // poistka
     document.addEventListener('DOMContentLoaded', start);
