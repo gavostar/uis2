@@ -416,6 +416,14 @@ UIS otváraj vo Firefoxe.
 <br>
 </details>
 
+## Čo UIS 2 vie
+
+- **Najbližšia skúška a dnešný rozvrh** hneď na úvod.
+- **Skúšky** rozdelené na moje, voľné a nedostupné, s počtom voľných miest.
+- **Hľadanie** v celom UIS cez lupu hore.
+- **Export** rozvrhu a skúšok do kalendára.
+- **Tmavý vzhľad** a jazyky SK, EN, CZ, nájdeš ich pod tromi bodkami vpravo hore.
+
 ## Ako to vyzerá
 
 <picture><img src="img/rozvrh.png" alt="Rozvrh na počítači"></picture>
