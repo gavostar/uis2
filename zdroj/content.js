@@ -1149,34 +1149,31 @@
   }
 
   /* ---------- nová verzia ----------
-   * Pri každom načítaní domovskej stránky sa pozrieme na číslo verzie na GitHube. Nič sa tam neposiela.
-   * Upozornenie svieti, kým si človek UIS 2 neaktualizuje. Ukážka: is.euba.sk/auth/#aktualizacia
-   * Tampermonkey sa aktualizuje sám, tam sa nepýtame. */
-  const REPO = 'gavostar/uis2';
-  const VERSION = typeof UIS2_VERSION === 'string' ? UIS2_VERSION : globalThis.chrome?.runtime?.getManifest?.().version;
+   * UIS 2 sa aktualizuje samo (stahovac.js, spustac.js), tu sa len oznámi, čo sa zmenilo.
+   * Ukážka: is.euba.sk/auth/#aktualizacia */
+  const PAGES = 'https://github.com/gavostar/uis2/blob/main/';
   const newer = (a, b) => {
     const [x, y] = [a, b].map((v) => v.split('.').map(Number));
     const i = [0, 1, 2].find((n) => (x[n] || 0) !== (y[n] || 0));
     return i !== undefined && (x[i] || 0) > (y[i] || 0);
   };
   function updateBox() {
+    const RUNS = 'uis2:bezi';
     const slot = h('div', { class: 'po-update-slot' });
-    const show = (v) => slot.replaceChildren(h('div', { class: 'po-alert po-notice po-update', role: 'status' },
-      h('div', {}, h('strong', {}, 'Je tu nová verzia UIS 2'),
-        h('p', {}, `${t('Máš verziu {a}, najnovšia je {b}.', { a: VERSION, b: v })} `,
-          h('a', { href: `https://github.com/${REPO}/blob/main/AKTUALIZACIA.md`, target: '_blank', rel: 'noopener noreferrer' }, 'Ako aktualizovať')))));
-    if (!VERSION) return slot;
-    const preview = () => { if (location.hash === '#aktualizacia') show(VERSION.replace(/\d+$/, (n) => Number(n) + 1)); };
+    const show = (title, page, label, done) => slot.replaceChildren(h('div', { class: 'po-alert po-notice po-update', role: 'status' },
+      h('div', {}, h('strong', {}, title),
+        h('p', {}, h('a', { href: PAGES + page, target: '_blank', rel: 'noopener noreferrer', onclick: done }, label))),
+      done ? h('button', { class: 'po-iconbtn', type: 'button', title: 'Zavrieť', 'aria-label': 'Zavrieť', onclick: done }, icon('close')) : null));
+    const updated = () => show(t('UIS 2 bol aktualizovaný na verziu {v}', { v: UIS2_VERSION }), `NOVINKY.md#verzia-${UIS2_VERSION.replace(/\./g, '')}`, 'Čo sa zmenilo',
+      () => { store.set(RUNS, UIS2_VERSION); setTimeout(() => slot.replaceChildren()); });
+    const preview = () => { if (location.hash === '#aktualizacia') updated(); };
     addEventListener('hashchange', preview);
+    // Verzie do 1.4 si bežiacu verziu nepamätali, spozná sa to podľa ich záznamov.
+    const before = store.get(RUNS) || (store.get('uis2:oslavy') || /^1\.[0-4]\./.test((store.get('uis2:verzia') || '').split('|').pop()) ? '1.4.4' : '');
+    if (globalThis.UIS2_RUCNE) show('Je tu nová verzia UIS 2', 'AKTUALIZACIA.md', 'Ako aktualizovať');
+    else if (!before) store.set(RUNS, UIS2_VERSION);
+    else if (newer(UIS2_VERSION, before)) updated();
     preview();
-    if (slot.firstChild || (typeof GM_info !== 'undefined' && GM_info?.scriptHandler === 'Tampermonkey')) return slot;
-    const check = (v) => { if (/^\d+(\.\d+)+$/.test(v || '') && newer(v, VERSION)) show(v); else slot.replaceChildren(); };
-    // Posledné známe číslo sa ukáže hneď a zostane aj vtedy, keď GitHub neodpovie.
-    check((store.get('uis2:verzia') || '').split('|').pop());
-    fetch(`https://raw.githubusercontent.com/${REPO}/main/stiahnut/uis2.meta.js`, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache' })
-      .then((r) => (r.ok ? r.text() : ''))
-      .then((s) => { const v = /@version\s+([\d.]+)/.exec(s)?.[1]; if (v) { store.set('uis2:verzia', v); check(v); } })
-      .catch(() => { /* bez internetu sa nič nedeje */ });
     return slot;
   }
 

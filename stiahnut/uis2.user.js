@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         UIS 2
 // @namespace    https://github.com/gavostar/uis2
-// @version      1.4.4
+// @version      1.5.0
 // @description  Prehľadný vzhľad pre UIS Ekonomickej univerzity v Bratislave. Neoficiálne, zadarmo.
 // @author       double_g.__
 // @homepageURL  https://github.com/gavostar/uis2
@@ -17,9 +17,10 @@
 // @downloadURL  https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/uis2.user.js
 // ==/UserScript==
 
+globalThis.UIS2_ZALOHA = () => {
 (function boot() {
 'use strict';
-const UIS2_VERSION = '1.4.4';
+const UIS2_VERSION = '1.5.0';
 globalThis.UIS2_BOOT = `(${boot})()`;
 const CSS = `
 /* UIS2 – vzhľad podľa AiS2. Všetko platí len pod triedou .po-on. */
@@ -646,6 +647,8 @@ html.po-dark .po-seg b { color: #c9cfd8; }
 
 html.po-on .po-update { margin-bottom: 16px; background: #dcebfb; color: #003f7c; }
 html.po-on .po-update :is(p, strong, a) { color: inherit; }
+html.po-on .po-update .po-iconbtn { --c: #003f7c; }
+html.po-on.po-dark .po-update .po-iconbtn { --c: #d3e7ff; }
 html.po-on .po-update a { font-weight: 700; text-decoration: underline; }
 html.po-on.po-dark .po-update { background: #17375a; color: #d3e7ff; }
 html.po-on .po-author { border: 1px solid #c3e2c8; background: #e9f6eb; color: #1c5a2c; }
@@ -846,7 +849,7 @@ html.po-on .po-nameday h2 { margin: 0; font-size: 20px; line-height: 1.3; }
 `;
 
 const run = () => {
-if (document.documentElement.hasAttribute('data-uis2')) return; // už beží rozšírenie UIS2
+if (document.documentElement.hasAttribute('data-uis2')) return; // už beží
 const style = document.createElement('style');
 style.textContent = CSS;
 document.documentElement.prepend(style);
@@ -906,7 +909,8 @@ globalThis.UIS2_DICT = {
   'Nové zobrazenie': ['New view', 'Nové zobrazení'],
   'Je tu nová verzia UIS 2': ['A new version of UIS 2 is out', 'Je tu nová verze UIS 2'],
   'Ako aktualizovať': ['How to update', 'Jak aktualizovat'],
-  'Máš verziu {a}, najnovšia je {b}.': ['You have version {a}, the latest is {b}.', 'Máš verzi {a}, nejnovější je {b}.'],
+  'UIS 2 bol aktualizovaný na verziu {v}': ['UIS 2 was updated to version {v}', 'UIS 2 byl aktualizován na verzi {v}'],
+  'Čo sa zmenilo': ['What has changed', 'Co se změnilo'],
   'Zavrieť': ['Close', 'Zavřít'],
   'Späť': ['Back', 'Zpět'],
   'Otvoriť na celú stránku': ['Open as a full page', 'Otevřít na celou stránku'],
@@ -2764,34 +2768,31 @@ globalThis.UIS2_OSLAVY = (() => {
   }
 
   /* ---------- nová verzia ----------
-   * Pri každom načítaní domovskej stránky sa pozrieme na číslo verzie na GitHube. Nič sa tam neposiela.
-   * Upozornenie svieti, kým si človek UIS 2 neaktualizuje. Ukážka: is.euba.sk/auth/#aktualizacia
-   * Tampermonkey sa aktualizuje sám, tam sa nepýtame. */
-  const REPO = 'gavostar/uis2';
-  const VERSION = typeof UIS2_VERSION === 'string' ? UIS2_VERSION : globalThis.chrome?.runtime?.getManifest?.().version;
+   * UIS 2 sa aktualizuje samo (stahovac.js, spustac.js), tu sa len oznámi, čo sa zmenilo.
+   * Ukážka: is.euba.sk/auth/#aktualizacia */
+  const PAGES = 'https://github.com/gavostar/uis2/blob/main/';
   const newer = (a, b) => {
     const [x, y] = [a, b].map((v) => v.split('.').map(Number));
     const i = [0, 1, 2].find((n) => (x[n] || 0) !== (y[n] || 0));
     return i !== undefined && (x[i] || 0) > (y[i] || 0);
   };
   function updateBox() {
+    const RUNS = 'uis2:bezi';
     const slot = h('div', { class: 'po-update-slot' });
-    const show = (v) => slot.replaceChildren(h('div', { class: 'po-alert po-notice po-update', role: 'status' },
-      h('div', {}, h('strong', {}, 'Je tu nová verzia UIS 2'),
-        h('p', {}, `${t('Máš verziu {a}, najnovšia je {b}.', { a: VERSION, b: v })} `,
-          h('a', { href: `https://github.com/${REPO}/blob/main/AKTUALIZACIA.md`, target: '_blank', rel: 'noopener noreferrer' }, 'Ako aktualizovať')))));
-    if (!VERSION) return slot;
-    const preview = () => { if (location.hash === '#aktualizacia') show(VERSION.replace(/\d+$/, (n) => Number(n) + 1)); };
+    const show = (title, page, label, done) => slot.replaceChildren(h('div', { class: 'po-alert po-notice po-update', role: 'status' },
+      h('div', {}, h('strong', {}, title),
+        h('p', {}, h('a', { href: PAGES + page, target: '_blank', rel: 'noopener noreferrer', onclick: done }, label))),
+      done ? h('button', { class: 'po-iconbtn', type: 'button', title: 'Zavrieť', 'aria-label': 'Zavrieť', onclick: done }, icon('close')) : null));
+    const updated = () => show(t('UIS 2 bol aktualizovaný na verziu {v}', { v: UIS2_VERSION }), `NOVINKY.md#verzia-${UIS2_VERSION.replace(/\./g, '')}`, 'Čo sa zmenilo',
+      () => { store.set(RUNS, UIS2_VERSION); setTimeout(() => slot.replaceChildren()); });
+    const preview = () => { if (location.hash === '#aktualizacia') updated(); };
     addEventListener('hashchange', preview);
+    // Verzie do 1.4 si bežiacu verziu nepamätali, spozná sa to podľa ich záznamov.
+    const before = store.get(RUNS) || (store.get('uis2:oslavy') || /^1\.[0-4]\./.test((store.get('uis2:verzia') || '').split('|').pop()) ? '1.4.4' : '');
+    if (globalThis.UIS2_RUCNE) show('Je tu nová verzia UIS 2', 'AKTUALIZACIA.md', 'Ako aktualizovať');
+    else if (!before) store.set(RUNS, UIS2_VERSION);
+    else if (newer(UIS2_VERSION, before)) updated();
     preview();
-    if (slot.firstChild || (typeof GM_info !== 'undefined' && GM_info?.scriptHandler === 'Tampermonkey')) return slot;
-    const check = (v) => { if (/^\d+(\.\d+)+$/.test(v || '') && newer(v, VERSION)) show(v); else slot.replaceChildren(); };
-    // Posledné známe číslo sa ukáže hneď a zostane aj vtedy, keď GitHub neodpovie.
-    check((store.get('uis2:verzia') || '').split('|').pop());
-    fetch(`https://raw.githubusercontent.com/${REPO}/main/stiahnut/uis2.meta.js`, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache' })
-      .then((r) => (r.ok ? r.text() : ''))
-      .then((s) => { const v = /@version\s+([\d.]+)/.exec(s)?.[1]; if (v) { store.set('uis2:verzia', v); check(v); } })
-      .catch(() => { /* bez internetu sa nič nedeje */ });
     return slot;
   }
 
@@ -3360,3 +3361,47 @@ globalThis.UIS2_OSLAVY = (() => {
 if (document.documentElement) run();
 else new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); run(); } }).observe(document, { childList: true });
 })();
+};
+
+// Tampermonkey sa aktualizuje sám.
+if (typeof GM_info !== 'undefined' && GM_info?.scriptHandler === 'Tampermonkey') globalThis.UIS2_ZALOHA();
+else {
+/* UIS2 – spustí najnovší stiahnutý kód. Musí mať platný podpis autora, inak beží verzia z inštalácie. */
+(async () => {
+  const OWN = '1.5.0', KEY = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEcOaJazYkjd2Jksimni0ZwD7AHRcO2fqB0RLm+ZUGbC8lg6YnZip6EsSBnP+GhmQb7Fr6iXQq2AuXIePCIGyUfA==';
+  const num = (v) => v.split('.').reduce((a, b) => a * 1000 + Number(b), 0);
+  const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  let done = false, forged = false, known = '';
+  try {
+    known = localStorage.getItem('uis2:verzia') || '';
+    const all = localStorage.getItem('uis2:kod') || '', cut = all.indexOf('\n');
+    const [v, sig] = all.slice(2, Math.max(cut, 2)).split(' ');
+    if (cut > 0 && num(v) > num(OWN)) {
+      const code = all.slice(cut + 1), alg = { name: 'ECDSA', namedCurve: 'P-256' };
+      const key = await crypto.subtle.importKey('spki', bytes(KEY), alg, false, ['verify']);
+      if (await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, bytes(sig), new TextEncoder().encode(`${v}\n${code}`))) {
+        (0, eval)(code);
+        done = true;
+      } else forged = true;
+    }
+  } catch { /* spustí sa verzia z inštalácie */ }
+  if (done) return;
+  // Novšia verzia existuje, ale tento prehliadač ju nevie spustiť: UIS 2 poradí ručnú aktualizáciu.
+  if (!forged && /^\d+(\.\d+)+$/.test(known) && num(known) > num(OWN)) globalThis.UIS2_RUCNE = known;
+  globalThis.UIS2_ZALOHA();
+})();
+
+/* UIS2 – stiahne z GitHubu najnovší kód a odloží ho na ďalšie načítanie stránky. Nič neposiela. */
+(() => {
+  if (self !== top) return;
+  fetch('https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/uis2.kod.js', { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache' })
+    .then((r) => (r.ok ? r.text() : ''))
+    .then((s) => {
+      const v = /^\/\/([\d.]+) \S+\n/.exec(s)?.[1];
+      if (!v) return;
+      localStorage.setItem('uis2:verzia', v);
+      if (s !== localStorage.getItem('uis2:kod')) localStorage.setItem('uis2:kod', s);
+    })
+    .catch(() => { /* bez internetu beží posledná stiahnutá verzia */ });
+})();
+}

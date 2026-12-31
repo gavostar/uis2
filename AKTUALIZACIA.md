@@ -1,5 +1,7 @@
 # Ako aktualizovať UIS 2
 
+Od verzie 1.5 sa UIS 2 aktualizuje samo. Tento návod potrebuješ len vtedy, keď máš staršiu verziu.
+
 Vyber si, kde UIS 2 používaš. Nastavenia ti zostanú.
 
 [iPhone a iPad](#iphone-a-ipad) · [Chrome, Edge, Opera, Brave, Vivaldi](#chrome-edge-opera-brave-vivaldi) · [Safari na Macu](#safari-na-macu) · [Firefox a Android](#firefox-a-android)

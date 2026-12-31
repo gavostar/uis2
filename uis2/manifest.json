@@ -1,16 +1,21 @@
 {
   "manifest_version": 3,
   "name": "UIS2",
-  "version": "1.4.4",
+  "version": "1.5.0",
   "description": "Prerobí UIS Ekonomickej univerzity v Bratislave do prehľadného rozloženia, na aké sme boli zvyknutí z AiS2. Neoficiálne rozšírenie.",
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
   "content_scripts": [
     {
       "matches": ["https://is.euba.sk/auth/*", "https://is.euba.sk/", "https://is.euba.sk/?*", "https://is.euba.sk/system/login.pl*"],
-      "css": ["style.css"],
-      "js": ["icon.js", "i18n.js", "meniny.js", "oslavy.js", "content.js"],
+      "js": ["stahovac.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://is.euba.sk/auth/*", "https://is.euba.sk/", "https://is.euba.sk/?*", "https://is.euba.sk/system/login.pl*"],
+      "js": ["uis2.js", "spustac.js"],
       "run_at": "document_start",
-      "all_frames": true
+      "all_frames": true,
+      "world": "MAIN"
     }
   ]
 }

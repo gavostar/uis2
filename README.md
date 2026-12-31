@@ -520,7 +520,7 @@ Používaš v Userscripts aj iné skripty? Aplikáciu nechaj a zmaž len súbor 
 <summary><b>Je to bezpečné?</b></summary>
 <br>
 
-UIS 2 beží len u teba v prehliadači a len na is.euba.sk. Heslo, známky ani iné údaje nikam neposiela. Keď otvoríš UIS, len si prečíta z GitHubu číslo najnovšej verzie. Na skúšku ťa samo neprihlási ani neodhlási, vždy sa najprv opýta. Celý kód je tu verejný.
+UIS 2 beží len u teba v prehliadači a len na is.euba.sk. Heslo, známky ani iné údaje nikam neposiela. Keď otvoríš UIS, stiahne si z GitHubu svoju najnovšiu verziu a overí, že je naozaj od autora. Na skúšku ťa samo neprihlási ani neodhlási, vždy sa najprv opýta. Celý kód je tu verejný.
 
 Tampermonkey a Userscripts robia iní autori.
 
@@ -530,7 +530,9 @@ Tampermonkey a Userscripts robia iní autori.
 <summary><b>Ako dostanem novú verziu?</b></summary>
 <br>
 
-Keď vyjde nová verzia, UIS 2 ti to samo napíše. **[Ako aktualizovať na každom zariadení](AKTUALIZACIA.md)**
+UIS 2 sa aktualizuje samo. **[Čo je nové](NOVINKY.md)**
+
+Ak máš verziu 1.4 alebo staršiu, treba ju ešte raz **[aktualizovať ručne](AKTUALIZACIA.md)**.
 
 </details>
 
@@ -538,7 +540,7 @@ Keď vyjde nová verzia, UIS 2 ti to samo napíše. **[Ako aktualizovať na kaž
 <summary><b>Pre vývojárov</b></summary>
 <br>
 
-Zdrojový kód je v `uis2/`. Príkaz `node build.mjs` z neho poskladá súbory v `stiahnut/`. Pred vydaním zvýš verziu v `uis2/manifest.json`.
+Zdrojový kód je v `zdroj/`. Príkaz `node build.mjs` z neho poskladá rozšírenie v `uis2/` a súbory v `stiahnut/`. Pred vydaním zvýš verziu v `uis2/manifest.json` a doplň `NOVINKY.md`.
 
 </details>
 
