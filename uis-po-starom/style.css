@@ -627,4 +627,5 @@ html.po-on .po-author :is(p, strong, a) { color: #fff; }
 html.po-on .po-login .po-login-more a { color: #fff; }
 html.po-on .po-login .po-login-btn { color: #1d1600; }
 
+.po-panel .po-period { margin-top: 10px !important; }
 @media print { .po-tabs, .po-tooriginal { display: none; } }

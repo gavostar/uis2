@@ -439,7 +439,7 @@ UIS otváraj vo Firefoxe.
 <picture><img src="img/telefon-rozvrh.png" width="31%" alt="Rozvrh na telefóne"></picture>
 </p>
 
-<sub>Skutočné snímky z UIS 2. Mená sú zakryté.</sub>
+<sub>Počítač: skutočné snímky, mená sú zakryté. Telefón: ukážkové údaje.</sub>
 
 ## Ako UIS 2 vypnúť alebo odstrániť
 
