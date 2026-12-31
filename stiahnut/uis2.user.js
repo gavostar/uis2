@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         UIS 2
 // @namespace    https://github.com/gavostar/uis2
-// @version      1.4.1
+// @version      1.4.2
 // @description  Prehľadný vzhľad pre UIS Ekonomickej univerzity v Bratislave. Neoficiálne, zadarmo.
 // @author       double_g.__
 // @homepageURL  https://github.com/gavostar/uis2
@@ -19,7 +19,7 @@
 
 (function boot() {
 'use strict';
-const UIS2_VERSION = '1.4.1';
+const UIS2_VERSION = '1.4.2';
 globalThis.UIS2_BOOT = `(${boot})()`;
 const CSS = `
 /* UIS2 – vzhľad podľa AiS2. Všetko platí len pod triedou .po-on. */
@@ -2766,7 +2766,7 @@ globalThis.UIS2_OSLAVY = (() => {
   }
 
   /* ---------- nová verzia ----------
-   * Pri otvorení UIS, najviac raz za 10 minút, sa pozrieme na číslo verzie na GitHube. Nič sa tam neposiela.
+   * Pri každom načítaní domovskej stránky sa pozrieme na číslo verzie na GitHube. Nič sa tam neposiela.
    * Upozornenie svieti, kým si človek UIS 2 neaktualizuje. Ukážka: is.euba.sk/auth/#aktualizacia
    * Tampermonkey sa aktualizuje sám, tam sa nepýtame. */
   const REPO = 'gavostar/uis2';
@@ -2787,15 +2787,13 @@ globalThis.UIS2_OSLAVY = (() => {
     addEventListener('hashchange', preview);
     preview();
     if (slot.firstChild || (typeof GM_info !== 'undefined' && GM_info?.scriptHandler === 'Tampermonkey')) return slot;
-    const check = (v) => { if (/^\d+(\.\d+)+$/.test(v || '') && newer(v, VERSION)) show(v); };
-    const [when, known] = (store.get('uis2:verzia') || '').split('|');
-    check(known);
-    if (!(Math.abs(Date.now() - Number(when)) < 10 * 60000)) {
-      fetch(`https://raw.githubusercontent.com/${REPO}/main/stiahnut/uis2.meta.js`, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache' })
-        .then((r) => (r.ok ? r.text() : ''))
-        .then((s) => { const v = /@version\s+([\d.]+)/.exec(s)?.[1]; if (v) { store.set('uis2:verzia', `${Date.now()}|${v}`); check(v); } })
-        .catch(() => { /* bez internetu sa nič nedeje */ });
-    }
+    const check = (v) => { if (/^\d+(\.\d+)+$/.test(v || '') && newer(v, VERSION)) show(v); else slot.replaceChildren(); };
+    // Posledné známe číslo sa ukáže hneď a zostane aj vtedy, keď GitHub neodpovie.
+    check((store.get('uis2:verzia') || '').split('|').pop());
+    fetch(`https://raw.githubusercontent.com/${REPO}/main/stiahnut/uis2.meta.js`, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache' })
+      .then((r) => (r.ok ? r.text() : ''))
+      .then((s) => { const v = /@version\s+([\d.]+)/.exec(s)?.[1]; if (v) { store.set('uis2:verzia', v); check(v); } })
+      .catch(() => { /* bez internetu sa nič nedeje */ });
     return slot;
   }
 
