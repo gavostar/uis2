@@ -1,7 +1,43 @@
 <p align="center"><picture><img src="img/banner.png" alt="UIS 2: prehľadný UIS pre študentov EUBA, zadarmo"></picture></p>
 
-<h2 align="center">Vyber si, kde používaš UIS</h2>
-<p align="center">Klikni na svoj prehliadač a otvorí sa ti návod. Trvá to pár minút a stačí to raz.</p>
+<p align="center"><b>Skúšky, rozvrh a body na jednom mieste, na počítači aj v mobile.</b><br><a href="#nainštaluj-si-uis-2">Nainštaluj si UIS 2</a> &nbsp;·&nbsp; <a href="#ako-uis-2-vypnúť-alebo-odstrániť">Ako ho odstrániť</a></p>
+
+## Skúšky
+
+**Moje, voľné a nedostupné termíny zvlášť.** Hneď vidíš počet voľných miest, dokedy sa dá prihlásiť a či v ten deň už nemáš inú skúšku.
+
+<picture><img src="img/funkcia-skusky.png" alt="Skúšky v UIS 2 na počítači a v mobile"></picture>
+
+## Rozvrh
+
+**Celý týždeň na jeden pohľad.** Prednášky sú zelené, cvičenia modré a hodina, ktorá práve prebieha, je označená. V mobile prepínaš dni jedným ťuknutím.
+
+<picture><img src="img/funkcia-rozvrh.png" alt="Rozvrh v UIS 2 na počítači a v mobile"></picture>
+
+## Domov
+
+**Najbližšia skúška a dnešný rozvrh** hneď po prihlásení.
+
+<picture><img src="img/funkcia-domov.png" alt="Domovská stránka UIS 2 na počítači a v mobile"></picture>
+
+## A ešte
+
+<table>
+<tr>
+<td width="50%" valign="top"><picture><img src="img/funkcia-hladanie.png" alt="Hľadanie v UIS 2"></picture><br><b>Hľadanie</b><br>Napíš, čo potrebuješ, a otvor to bez blúdenia v menu.</td>
+<td width="50%" valign="top"><picture><img src="img/funkcia-body.png" alt="Priebežné hodnotenie v UIS 2"></picture><br><b>Priebežné hodnotenie</b><br>Body zo všetkých predmetov aj so súčtom.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><img src="img/funkcia-kalendar.png" alt="Export do kalendára"></picture><br><b>Do kalendára</b><br>Rozvrh aj skúšky si uložíš do kalendára.</td>
+<td width="50%" valign="top"><picture><img src="img/funkcia-tmavy.png" alt="Tmavý vzhľad UIS 2"></picture><br><b>Tmavý vzhľad</b><br>Svetlý, tmavý alebo podľa zariadenia. V jazykoch SK, EN a CZ.</td>
+</tr>
+</table>
+
+<sub>Na obrázkoch sú vymyslené údaje.</sub>
+
+## Nainštaluj si UIS 2
+
+Klikni na svoj prehliadač a otvorí sa ti návod. Trvá to pár minút a stačí to raz.
 
 ### Počítač
 
@@ -416,31 +452,6 @@ UIS otváraj vo Firefoxe.
 <br>
 </details>
 
-## Čo UIS 2 vie
-
-- **Najbližšia skúška a dnešný rozvrh** hneď na úvod.
-- **Skúšky** rozdelené na moje, voľné a nedostupné, s počtom voľných miest.
-- **Hľadanie** v celom UIS cez lupu hore.
-- **Export** rozvrhu a skúšok do kalendára.
-- **Tmavý vzhľad** a jazyky SK, EN, CZ, nájdeš ich pod tromi bodkami vpravo hore.
-
-## Ako to vyzerá
-
-<picture><img src="img/rozvrh.png" alt="Rozvrh na počítači"></picture>
-
-<p align="center">
-<picture><img src="img/domov.png" width="49%" alt="Domovská stránka na počítači"></picture>
-<picture><img src="img/skusky.png" width="49%" alt="Skúšky na počítači"></picture>
-</p>
-
-<p align="center">
-<picture><img src="img/telefon-domov.png" width="31%" alt="Domovská stránka na telefóne"></picture>
-<picture><img src="img/telefon-skusky.png" width="31%" alt="Skúšky na telefóne"></picture>
-<picture><img src="img/telefon-rozvrh.png" width="31%" alt="Rozvrh na telefóne"></picture>
-</p>
-
-<sub>Počítač: skutočné snímky, mená sú zakryté. Telefón: ukážkové údaje.</sub>
-
 ## Ako UIS 2 vypnúť alebo odstrániť
 
 **Len na chvíľu:** v UIS klikni vpravo hore na tri bodky a vyber **Vypnúť nový vzhľad**. Späť ho zapneš tlačidlom vpravo dole.
@@ -525,6 +536,8 @@ Tampermonkey a Userscripts robia iní autori.
 **Firefox a Android:** Tampermonkey ju stiahne sám.
 
 **iPhone, iPad a Safari:** zopakuj krok s otvorením súboru UIS 2.
+
+Čo je nové, nájdeš vo [vydaniach](https://github.com/gavostar/uis2/releases).
 
 </details>
 
