@@ -33,17 +33,17 @@ chrome://extensions
 
 Zapni prepínač **Režim pre vývojárov** (Developer mode).
 
-<img src="img/rozsirenia-1.png" width="460" alt="Prepínač Režim pre vývojárov">
+<img src="img/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov">
 
 #### 4. Pridaj priečinok
 
 Klikni na **Načítať rozbalené** (Load unpacked) a vyber priečinok **UIS2**.
 
-<img src="img/rozsirenia-2.png" width="460" alt="Tlačidlo Načítať rozbalené">
+<img src="img/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené">
 
 V zozname sa objaví UIS2:
 
-<img src="img/rozsirenia-3.png" width="460" alt="UIS2 medzi rozšíreniami">
+<img src="img/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami">
 
 #### 5. Hotovo
 
@@ -82,17 +82,17 @@ edge://extensions
 
 Zapni prepínač **Režim pre vývojárov** (Developer mode). V Edge je v ľavom paneli.
 
-<img src="img/rozsirenia-1.png" width="460" alt="Prepínač Režim pre vývojárov">
+<img src="img/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov">
 
 #### 4. Pridaj priečinok
 
 Klikni na **Načítať rozbalené** (Load unpacked) a vyber priečinok **UIS2**.
 
-<img src="img/rozsirenia-2.png" width="460" alt="Tlačidlo Načítať rozbalené">
+<img src="img/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené">
 
 V zozname sa objaví UIS2:
 
-<img src="img/rozsirenia-3.png" width="460" alt="UIS2 medzi rozšíreniami">
+<img src="img/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami">
 
 #### 5. Hotovo
 
@@ -131,17 +131,17 @@ opera://extensions
 
 Zapni prepínač **Režim pre vývojárov** (Developer mode).
 
-<img src="img/rozsirenia-1.png" width="460" alt="Prepínač Režim pre vývojárov">
+<img src="img/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov">
 
 #### 4. Pridaj priečinok
 
 Klikni na **Načítať rozbalené** (Load unpacked) a vyber priečinok **UIS2**.
 
-<img src="img/rozsirenia-2.png" width="460" alt="Tlačidlo Načítať rozbalené">
+<img src="img/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené">
 
 V zozname sa objaví UIS2:
 
-<img src="img/rozsirenia-3.png" width="460" alt="UIS2 medzi rozšíreniami">
+<img src="img/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami">
 
 #### 5. Hotovo
 
@@ -180,17 +180,17 @@ brave://extensions
 
 Zapni prepínač **Režim pre vývojárov** (Developer mode).
 
-<img src="img/rozsirenia-1.png" width="460" alt="Prepínač Režim pre vývojárov">
+<img src="img/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov">
 
 #### 4. Pridaj priečinok
 
 Klikni na **Načítať rozbalené** (Load unpacked) a vyber priečinok **UIS2**.
 
-<img src="img/rozsirenia-2.png" width="460" alt="Tlačidlo Načítať rozbalené">
+<img src="img/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené">
 
 V zozname sa objaví UIS2:
 
-<img src="img/rozsirenia-3.png" width="460" alt="UIS2 medzi rozšíreniami">
+<img src="img/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami">
 
 #### 5. Hotovo
 
@@ -229,17 +229,17 @@ vivaldi://extensions
 
 Zapni prepínač **Režim pre vývojárov** (Developer mode).
 
-<img src="img/rozsirenia-1.png" width="460" alt="Prepínač Režim pre vývojárov">
+<img src="img/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov">
 
 #### 4. Pridaj priečinok
 
 Klikni na **Načítať rozbalené** (Load unpacked) a vyber priečinok **UIS2**.
 
-<img src="img/rozsirenia-2.png" width="460" alt="Tlačidlo Načítať rozbalené">
+<img src="img/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené">
 
 V zozname sa objaví UIS2:
 
-<img src="img/rozsirenia-3.png" width="460" alt="UIS2 medzi rozšíreniami">
+<img src="img/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami">
 
 #### 5. Hotovo
 
@@ -260,7 +260,7 @@ Firefox nedovolí natrvalo pridať rozšírenie zo súboru, preto treba bezplatn
 
 <a href="https://addons.mozilla.org/firefox/addon/tampermonkey/"><img src="img/btn-tampermonkey.png" height="46" alt="Pridať Tampermonkey"></a>
 
-<img src="img/obchod-firefox.png" width="460" alt="Tlačidlo Pridať do Firefoxu">
+<img src="img/obchod-firefox.png" width="640" alt="Tlačidlo Pridať do Firefoxu">
 
 #### 2. Nainštaluj UIS 2
 
@@ -381,7 +381,7 @@ Potom v ňom otvor tento návod: `github.com/gavostar/uis2`
 
 Ťukni na **Pridať do Firefoxu** a potvrď.
 
-<img src="img/obchod-firefox.png" width="460" alt="Tlačidlo Pridať do Firefoxu">
+<img src="img/obchod-firefox.png" width="640" alt="Tlačidlo Pridať do Firefoxu">
 
 #### 3. Nainštaluj UIS 2
 
@@ -402,15 +402,20 @@ UIS otváraj vo Firefoxe.
 
 ## Ako to vyzerá
 
-<img src="img/rozvrh.jpg" alt="Rozvrh na počítači">
+<img src="img/rozvrh.png" alt="Rozvrh na počítači">
 
 <p align="center">
-<img src="img/telefon-domov.jpg" width="31%" alt="Domovská stránka na telefóne">
-<img src="img/telefon-skusky.jpg" width="31%" alt="Skúšky na telefóne">
-<img src="img/telefon-body.jpg" width="31%" alt="Priebežné hodnotenie na telefóne">
+<img src="img/domov.png" width="49%" alt="Domovská stránka na počítači">
+<img src="img/skusky.png" width="49%" alt="Skúšky na počítači">
 </p>
 
-<sub>Mená, predmety a známky na obrázkoch sú vymyslené.</sub>
+<p align="center">
+<img src="img/telefon-domov.png" width="31%" alt="Domovská stránka na telefóne">
+<img src="img/telefon-skusky.png" width="31%" alt="Skúšky na telefóne">
+<img src="img/telefon-rozvrh.png" width="31%" alt="Rozvrh na telefóne">
+</p>
+
+<sub>Skutočné snímky z UIS 2. Mená sú zakryté.</sub>
 
 ## Otázky
 
