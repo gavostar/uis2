@@ -6,30 +6,30 @@
 
 **Moje, voľné a nedostupné termíny zvlášť.** Hneď vidíš počet voľných miest, dokedy sa dá prihlásiť a či v ten deň už nemáš inú skúšku.
 
-<picture><img src="img/funkcia-skusky.png" alt="Skúšky v UIS 2 na počítači a v mobile"></picture>
+<picture><img src="img/funkcie/skusky.png" alt="Skúšky v UIS 2 na počítači a v mobile"></picture>
 
 ## Rozvrh
 
 **Celý týždeň na jeden pohľad.** Prednášky sú zelené, cvičenia modré a hodina, ktorá práve prebieha, je označená. V mobile prepínaš dni jedným ťuknutím.
 
-<picture><img src="img/funkcia-rozvrh.png" alt="Rozvrh v UIS 2 na počítači a v mobile"></picture>
+<picture><img src="img/funkcie/rozvrh.png" alt="Rozvrh v UIS 2 na počítači a v mobile"></picture>
 
 ## Domov
 
 **Najbližšia skúška a dnešný rozvrh** hneď po prihlásení.
 
-<picture><img src="img/funkcia-domov.png" alt="Domovská stránka UIS 2 na počítači a v mobile"></picture>
+<picture><img src="img/funkcie/domov.png" alt="Domovská stránka UIS 2 na počítači a v mobile"></picture>
 
 ## A ešte
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><img src="img/funkcia-hladanie.png" alt="Hľadanie v UIS 2"></picture><br><b>Hľadanie</b><br>Napíš, čo potrebuješ, a otvor to bez blúdenia v menu.</td>
-<td width="50%" valign="top"><picture><img src="img/funkcia-body.png" alt="Priebežné hodnotenie v UIS 2"></picture><br><b>Priebežné hodnotenie</b><br>Body zo všetkých predmetov aj so súčtom.</td>
+<td width="50%" valign="top"><picture><img src="img/funkcie/hladanie.png" alt="Hľadanie v UIS 2"></picture><br><b>Hľadanie</b><br>Napíš, čo potrebuješ, a otvor to bez blúdenia v menu.</td>
+<td width="50%" valign="top"><picture><img src="img/funkcie/body.png" alt="Priebežné hodnotenie v UIS 2"></picture><br><b>Priebežné hodnotenie</b><br>Body zo všetkých predmetov aj so súčtom.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><picture><img src="img/funkcia-kalendar.png" alt="Export do kalendára"></picture><br><b>Do kalendára</b><br>Rozvrh aj skúšky si uložíš do kalendára.</td>
-<td width="50%" valign="top"><picture><img src="img/funkcia-tmavy.png" alt="Tmavý vzhľad UIS 2"></picture><br><b>Tmavý vzhľad</b><br>Svetlý, tmavý alebo podľa zariadenia. V jazykoch SK, EN a CZ.</td>
+<td width="50%" valign="top"><picture><img src="img/funkcie/kalendar.png" alt="Export do kalendára"></picture><br><b>Do kalendára</b><br>Rozvrh aj skúšky si uložíš do kalendára.</td>
+<td width="50%" valign="top"><picture><img src="img/funkcie/tmavy.png" alt="Tmavý vzhľad UIS 2"></picture><br><b>Tmavý vzhľad</b><br>Svetlý, tmavý alebo podľa zariadenia. V jazykoch SK, EN a CZ.</td>
 </tr>
 </table>
 
@@ -47,15 +47,15 @@ Klikni na svoj prehliadač a otvorí sa ti návod. Trvá to pár minút a stač�
 
 #### 1. Stiahni UIS 2
 
-<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/UIS2.zip"><img src="img/btn-uis2.png" height="46" alt="Stiahnuť UIS 2"></a>
+<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/UIS2.zip"><img src="img/tlacidla/uis2.png" height="46" alt="Stiahnuť UIS 2"></a>
 
 Stiahne sa súbor **UIS2.zip**.
 
 #### 2. Rozbaľ ho
 
-<picture><img src="img/zip.png" width="460" alt="Zo súboru UIS2.zip vznikne priečinok UIS2"></picture>
+<picture><img src="img/navod/zip.png" width="460" alt="Rozbalený priečinok UIS2 vedľa súboru UIS2.zip vo Finderi"></picture>
 
-**Windows:** pravé tlačidlo na súbor → **Extrahovať všetko**. **Mac:** dvojklik na súbor.
+**Mac:** dvojklik na súbor. **Windows:** pravé tlačidlo na súbor → **Extrahovať všetko**. Vznikne priečinok **UIS2**.
 
 Priečinok presuň napríklad do Dokumentov a **nemaž ho**, prehliadač z neho UIS 2 spúšťa.
 
@@ -69,21 +69,21 @@ chrome://extensions
 
 Zapni prepínač **Režim pre vývojárov** (Developer mode).
 
-<picture><img src="img/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov"></picture>
+<picture><img src="img/navod/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov"></picture>
 
 #### 4. Pridaj priečinok
 
 Klikni na **Načítať rozbalené** (Load unpacked) a vyber priečinok **UIS2**.
 
-<picture><img src="img/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené"></picture>
+<picture><img src="img/navod/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené"></picture>
 
 V zozname sa objaví UIS2:
 
-<picture><img src="img/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami"></picture>
+<picture><img src="img/navod/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami"></picture>
 
 #### 5. Hotovo
 
-<a href="https://is.euba.sk/auth/"><img src="img/btn-uis.png" height="46" alt="Otvoriť UIS"></a>
+<a href="https://is.euba.sk/auth/"><img src="img/tlacidla/uis.png" height="46" alt="Otvoriť UIS"></a>
 
 Prihlás sa ako vždy. Ak už UIS máš otvorený, obnov stránku.
 
@@ -96,15 +96,15 @@ Prihlás sa ako vždy. Ak už UIS máš otvorený, obnov stránku.
 
 #### 1. Stiahni UIS 2
 
-<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/UIS2.zip"><img src="img/btn-uis2.png" height="46" alt="Stiahnuť UIS 2"></a>
+<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/UIS2.zip"><img src="img/tlacidla/uis2.png" height="46" alt="Stiahnuť UIS 2"></a>
 
 Stiahne sa súbor **UIS2.zip**.
 
 #### 2. Rozbaľ ho
 
-<picture><img src="img/zip.png" width="460" alt="Zo súboru UIS2.zip vznikne priečinok UIS2"></picture>
+<picture><img src="img/navod/zip.png" width="460" alt="Rozbalený priečinok UIS2 vedľa súboru UIS2.zip vo Finderi"></picture>
 
-**Windows:** pravé tlačidlo na súbor → **Extrahovať všetko**. **Mac:** dvojklik na súbor.
+**Mac:** dvojklik na súbor. **Windows:** pravé tlačidlo na súbor → **Extrahovať všetko**. Vznikne priečinok **UIS2**.
 
 Priečinok presuň napríklad do Dokumentov a **nemaž ho**, prehliadač z neho UIS 2 spúšťa.
 
@@ -118,21 +118,21 @@ edge://extensions
 
 Zapni prepínač **Režim pre vývojárov** (Developer mode). V Edge je v ľavom paneli.
 
-<picture><img src="img/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov"></picture>
+<picture><img src="img/navod/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov"></picture>
 
 #### 4. Pridaj priečinok
 
 Klikni na **Načítať rozbalené** (Load unpacked) a vyber priečinok **UIS2**.
 
-<picture><img src="img/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené"></picture>
+<picture><img src="img/navod/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené"></picture>
 
 V zozname sa objaví UIS2:
 
-<picture><img src="img/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami"></picture>
+<picture><img src="img/navod/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami"></picture>
 
 #### 5. Hotovo
 
-<a href="https://is.euba.sk/auth/"><img src="img/btn-uis.png" height="46" alt="Otvoriť UIS"></a>
+<a href="https://is.euba.sk/auth/"><img src="img/tlacidla/uis.png" height="46" alt="Otvoriť UIS"></a>
 
 Prihlás sa ako vždy. Ak už UIS máš otvorený, obnov stránku.
 
@@ -145,15 +145,15 @@ Prihlás sa ako vždy. Ak už UIS máš otvorený, obnov stránku.
 
 #### 1. Stiahni UIS 2
 
-<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/UIS2.zip"><img src="img/btn-uis2.png" height="46" alt="Stiahnuť UIS 2"></a>
+<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/UIS2.zip"><img src="img/tlacidla/uis2.png" height="46" alt="Stiahnuť UIS 2"></a>
 
 Stiahne sa súbor **UIS2.zip**.
 
 #### 2. Rozbaľ ho
 
-<picture><img src="img/zip.png" width="460" alt="Zo súboru UIS2.zip vznikne priečinok UIS2"></picture>
+<picture><img src="img/navod/zip.png" width="460" alt="Rozbalený priečinok UIS2 vedľa súboru UIS2.zip vo Finderi"></picture>
 
-**Windows:** pravé tlačidlo na súbor → **Extrahovať všetko**. **Mac:** dvojklik na súbor.
+**Mac:** dvojklik na súbor. **Windows:** pravé tlačidlo na súbor → **Extrahovať všetko**. Vznikne priečinok **UIS2**.
 
 Priečinok presuň napríklad do Dokumentov a **nemaž ho**, prehliadač z neho UIS 2 spúšťa.
 
@@ -167,21 +167,21 @@ opera://extensions
 
 Zapni prepínač **Režim pre vývojárov** (Developer mode).
 
-<picture><img src="img/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov"></picture>
+<picture><img src="img/navod/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov"></picture>
 
 #### 4. Pridaj priečinok
 
 Klikni na **Načítať rozbalené** (Load unpacked) a vyber priečinok **UIS2**.
 
-<picture><img src="img/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené"></picture>
+<picture><img src="img/navod/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené"></picture>
 
 V zozname sa objaví UIS2:
 
-<picture><img src="img/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami"></picture>
+<picture><img src="img/navod/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami"></picture>
 
 #### 5. Hotovo
 
-<a href="https://is.euba.sk/auth/"><img src="img/btn-uis.png" height="46" alt="Otvoriť UIS"></a>
+<a href="https://is.euba.sk/auth/"><img src="img/tlacidla/uis.png" height="46" alt="Otvoriť UIS"></a>
 
 Prihlás sa ako vždy. Ak už UIS máš otvorený, obnov stránku.
 
@@ -194,15 +194,15 @@ Prihlás sa ako vždy. Ak už UIS máš otvorený, obnov stránku.
 
 #### 1. Stiahni UIS 2
 
-<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/UIS2.zip"><img src="img/btn-uis2.png" height="46" alt="Stiahnuť UIS 2"></a>
+<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/UIS2.zip"><img src="img/tlacidla/uis2.png" height="46" alt="Stiahnuť UIS 2"></a>
 
 Stiahne sa súbor **UIS2.zip**.
 
 #### 2. Rozbaľ ho
 
-<picture><img src="img/zip.png" width="460" alt="Zo súboru UIS2.zip vznikne priečinok UIS2"></picture>
+<picture><img src="img/navod/zip.png" width="460" alt="Rozbalený priečinok UIS2 vedľa súboru UIS2.zip vo Finderi"></picture>
 
-**Windows:** pravé tlačidlo na súbor → **Extrahovať všetko**. **Mac:** dvojklik na súbor.
+**Mac:** dvojklik na súbor. **Windows:** pravé tlačidlo na súbor → **Extrahovať všetko**. Vznikne priečinok **UIS2**.
 
 Priečinok presuň napríklad do Dokumentov a **nemaž ho**, prehliadač z neho UIS 2 spúšťa.
 
@@ -216,21 +216,21 @@ brave://extensions
 
 Zapni prepínač **Režim pre vývojárov** (Developer mode).
 
-<picture><img src="img/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov"></picture>
+<picture><img src="img/navod/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov"></picture>
 
 #### 4. Pridaj priečinok
 
 Klikni na **Načítať rozbalené** (Load unpacked) a vyber priečinok **UIS2**.
 
-<picture><img src="img/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené"></picture>
+<picture><img src="img/navod/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené"></picture>
 
 V zozname sa objaví UIS2:
 
-<picture><img src="img/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami"></picture>
+<picture><img src="img/navod/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami"></picture>
 
 #### 5. Hotovo
 
-<a href="https://is.euba.sk/auth/"><img src="img/btn-uis.png" height="46" alt="Otvoriť UIS"></a>
+<a href="https://is.euba.sk/auth/"><img src="img/tlacidla/uis.png" height="46" alt="Otvoriť UIS"></a>
 
 Prihlás sa ako vždy. Ak už UIS máš otvorený, obnov stránku.
 
@@ -243,15 +243,15 @@ Prihlás sa ako vždy. Ak už UIS máš otvorený, obnov stránku.
 
 #### 1. Stiahni UIS 2
 
-<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/UIS2.zip"><img src="img/btn-uis2.png" height="46" alt="Stiahnuť UIS 2"></a>
+<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/UIS2.zip"><img src="img/tlacidla/uis2.png" height="46" alt="Stiahnuť UIS 2"></a>
 
 Stiahne sa súbor **UIS2.zip**.
 
 #### 2. Rozbaľ ho
 
-<picture><img src="img/zip.png" width="460" alt="Zo súboru UIS2.zip vznikne priečinok UIS2"></picture>
+<picture><img src="img/navod/zip.png" width="460" alt="Rozbalený priečinok UIS2 vedľa súboru UIS2.zip vo Finderi"></picture>
 
-**Windows:** pravé tlačidlo na súbor → **Extrahovať všetko**. **Mac:** dvojklik na súbor.
+**Mac:** dvojklik na súbor. **Windows:** pravé tlačidlo na súbor → **Extrahovať všetko**. Vznikne priečinok **UIS2**.
 
 Priečinok presuň napríklad do Dokumentov a **nemaž ho**, prehliadač z neho UIS 2 spúšťa.
 
@@ -265,21 +265,21 @@ vivaldi://extensions
 
 Zapni prepínač **Režim pre vývojárov** (Developer mode).
 
-<picture><img src="img/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov"></picture>
+<picture><img src="img/navod/rozsirenia-1.png" width="640" alt="Prepínač Režim pre vývojárov"></picture>
 
 #### 4. Pridaj priečinok
 
 Klikni na **Načítať rozbalené** (Load unpacked) a vyber priečinok **UIS2**.
 
-<picture><img src="img/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené"></picture>
+<picture><img src="img/navod/rozsirenia-2.png" width="640" alt="Tlačidlo Načítať rozbalené"></picture>
 
 V zozname sa objaví UIS2:
 
-<picture><img src="img/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami"></picture>
+<picture><img src="img/navod/rozsirenia-3.png" width="640" alt="UIS2 medzi rozšíreniami"></picture>
 
 #### 5. Hotovo
 
-<a href="https://is.euba.sk/auth/"><img src="img/btn-uis.png" height="46" alt="Otvoriť UIS"></a>
+<a href="https://is.euba.sk/auth/"><img src="img/tlacidla/uis.png" height="46" alt="Otvoriť UIS"></a>
 
 Prihlás sa ako vždy. Ak už UIS máš otvorený, obnov stránku.
 
@@ -294,21 +294,21 @@ Firefox nedovolí natrvalo pridať rozšírenie zo súboru, preto treba bezplatn
 
 #### 1. Pridaj doplnok Tampermonkey
 
-<a href="https://addons.mozilla.org/firefox/addon/tampermonkey/"><img src="img/btn-tampermonkey.png" height="46" alt="Pridať Tampermonkey"></a>
+<a href="https://addons.mozilla.org/firefox/addon/tampermonkey/"><img src="img/tlacidla/tampermonkey.png" height="46" alt="Pridať Tampermonkey"></a>
 
-<picture><img src="img/obchod-firefox.png" width="640" alt="Tlačidlo Pridať do Firefoxu"></picture>
+<picture><img src="img/navod/obchod-firefox.png" width="640" alt="Tlačidlo Pridať do Firefoxu"></picture>
 
 #### 2. Nainštaluj UIS 2
 
-<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/uis2.user.js"><img src="img/btn-subor.png" height="46" alt="Otvoriť súbor UIS 2"></a>
+<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/uis2.user.js"><img src="img/tlacidla/subor.png" height="46" alt="Otvoriť súbor UIS 2"></a>
 
 Otvorí sa okno Tampermonkey, klikni na **Inštalovať** (Install).
 
-<picture><img src="img/instalovat.png" width="460" alt="Tlačidlo Inštalovať"></picture>
+<picture><img src="img/navod/instalovat.png" width="460" alt="Tlačidlo Inštalovať"></picture>
 
 #### 3. Hotovo
 
-<a href="https://is.euba.sk/auth/"><img src="img/btn-uis.png" height="46" alt="Otvoriť UIS"></a>
+<a href="https://is.euba.sk/auth/"><img src="img/tlacidla/uis.png" height="46" alt="Otvoriť UIS"></a>
 
 Prihlás sa ako vždy. Ak už UIS máš otvorený, obnov stránku.
 
@@ -321,7 +321,7 @@ Prihlás sa ako vždy. Ak už UIS máš otvorený, obnov stránku.
 
 #### 1. Stiahni si aplikáciu Userscripts
 
-<a href="https://apps.apple.com/sk/app/userscripts/id1463298887"><img src="img/btn-userscripts.png" height="46" alt="Stiahnuť Userscripts"></a>
+<a href="https://apps.apple.com/sk/app/userscripts/id1463298887"><img src="img/tlacidla/userscripts.png" height="46" alt="Stiahnuť Userscripts"></a>
 
 Je zadarmo. Po stiahnutí ju raz otvor.
 
@@ -329,19 +329,19 @@ Je zadarmo. Po stiahnutí ju raz otvor.
 
 Otvor **Safari → Nastavenia → Rozšírenia**, zaškrtni **Userscripts** a povoľ mu prístup k webovým stránkam.
 
-<picture><img src="img/mac-1.png" width="460" alt="Zaškrtnuté rozšírenie Userscripts"></picture>
+<picture><img src="img/navod/mac-1.png" width="460" alt="Zaškrtnuté rozšírenie Userscripts"></picture>
 
 #### 3. Pridaj UIS 2
 
-<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/uis2.user.js"><img src="img/btn-subor.png" height="46" alt="Otvoriť súbor UIS 2"></a>
+<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/uis2.user.js"><img src="img/tlacidla/subor.png" height="46" alt="Otvoriť súbor UIS 2"></a>
 
 Ukáže sa stránka plná kódu, to je správne. Klikni na ikonku Userscripts pri adrese, potom na **Tap to install** a potvrď.
 
-<picture><img src="img/mac-2.png" width="460" alt="Ponuka na inštaláciu v Userscripts"></picture>
+<picture><img src="img/navod/mac-2.png" width="460" alt="Ponuka na inštaláciu v Userscripts"></picture>
 
 #### 4. Hotovo
 
-<a href="https://is.euba.sk/auth/"><img src="img/btn-uis.png" height="46" alt="Otvoriť UIS"></a>
+<a href="https://is.euba.sk/auth/"><img src="img/tlacidla/uis.png" height="46" alt="Otvoriť UIS"></a>
 
 <br>
 </details>
@@ -358,41 +358,41 @@ Funguje len v prehliadači **Safari**. Ak čítaš návod v Instagrame alebo v a
 
 #### 1. Stiahni si aplikáciu Userscripts
 
-<a href="https://apps.apple.com/sk/app/userscripts/id1463298887"><img src="img/btn-userscripts.png" height="46" alt="Stiahnuť Userscripts"></a>
+<a href="https://apps.apple.com/sk/app/userscripts/id1463298887"><img src="img/tlacidla/userscripts.png" height="46" alt="Stiahnuť Userscripts"></a>
 
 Je zadarmo. Raz ju otvor a zavri, nič v nej nenastavuj.
 
 #### 2. Otvor súbor UIS 2
 
-<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/uis2.user.js"><img src="img/btn-subor.png" height="46" alt="Otvoriť súbor UIS 2"></a>
+<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/uis2.user.js"><img src="img/tlacidla/subor.png" height="46" alt="Otvoriť súbor UIS 2"></a>
 
 Ukáže sa stránka plná kódu, **to je správne**. Ťukni na ikonku vľavo pri adrese.
 
-<picture><img src="img/iphone-1.png" width="320" alt="Ikonka vľavo pri adrese v Safari"></picture>
+<picture><img src="img/navod/iphone-1.png" width="320" alt="Ikonka vľavo pri adrese v Safari"></picture>
 
 #### 3. Zapni Userscripts
 
 V ponuke ťukni na **Manage Extensions** (Spravovať rozšírenia).
 
-<picture><img src="img/iphone-2.png" width="320" alt="Manage Extensions v ponuke Safari"></picture>
+<picture><img src="img/navod/iphone-2.png" width="320" alt="Manage Extensions v ponuke Safari"></picture>
 
 Zapni **Userscripts** a okno zavri modrou fajkou.
 
-<picture><img src="img/iphone-3.png" width="320" alt="Zapnutý prepínač Userscripts"></picture>
+<picture><img src="img/navod/iphone-3.png" width="320" alt="Zapnutý prepínač Userscripts"></picture>
 
 #### 4. Povoľ ho
 
 Ťukni znova na ikonku pri adrese a vyber **Userscripts**.
 
-<picture><img src="img/iphone-4.png" width="320" alt="Userscripts v ponuke Safari"></picture>
+<picture><img src="img/navod/iphone-4.png" width="320" alt="Userscripts v ponuke Safari"></picture>
 
 Ťukni na **Always Allow…** (Vždy povoliť).
 
-<picture><img src="img/iphone-5.png" width="320" alt="Tlačidlo Always Allow"></picture>
+<picture><img src="img/navod/iphone-5.png" width="320" alt="Tlačidlo Always Allow"></picture>
 
 Potom na **Always Allow on Every Website** (na všetkých stránkach).
 
-<picture><img src="img/iphone-6.png" width="320" alt="Tlačidlo Always Allow on Every Website"></picture>
+<picture><img src="img/navod/iphone-6.png" width="320" alt="Tlačidlo Always Allow on Every Website"></picture>
 
 <sub>Nechceš povoliť všetky stránky? Vyber „This Website“ a to isté potom zopakuj na is.euba.sk.</sub>
 
@@ -400,15 +400,15 @@ Potom na **Always Allow on Every Website** (na všetkých stránkach).
 
 Ťukni na žltý pás **Tap to install**.
 
-<picture><img src="img/iphone-7.png" width="320" alt="Žltý pás Tap to install"></picture>
+<picture><img src="img/navod/iphone-7.png" width="320" alt="Žltý pás Tap to install"></picture>
 
 Potvrď tlačidlom **Install**.
 
-<picture><img src="img/iphone-8.png" width="320" alt="Tlačidlo Install"></picture>
+<picture><img src="img/navod/iphone-8.png" width="320" alt="Tlačidlo Install"></picture>
 
 #### 6. Hotovo
 
-<a href="https://is.euba.sk/auth/"><img src="img/btn-uis.png" height="46" alt="Otvoriť UIS"></a>
+<a href="https://is.euba.sk/auth/"><img src="img/tlacidla/uis.png" height="46" alt="Otvoriť UIS"></a>
 
 Nový vzhľad uvidíš hneď na úvodnej stránke. Prihlás sa v Safari ako vždy.
 
@@ -423,29 +423,29 @@ Chrome na Androide rozšírenia nedovoľuje, preto treba Firefox a doplnok Tampe
 
 #### 1. Stiahni si Firefox
 
-<a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox"><img src="img/btn-firefox.png" height="46" alt="Stiahnuť Firefox"></a>
+<a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox"><img src="img/tlacidla/firefox.png" height="46" alt="Stiahnuť Firefox"></a>
 
 Potom v ňom otvor tento návod: `github.com/gavostar/uis2`
 
 #### 2. Pridaj doplnok Tampermonkey
 
-<a href="https://addons.mozilla.org/firefox/addon/tampermonkey/"><img src="img/btn-tampermonkey.png" height="46" alt="Pridať Tampermonkey"></a>
+<a href="https://addons.mozilla.org/firefox/addon/tampermonkey/"><img src="img/tlacidla/tampermonkey.png" height="46" alt="Pridať Tampermonkey"></a>
 
 Ťukni na **Pridať do Firefoxu** a potvrď.
 
-<picture><img src="img/obchod-firefox.png" width="640" alt="Tlačidlo Pridať do Firefoxu"></picture>
+<picture><img src="img/navod/obchod-firefox.png" width="640" alt="Tlačidlo Pridať do Firefoxu"></picture>
 
 #### 3. Nainštaluj UIS 2
 
-<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/uis2.user.js"><img src="img/btn-subor.png" height="46" alt="Otvoriť súbor UIS 2"></a>
+<a href="https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/uis2.user.js"><img src="img/tlacidla/subor.png" height="46" alt="Otvoriť súbor UIS 2"></a>
 
 Ťukni na **Inštalovať** (Install).
 
-<picture><img src="img/instalovat.png" width="460" alt="Tlačidlo Inštalovať"></picture>
+<picture><img src="img/navod/instalovat.png" width="460" alt="Tlačidlo Inštalovať"></picture>
 
 #### 4. Hotovo
 
-<a href="https://is.euba.sk/auth/"><img src="img/btn-uis.png" height="46" alt="Otvoriť UIS"></a>
+<a href="https://is.euba.sk/auth/"><img src="img/tlacidla/uis.png" height="46" alt="Otvoriť UIS"></a>
 
 UIS otváraj vo Firefoxe.
 
@@ -537,15 +537,13 @@ Tampermonkey a Userscripts robia iní autori.
 
 **iPhone, iPad a Safari:** zopakuj krok s otvorením súboru UIS 2.
 
-Čo je nové, nájdeš vo [vydaniach](https://github.com/gavostar/uis2/releases).
-
 </details>
 
 <details>
 <summary><b>Pre vývojárov</b></summary>
 <br>
 
-Zdrojový kód je v `uis-po-starom/`. Príkaz `node build.mjs` z neho poskladá súbory v `stiahnut/`. Pred vydaním zvýš verziu v `uis-po-starom/manifest.json`.
+Zdrojový kód je v `uis2/`. Príkaz `node build.mjs` z neho poskladá súbory v `stiahnut/`. Pred vydaním zvýš verziu v `uis2/manifest.json`.
 
 </details>
 

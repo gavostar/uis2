@@ -1,12 +1,12 @@
-// Zo zdrojov v uis-po-starom/ poskladá stiahnut/UIS2.zip, uis2.user.js a uis2.meta.js.
-// Spustenie: node build.mjs   (pred vydaním zvýš verziu v uis-po-starom/manifest.json)
+// Zo zdrojov v uis2/ poskladá stiahnut/UIS2.zip, uis2.user.js a uis2.meta.js.
+// Spustenie: node build.mjs   (pred vydaním zvýš verziu v uis2/manifest.json)
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 mkdirSync(new URL('stiahnut/', import.meta.url), { recursive: true });
 
-const src = (f) => readFileSync(new URL(`uis-po-starom/${f}`, import.meta.url), 'utf8').trim();
+const src = (f) => readFileSync(new URL(`uis2/${f}`, import.meta.url), 'utf8').trim();
 const out = (f, s) => writeFileSync(new URL(`stiahnut/${f}`, import.meta.url), s);
 const { version, content_scripts: [{ js, css, matches }] } = JSON.parse(src('manifest.json'));
 const icon = /'(data:[^']+)'/.exec(src('icon.js'))[1];
@@ -55,5 +55,5 @@ else new MutationObserver((_, o) => { if (document.documentElement) { o.disconne
 })();
 `);
 // Rozšírenie pre Chrome, Edge, Operu, Brave a Vivaldi. Súbory sú v koreni ZIPu, aby po rozbalení nevznikol priečinok v priečinku.
-execFileSync('zip', ['-q', '-X', '-r', '-FS', fileURLToPath(new URL('stiahnut/UIS2.zip', import.meta.url)), 'manifest.json', 'icon.js', 'i18n.js', 'content.js', 'style.css', 'icons', '-x', '*.DS_Store'], { cwd: fileURLToPath(new URL('uis-po-starom/', import.meta.url)) });
+execFileSync('zip', ['-q', '-X', '-r', '-FS', fileURLToPath(new URL('stiahnut/UIS2.zip', import.meta.url)), 'manifest.json', 'icon.js', 'i18n.js', 'content.js', 'style.css', 'icons', '-x', '*.DS_Store'], { cwd: fileURLToPath(new URL('uis2/', import.meta.url)) });
 console.log(`UIS 2 ${version}: stiahnut/`);
