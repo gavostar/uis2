@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         UIS 2
 // @namespace    https://github.com/gavostar/uis2
-// @version      1.0.2
+// @version      1.0.3
 // @description  Prehľadný vzhľad pre UIS Ekonomickej univerzity v Bratislave. Neoficiálne, zadarmo.
 // @author       double_g.__
 // @homepageURL  https://github.com/gavostar/uis2
@@ -575,6 +575,7 @@ html.po-on .po-seg button[aria-pressed="true"] { background: var(--card); color:
   html.po-on .po-tabs > .po-active, html.po-nav-open .po-tabs > button.po-burger { color: var(--link); font-weight: 700; }
   html.po-nav-open .po-tabs > .po-active { color: var(--muted); font-weight: 500; }
   .po-tabs .po-i { width: 23px; height: 23px; }
+  html.po-on .po-nav-main > a:nth-child(-n + 4) { display: none; }
   .po-nav { width: 100%; bottom: calc(61px + env(safe-area-inset-bottom)); padding: 12px 6px 24px; border: 0; transform: translateY(24px); opacity: 0; transition: transform .16s, opacity .16s, visibility .16s; }
   .po-nav-open .po-nav { opacity: 1; }
   html.po-nav-open { overflow: hidden; }
@@ -670,6 +671,7 @@ globalThis.UIS2_DICT = {
   'Moje štúdium': ['My studies', 'Moje studium'],
   'Predmety': ['Courses', 'Předměty'],
   'Skúšky': ['Exams', 'Zkoušky'],
+  'Hodnotenie': ['Assessment', 'Hodnocení'],
   'Priebežné hodnotenie': ['Continuous assessment', 'Průběžné hodnocení'],
   'Rozvrh': ['Timetable', 'Rozvrh'],
   'Zápis predmetov': ['Course enrolment', 'Zápis předmětů'],
@@ -1323,8 +1325,8 @@ globalThis.UIS2_DICT = {
       ['home', 'Domov', '/auth/'],
       ['exam', 'Skúšky', study(`${S}terminy_seznam.pl`)],
       ['calendar', 'Rozvrh', timetableUrl()],
-      ['book', 'Predmety', study(`${S}pruchod_studiem.pl`)],
       ['points', 'Priebežné hodnotenie', study(`${S}list.pl`)],
+      ['book', 'Predmety', study(`${S}pruchod_studiem.pl`)],
       ['pen', 'Zápis predmetov', study(`${S}registrace.pl`)],
     ]],
     ['Moje štúdium', [
@@ -2201,7 +2203,7 @@ globalThis.UIS2_DICT = {
         h('summary', { onclick: (e) => store.set(key, e.currentTarget.parentElement.open ? null : '1') }, h('span', {}, group), icon('down', 'po-i-down')), links);
     }));
     const tabs = h('nav', { class: 'po-tabs', 'aria-label': 'Rýchle menu' },
-      NAV()[0][1].slice(0, 4).map(([i, label, href]) => h('a', { href, class: isHere(href) ? 'po-active' : '', 'aria-current': isHere(href) ? 'page' : null }, icon(i), h('span', {}, label))), burger);
+      NAV()[0][1].slice(0, 4).map(([i, label, href]) => h('a', { href, class: isHere(href) ? 'po-active' : '', 'aria-current': isHere(href) ? 'page' : null }, icon(i), h('span', {}, i === 'points' ? 'Hodnotenie' : label))), burger);
     const shade = h('div', { class: 'po-shade', onclick: toggleNav });
     document.body.prepend(top, nav, shade, tabs);
     document.addEventListener('keydown', (e) => {

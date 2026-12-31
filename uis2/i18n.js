@@ -5,6 +5,7 @@ globalThis.UIS2_DICT = {
   'Moje štúdium': ['My studies', 'Moje studium'],
   'Predmety': ['Courses', 'Předměty'],
   'Skúšky': ['Exams', 'Zkoušky'],
+  'Hodnotenie': ['Assessment', 'Hodnocení'],
   'Priebežné hodnotenie': ['Continuous assessment', 'Průběžné hodnocení'],
   'Rozvrh': ['Timetable', 'Rozvrh'],
   'Zápis predmetov': ['Course enrolment', 'Zápis předmětů'],

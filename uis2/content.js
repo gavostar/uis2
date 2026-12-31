@@ -425,8 +425,8 @@
       ['home', 'Domov', '/auth/'],
       ['exam', 'Skúšky', study(`${S}terminy_seznam.pl`)],
       ['calendar', 'Rozvrh', timetableUrl()],
-      ['book', 'Predmety', study(`${S}pruchod_studiem.pl`)],
       ['points', 'Priebežné hodnotenie', study(`${S}list.pl`)],
+      ['book', 'Predmety', study(`${S}pruchod_studiem.pl`)],
       ['pen', 'Zápis predmetov', study(`${S}registrace.pl`)],
     ]],
     ['Moje štúdium', [
@@ -1303,7 +1303,7 @@
         h('summary', { onclick: (e) => store.set(key, e.currentTarget.parentElement.open ? null : '1') }, h('span', {}, group), icon('down', 'po-i-down')), links);
     }));
     const tabs = h('nav', { class: 'po-tabs', 'aria-label': 'Rýchle menu' },
-      NAV()[0][1].slice(0, 4).map(([i, label, href]) => h('a', { href, class: isHere(href) ? 'po-active' : '', 'aria-current': isHere(href) ? 'page' : null }, icon(i), h('span', {}, label))), burger);
+      NAV()[0][1].slice(0, 4).map(([i, label, href]) => h('a', { href, class: isHere(href) ? 'po-active' : '', 'aria-current': isHere(href) ? 'page' : null }, icon(i), h('span', {}, i === 'points' ? 'Hodnotenie' : label))), burger);
     const shade = h('div', { class: 'po-shade', onclick: toggleNav });
     document.body.prepend(top, nav, shade, tabs);
     document.addEventListener('keydown', (e) => {

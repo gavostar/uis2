@@ -553,6 +553,7 @@ html.po-on .po-seg button[aria-pressed="true"] { background: var(--card); color:
   html.po-on .po-tabs > .po-active, html.po-nav-open .po-tabs > button.po-burger { color: var(--link); font-weight: 700; }
   html.po-nav-open .po-tabs > .po-active { color: var(--muted); font-weight: 500; }
   .po-tabs .po-i { width: 23px; height: 23px; }
+  html.po-on .po-nav-main > a:nth-child(-n + 4) { display: none; }
   .po-nav { width: 100%; bottom: calc(61px + env(safe-area-inset-bottom)); padding: 12px 6px 24px; border: 0; transform: translateY(24px); opacity: 0; transition: transform .16s, opacity .16s, visibility .16s; }
   .po-nav-open .po-nav { opacity: 1; }
   html.po-nav-open { overflow: hidden; }
