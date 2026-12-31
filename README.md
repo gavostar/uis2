@@ -433,6 +433,57 @@ UIS otváraj vo Firefoxe.
 
 <sub>Skutočné snímky z UIS 2. Mená sú zakryté.</sub>
 
+## Ako UIS 2 vypnúť alebo odstrániť
+
+**Len na chvíľu:** v UIS klikni vpravo hore na tri bodky a vyber **Vypnúť nový vzhľad**. Späť ho zapneš tlačidlom vpravo dole.
+
+**Natrvalo:** vyber si svoj prehliadač. V UIS sa tým nič nezmení, tvoje údaje, skúšky aj zápisy ostanú tak, ako sú.
+
+<details>
+<summary><b>Chrome, Edge, Opera, Brave, Vivaldi</b></summary>
+<br>
+
+1. Otvor stránku s rozšíreniami, tú istú ako pri inštalácii (v Chrome `chrome://extensions`).
+2. Pri **UIS2** klikni na **Odstrániť** (Remove) a potvrď.
+3. Zmaž priečinok **UIS2** aj súbor **UIS2.zip**.
+4. Prepínač **Režim pre vývojárov** môžeš vypnúť, ak ho nepotrebuješ na nič iné.
+5. Obnov stránku UIS.
+
+</details>
+
+<details>
+<summary><b>Firefox a Android</b></summary>
+<br>
+
+1. Klikni na ikonku **Tampermonkey** a otvor **Ovládací panel** (Dashboard). Na Androide ho nájdeš v menu Firefoxu medzi rozšíreniami.
+2. Pri **UIS 2** klikni na kôš a potvrď.
+3. Ak Tampermonkey nepoužívaš na nič iné, odstráň ho medzi doplnkami Firefoxu.
+4. Obnov stránku UIS.
+
+</details>
+
+<details>
+<summary><b>iPhone a iPad</b></summary>
+<br>
+
+1. Podrž prst na aplikácii **Userscripts** a vyber **Odstrániť apku** (Remove App). Tým zmizne aj povolenie v Safari.
+2. V aplikácii **Súbory** pozri, či nezostal priečinok **Userscripts** so súborom UIS 2. Ak áno, zmaž ho.
+3. Obnov stránku UIS.
+
+Používaš v Userscripts aj iné skripty? Aplikáciu nechaj a zmaž len súbor UIS 2.
+
+</details>
+
+<details>
+<summary><b>Safari na Macu</b></summary>
+<br>
+
+1. Otvor **Safari → Nastavenia → Rozšírenia** a zruš zaškrtnutie pri **Userscripts**.
+2. Ak Userscripts nepoužívaš na nič iné, presuň aplikáciu z priečinka Aplikácie do koša. Inak v nej zmaž len skript **UIS 2**.
+3. Obnov stránku UIS.
+
+</details>
+
 ## Otázky
 
 <details>
@@ -466,14 +517,6 @@ Tampermonkey a Userscripts robia iní autori.
 **Firefox a Android:** Tampermonkey ju stiahne sám.
 
 **iPhone, iPad a Safari:** zopakuj krok s otvorením súboru UIS 2.
-
-</details>
-
-<details>
-<summary><b>Ako sa vrátim k pôvodnému UIS?</b></summary>
-<br>
-
-V UIS klikni vpravo hore na tri bodky a vyber **Vypnúť nový vzhľad**. Natrvalo ho odstrániš medzi rozšíreniami, prípadne v Tampermonkey alebo Userscripts.
 
 </details>
 
