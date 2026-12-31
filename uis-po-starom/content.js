@@ -15,6 +15,7 @@
   const EMBED = window.self !== window.top;
   const OFF_KEY = 'uis-po-starom:off';
   const S = '/auth/student/';
+  const PUBLIC = location.pathname === '/'; // úvodná stránka UIS pred prihlásením
 
   const INSTAGRAM = 'double_g.__'; // odkaz v ozname na domovskej stránke
 
@@ -1224,7 +1225,10 @@
   function build() {
     const main = $('#stranka main') || $('main');
     // Prihlasovacia stránka a tlačové výstupy ostávajú pôvodné.
-    if (!main || !$('.user-info')) return;
+    if (!main || !$('.user-info')) {
+      if (!EMBED && $('input[type=password]')) hello();
+      return;
+    }
 
     if (EMBED) {
       root.classList.add('po-on', 'po-embed');
@@ -1341,7 +1345,18 @@
       h('link', { rel: 'apple-touch-icon', href: globalThis.UIS2_ICON }));
   }
 
+  // Pred prihlásením UIS nemeníme, len dáme vedieť, že UIS 2 je zapnuté.
+  function hello() {
+    const place = $('#stranka');
+    if (!place || $('.po-hello')) return;
+    const en = root.lang === 'en';
+    place.before(h('div', { class: 'po-hello' },
+      h('p', {}, h('strong', {}, en ? 'UIS 2 is on.' : 'UIS 2 je zapnuté.'), en ? ' You will see the new look after you log in.' : ' Nový vzhľad uvidíš po prihlásení.'),
+      PUBLIC ? h('a', { href: '/auth/' }, en ? 'Log in' : 'Prihlásiť sa') : null));
+  }
+
   async function start() {
+    if (PUBLIC) { hello(); return; }
     brandTab();
     if (wrongLang()) return;
     await loadNames();
@@ -1355,6 +1370,8 @@
     }
   }
 
+  if (PUBLIC && (EMBED || store.get(OFF_KEY))) return;
+
   if (store.get(OFF_KEY)) {
     if (EMBED) return;
     const add = () => $('.user-info') && document.body.append(h('button', {
@@ -1365,7 +1382,7 @@
   }
 
   if (document.readyState === 'loading') {
-    root.classList.add('po-loading');
+    if (!PUBLIC) root.classList.add('po-loading');
     if (EMBED) root.classList.add('po-frame');
     setTimeout(() => root.classList.remove('po-loading'), 3000); // poistka
     document.addEventListener('DOMContentLoaded', start);
