@@ -30,6 +30,16 @@
    * UIS si jazyk nepamätá, drží ho len parameter lang v adrese. Voľbu si preto pamätáme my
    * a pridávame ju do odkazov. Stránky, ktoré kreslíme sami, čítame vždy po slovensky a prekladáme. */
   const LANG_KEY = 'uis2:lang';
+
+  /* ---------- svetlý a tmavý vzhľad ---------- */
+  const THEME_KEY = 'uis2:tema'; // light | dark | auto
+  const nightly = matchMedia('(prefers-color-scheme: dark)');
+  const theme = () => store.get(THEME_KEY) || 'light';
+  const paintTheme = () => root.classList.toggle('po-dark', !EMBED && !store.get(OFF_KEY) && (theme() === 'dark' || (theme() === 'auto' && nightly.matches)));
+  paintTheme();
+  nightly.addEventListener?.('change', paintTheme);
+  const themeItems = () => [['Vzhľad', null], ...[['Svetlý', 'light'], ['Tmavý', 'dark'], ['Podľa zariadenia', 'auto']]
+    .map(([l, v]) => [l, () => { store.set(THEME_KEY, v); paintTheme(); }, () => v === theme()])];
   const picked = store.get(LANG_KEY);
   // Úvodná stránka má texty priamo z UIS, preto sa tam riadime jazykom, v ktorom prišla.
   const LANG = !PUBLIC && ['sk', 'en', 'cz'].includes(picked) ? picked : ({ cs: 'cz', en: 'en' }[root.lang] || 'sk');
@@ -409,21 +419,20 @@
       : `${S}moje_studium.pl`;
   }
 
+  // Prvá skupina je vždy na očiach (na mobile dolná lišta), ostatné sa rozbaľujú.
   const NAV = () => [
     ['', [
       ['home', 'Domov', '/auth/'],
+      ['exam', 'Skúšky', study(`${S}terminy_seznam.pl`)],
+      ['calendar', 'Rozvrh', timetableUrl()],
+      ['book', 'Predmety', study(`${S}pruchod_studiem.pl`)],
+      ['points', 'Priebežné hodnotenie', study(`${S}list.pl`)],
+      ['pen', 'Zápis predmetov', study(`${S}registrace.pl`)],
     ]],
     ['Moje štúdium', [
-      ['book', 'Predmety', study(`${S}pruchod_studiem.pl`)],
-      ['exam', 'Skúšky', study(`${S}terminy_seznam.pl`)],
-      ['points', 'Priebežné hodnotenie', study(`${S}list.pl`)],
-      ['calendar', 'Rozvrh', timetableUrl()],
-      ['pen', 'Zápis predmetov', study(`${S}registrace.pl`)],
       ['paper', 'Záverečná práca', study(`${S}zp_temata.pl`)],
       ['cap', 'Štátne skúšky', study(`${S}vysledky_sz.pl`)],
       ['upload', 'Odovzdávanie prác', study(`${S}odevzdavarny.pl`)],
-    ]],
-    ['O mojom štúdiu', [
       ['person', 'Prehľad štúdií', study(`${S}moje_studium.pl`)],
       ['info', 'Informácie o štúdiu', study(`${S}studium.pl`)],
       ['check', 'Kontrola plánu', study('/auth/studijni/studijni_povinnosti.pl')],
@@ -473,7 +482,7 @@
     build(box, () => closeLayer(lay));
     document.body.append(lay);
     root.classList.add('po-lock');
-    box.focus();
+    ($('[data-focus]', box) || box).focus();
   }
 
   // Klikateľná celá karta; odkazy a tlačidlá v nej fungujú samostatne.
@@ -563,7 +572,8 @@
   function menuButton(items, label = 'Ďalšie možnosti', cls = '') {
     const usable = items.filter(Boolean);
     const btn = h('button', { class: `po-iconbtn ${cls}`, type: 'button', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-label': label, title: label }, icon('dots', 'po-i-dots'));
-    const list = h('div', { class: 'po-menu', hidden: true }, usable.map(([text, act, on]) => (text === '-' ? h('hr', {}) : act == null ? h('div', { class: 'po-menu-head' }, text) : typeof act === 'string'
+    const list = h('div', { class: 'po-menu', hidden: true });
+    const fill = () => list.replaceChildren(...usable.map((x) => [x[0], x[1], typeof x[2] === 'function' ? x[2]() : x[2]]).map(([text, act, on]) => (text === '-' ? h('hr', {}) : act == null ? h('div', { class: 'po-menu-head' }, text) : typeof act === 'string'
       ? h('a', { href: act, class: on ? 'po-current' : '', 'aria-current': on ? 'true' : null }, text)
       : h('button', { type: 'button', class: on ? 'po-current' : '', 'aria-current': on ? 'true' : null, onclick: () => { hide(); act(); } }, text))));
     const hide = () => { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); openMenu = null; };
@@ -571,7 +581,7 @@
       e.stopPropagation();
       const was = list.hidden;
       openMenu?.();
-      if (was) { list.hidden = false; btn.setAttribute('aria-expanded', 'true'); openMenu = hide; }
+      if (was) { fill(); list.hidden = false; btn.setAttribute('aria-expanded', 'true'); openMenu = hide; }
     });
     return usable.length ? h('div', { class: 'po-menuwrap' }, btn, list) : null;
   }
@@ -620,7 +630,7 @@
     const ob = mk('obdobi', 'Obdobie');
     ob.addEventListener('change', () => go(`${path}?studium=${st.value};obdobi=${ob.value}`));
     st.addEventListener('change', () => go(`${path}?studium=${st.value}`));
-    return h('div', { class: 'po-picker' }, st, ob);
+    return h('div', { class: 'po-picker' }, st.options.length > 1 ? st : null, ob);
   }
 
   const DAYS = ['Ne', 'Po', 'Ut', 'St', 'Št', 'Pi', 'So'];
@@ -646,25 +656,32 @@
     x.outUntil && x.outUntil !== '--' ? t('Odhlásiť sa dá do {d}', { d: x.outUntil }) : null,
   ];
 
-  function examCard(x) {
+  function examCard(x, mine = []) {
     const full = x.cap != null && x.taken >= x.cap;
+    const same = !x.mine && mine.find((m) => m.code === x.code);
+    const clash = !x.mine && !same && mine.find((m) => +midnight(m.when) === +midnight(x.when));
     let action;
     if (x.mine) {
       action = x.links.signOut
-        ? h('button', { class: 'po-btn po-btn-in', type: 'button', title: 'Kliknutím sa odhlásiš', onclick: () => confirmGo({ title: 'Odhlásiť sa z termínu?', lines: examLines(x), yes: 'Odhlásiť sa z termínu', danger: true, url: x.links.signOut }) }, icon('check'), 'Prihlásený')
-        : h('span', { class: 'po-btn po-btn-in po-static' }, icon('check'), 'Prihlásený');
+        ? h('button', { class: 'po-btn po-btn-out', type: 'button', onclick: () => confirmGo({ title: 'Odhlásiť sa z termínu?', lines: examLines(x), yes: 'Odhlásiť sa z termínu', danger: true, url: x.links.signOut }) }, 'Odhlásiť sa')
+        : h('span', { class: 'po-muted' }, 'Odhlásiť sa už nedá');
     } else if (x.links.signIn) {
-      action = h('button', { class: 'po-btn', type: 'button', onclick: () => confirmGo({ title: 'Prihlásiť sa na termín?', lines: examLines(x), yes: 'Prihlásiť sa', url: x.links.signIn }) }, icon('plus'), 'Prihlásiť sa');
+      action = h('button', { class: 'po-btn po-btn-main', type: 'button', onclick: () => confirmGo({ title: 'Prihlásiť sa na termín?', lines: examLines(x), yes: 'Prihlásiť sa', url: x.links.signIn }) }, 'Prihlásiť sa');
     } else {
       action = h('span', { class: 'po-btn po-btn-off po-static' }, full ? 'Obsadené' : 'Nedostupné');
     }
+    const seats = x.mine ? h('span', { class: 'po-in' }, icon('check'), 'Prihlásený')
+      : x.cap != null ? h('span', { class: `po-seats ${full ? 'po-full' : ''}`, title: `${t('Prihlásení / kapacita')}: ${x.taken}/${x.cap}` }, full ? 'Plné' : t('Voľné miesta: {n}', { n: x.cap - x.taken })) : h('span', {});
     const card = h('article', { class: `po-exam ${x.mine ? 'po-mine' : ''}` },
       h('span', { class: 'po-time' }, timeLabel(x.when)),
       h('div', { class: 'po-exam-main' },
         h('h3', {}, dialogLink(`${x.code} – ${t(x.subject)}`, x.links.info || x.links.syllabus, 'Podrobnosti o termíne')),
         h('p', {}, [t(x.kind), x.room, x.teacher].filter(Boolean).join(' · ')),
-        x.until && x.until !== '--' ? h('p', { class: 'po-muted' }, `${t('prihlasovanie do')}: ${x.until}`) : null),
-      x.cap != null ? h('span', { class: `po-seats ${full ? 'po-full' : ''}`, title: 'Prihlásení / kapacita' }, `${x.taken}/${x.cap}`) : h('span', {}),
+        x.mine ? (x.outUntil && x.outUntil !== '--' ? h('p', { class: 'po-muted' }, t('Odhlásiť sa dá do {d}', { d: x.outUntil })) : null)
+          : x.until && x.until !== '--' ? h('p', { class: 'po-muted' }, `${t('prihlasovanie do')}: ${x.until}`) : null,
+        same ? h('p', { class: 'po-hint' }, t('Na tento predmet už máš termín {d}', { d: dateLabel(same.when) })) : null,
+        clash ? h('p', { class: 'po-hint' }, t('V tento deň už máš skúšku: {s}', { s: t(clash.subject) })) : null),
+      seats,
       action,
       menuButton([
         x.links.info && ['Podrobnosti o termíne', () => openDialog(x.links.info, 'Podrobnosti o termíne')],
@@ -680,15 +697,25 @@
 
   /* ---------- obrazovky ---------- */
 
+  // Ovládanie, ktoré patrí vedľa nadpisu stránky.
+  const withActions = (actions, content) => Object.assign(content, { actions: actions.filter(Boolean) });
+
   function viewExams(main) {
     const exams = parseExams(document);
     if (!exams) return null;
-    const saved = (() => { try { return JSON.parse(store.get('uis-po-starom:skusky')) || {}; } catch { return {}; } })();
-    const state = { open: saved.open ?? true, mine: saved.mine ?? true, closed: saved.closed ?? false, subject: '', q: '' };
+    const mine = exams.filter((x) => x.mine && x.when > new Date());
+    const TABS = [
+      ['mine', 'Moje', (x) => x.mine, 'Zatiaľ nemáš prihlásený žiadny termín.'],
+      ['open', 'Voľné', (x) => !x.mine && x.ok, 'Teraz sa nedá prihlásiť na žiadny termín.'],
+      ['closed', 'Nedostupné', (x) => !x.mine && !x.ok, 'Žiadne nedostupné termíny.'],
+    ];
+    const kept = (() => { try { return sessionStorage.getItem('uis2:skusky'); } catch { return null; } })();
+    const state = { tab: TABS.some(([k]) => k === kept) ? kept : mine.length ? 'mine' : 'open', subject: '', q: '' };
     const list = h('div', { class: 'po-exams', 'aria-live': 'polite' });
     const draw = () => {
       const q = norm(state.q);
-      const rows = exams.filter((x) => (x.mine ? state.mine : x.ok ? state.open : state.closed)
+      const [, , fits, none] = TABS.find(([k]) => k === state.tab);
+      const rows = exams.filter((x) => fits(x)
         && (!state.subject || x.code === state.subject)
         && (!q || norm(`${x.code} ${x.subject} ${t(x.subject)} ${x.teacher} ${x.room} ${dateLabel(x.when)}`).includes(q)));
       list.replaceChildren();
@@ -701,36 +728,35 @@
           group = h('div', { class: 'po-day-items' });
           list.append(h('section', { class: 'po-day' }, h('h2', {}, d, h('small', {}, untilLabel(x.when))), group));
         }
-        group.append(examCard(x));
+        group.append(examCard(x, mine));
       }
-      if (!rows.length) list.append(empty('Tomuto výberu nezodpovedá žiadny termín.'));
+      if (!rows.length) {
+        const other = !q && !state.subject && state.tab === 'mine' && exams.some(TABS[1][2]);
+        list.append(h('div', { class: 'po-blank' }, h('p', {}, q || state.subject ? 'Tomuto výberu nezodpovedá žiadny termín.' : none),
+          other ? h('button', { class: 'po-btn po-btn-main', type: 'button', onclick: () => pick('open') }, 'Pozrieť voľné termíny') : null));
+      }
     };
-    const chip = (key, label, n) => h('button', {
-      class: 'po-chip', type: 'button', 'aria-pressed': String(state[key]),
-      onclick: (e) => {
-        state[key] = !state[key];
-        e.currentTarget.setAttribute('aria-pressed', String(state[key]));
-        store.set('uis-po-starom:skusky', JSON.stringify({ open: state.open, mine: state.mine, closed: state.closed }));
-        draw();
-      },
-    }, icon('check'), `${t(label)} (${n})`);
+    const bar = h('div', { class: 'po-seg', role: 'group', 'aria-label': 'Zobraziť termíny' }, TABS.map(([k, label, f]) => h('button', {
+      type: 'button', 'data-tab': k, onclick: () => pick(k),
+    }, h('span', {}, label), h('b', {}, String(exams.filter(f).length)))));
+    const pick = (k) => {
+      state.tab = k;
+      try { sessionStorage.setItem('uis2:skusky', k); } catch { /* nevadí */ }
+      $$('button', bar).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === k)));
+      draw();
+    };
     const subjects = [...new Map(exams.map((x) => [x.code, x.subject]))].sort((a, b) => a[1].localeCompare(b[1], 'sk'));
     const tabs = $$('table.portal_menu', main)[1];
-    draw();
-    return ['Skúšky',
-      studyPicker(main),
+    pick(state.tab);
+    return withActions([studyPicker(main), calendarButton(null, exams)], ['Skúšky',
+      bar,
       h('div', { class: 'po-toolbar' },
-        chip('open', 'Dostupné', exams.filter((x) => !x.mine && x.ok).length),
-        chip('mine', 'Moje', exams.filter((x) => x.mine).length),
-        chip('closed', 'Nedostupné', exams.filter((x) => !x.mine && !x.ok).length),
-        h('span', { class: 'po-grow' }),
-        h('select', { 'aria-label': 'Predmet', onchange: (e) => { state.subject = e.target.value; draw(); } },
-          h('option', { value: '' }, 'Všetky predmety'), subjects.map(([c, n]) => h('option', { value: c }, n))),
-        h('input', { type: 'search', placeholder: 'Filter', 'aria-label': 'Filter termínov', oninput: (e) => { state.q = e.target.value; draw(); } }),
-        calendarButton(null, exams)),
+        h('input', { type: 'search', placeholder: 'Hľadať termín, učiteľa, učebňu', 'aria-label': 'Filter termínov', oninput: (e) => { state.q = e.target.value; draw(); } }),
+        subjects.length > 1 ? h('select', { 'aria-label': 'Predmet', onchange: (e) => { state.subject = e.target.value; draw(); } },
+          h('option', { value: '' }, 'Všetky predmety'), subjects.map(([c, n]) => h('option', { value: c }, n))) : null),
       list,
       tabs ? h('p', { class: 'po-links' }, $$('td:not(.active) a', tabs).map((a) => h('a', { href: a.href }, txt(a)))) : null,
-    ];
+    ]);
   }
 
   function viewSubjects(main) {
@@ -743,8 +769,7 @@
     const stats = parseStats(document);
     const pick = (re) => stats?.find(([k]) => re.test(k))?.[1];
     const tabs = $$('table.portal_menu', main)[1];
-    return ['Predmety',
-      studyPicker(main),
+    return withActions([studyPicker(main)], ['Predmety',
       stats ? h('div', { class: 'po-tiles', id: 'prehlady' }, [
         ['Zapísané kredity', pick(/zapísaných kreditov/i)],
         ['Získané kredity', pick(/získaných kreditov/i)],
@@ -766,7 +791,7 @@
           ])), () => s.syllabus && openSubject(s.name, s.syllabus))))),
       stats ? panel('Všetky štatistiky za obdobie', null, false, h('table', { class: 'po-table' }, h('tbody', {}, stats.map(([k, v]) => h('tr', {}, h('td', {}, k), h('td', {}, v)))))) : null,
       tabs ? h('p', { class: 'po-links' }, $$('td:not(.active) a', tabs).map((a) => h('a', { href: a.href }, txt(a)))) : null,
-    ];
+    ]);
   }
 
   function viewGrades(main) {
@@ -779,8 +804,7 @@
     if (!rows.length) return null;
     const num = (s) => { const n = parseFloat(String(s ?? '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
     const fmt = (n) => String(Math.round(n * 100) / 100).replace('.', ',');
-    return ['Priebežné hodnotenie',
-      studyPicker(main),
+    return withActions([studyPicker(main)], ['Priebežné hodnotenie',
       rows.map((s) => {
         const m = /^(\S+)\s+(.*)$/.exec(s.name) || [null, '', s.name];
         return h('article', { class: 'po-grade' },
@@ -790,29 +814,32 @@
             const nums = items.flatMap((i) => (i.list || []).map(num)).filter((n) => n != null);
             const dec = (v) => String(v).replace(/\./g, ',');
             return h('table', { class: 'po-table po-points' },
-              h('colgroup', {}, h('col'), h('col', { class: 'po-c' }), h('col', { class: 'po-c' }), h('col', { class: 'po-c' })),
-              h('thead', {}, h('tr', {}, ['Hárok', 'Minimum', 'Maximum', 'Body'].map((x) => h('th', { scope: 'col' }, x)))),
+              h('colgroup', {}, h('col'), h('col', { class: 'po-c' })),
+              h('thead', {}, h('tr', {}, ['Hárok', 'Body'].map((x) => h('th', { scope: 'col' }, x)))),
               h('tbody', {}, items.map((i) => {
                 const got = i.list?.length === 1 ? num(i.points) : null;
                 const low = got != null && num(i.min) != null && got < num(i.min);
                 return h('tr', {},
-                  h('td', {}, i.title),
-                  h('td', {}, i.min ? dec(i.min) : '–'),
-                  h('td', {}, i.max ? dec(i.max) : '–'),
-                  h('td', { class: low ? 'po-low' : '' }, dec(i.points), low ? h('small', {}, 'pod minimom') : null));
+                  h('td', {}, i.title, num(i.min) ? h('small', {}, `${t('minimum')} ${dec(i.min)}`) : null),
+                  h('td', { class: low ? 'po-low' : '' }, dec(i.points), num(i.max) ? h('span', { class: 'po-of' }, ` / ${dec(i.max)}`) : null,
+                    low ? h('small', {}, 'pod minimom') : null,
+                    got != null && num(i.max) > 0 ? h('i', { class: 'po-meter', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.max(0, Math.min(100, (got / num(i.max)) * 100))}%` })) : null));
               })),
-              nums.length > 1 ? h('tfoot', {}, h('tr', {}, h('td', { colspan: '3', title: 'Obyčajný súčet všetkých číselných hárkov' }, 'Súčet zadaných bodov'), h('td', {}, fmt(nums.reduce((a, b) => a + b, 0))))) : null);
+              nums.length > 1 ? h('tfoot', {}, h('tr', {}, h('td', { title: 'Obyčajný súčet všetkých číselných hárkov' }, 'Súčet zadaných bodov'), h('td', {}, fmt(nums.reduce((a, b) => a + b, 0))))) : null);
           }, s.href));
       }),
-      h('p', { class: 'po-muted' }, 'Dochádzku a nastavenie upozornení nájdeš cez „Pôvodná stránka“ hore.'),
-    ];
+      h('p', { class: 'po-muted' }, 'Dochádzku a nastavenie upozornení nájdeš cez „Pôvodná stránka“ dole.'),
+    ]);
   }
 
   const FULL_DAY = { Po: 'Pondelok', Ut: 'Utorok', St: 'Streda', Št: 'Štvrtok', Pi: 'Piatok', So: 'Sobota', Ne: 'Nedeľa' };
-  const lessonCard = (l, day) => {
+  const lessonCard = (l, day, live) => {
     const open = () => openSubject(l.subject, l.href, { ...l, day });
-    return clickable(h('article', { class: `po-lesson ${l.lecture ? 'po-lecture' : ''}` },
-      h('span', { class: 'po-muted' }, l.time),
+    const m = /(\d+):(\d+)\D+(\d+):(\d+)/.exec(l.time);
+    const n = new Date(), min = n.getHours() * 60 + n.getMinutes();
+    const now = live && m && min >= m[1] * 60 + +m[2] && min <= m[3] * 60 + +m[4];
+    return clickable(h('article', { class: `po-lesson ${l.lecture ? 'po-lecture' : ''} ${now ? 'po-now' : ''}` },
+      h('span', { class: 'po-muted' }, l.time, now ? h('b', {}, 'práve teraz') : null),
       h('h3', {}, h('button', { class: 'po-linkbtn', type: 'button', onclick: open }, l.subject)),
       h('p', { class: 'po-room' }, l.room || t('učebňa neuvedená')),
       h('p', {}, l.teacher),
@@ -943,16 +970,27 @@
     const today = running ? DAYS[now.getDay()] : null;
     const free = [...new Set(tt.days.flatMap((d) => d.items.flatMap(freeDates)))].sort((a, b) => a - b).map((x) => shortDate(new Date(x)));
     const state = tt.to && now > tt.to ? 'Výučba sa už skončila.' : tt.from && now < tt.from ? t('Výučba sa začne {d}.', { d: untilLabel(tt.from) }) : 'Výučba práve prebieha.';
-    return [/^Osobný rozvrh/.test(txt($('#titulek h1'))) ? 'Rozvrh' : txt($('#titulek h1')) || 'Rozvrh',
+    const own = /^Osobný rozvrh/.test(txt($('#titulek h1')));
+    const live = today ? new Set(lessonsOn(tt, now).items) : new Set();
+    // Na mobile sa ukazuje jeden deň, na počítači celý týždeň.
+    const first = tt.days.find((d) => d.name === today) || tt.days.find((d) => d.items.length) || tt.days[0];
+    const week = h('div', { class: 'po-week' }, tt.days.map((d) => h('section', { class: `${d.name === today ? 'po-today' : ''} ${d === first ? 'po-shown' : ''}`, 'data-day': d.name },
+      h('h2', {}, FULL_DAY[d.name] || d.name),
+      d.items.length ? d.items.map((l) => lessonCard(l, d.name, live.has(l))) : empty('Voľno'))));
+    const days = h('div', { class: 'po-seg po-days', role: 'group', 'aria-label': 'Deň' }, tt.days.map((d) => h('button', {
+      type: 'button', 'aria-pressed': String(d === first), 'aria-label': FULL_DAY[d.name],
+      onclick: (e) => {
+        $$('button', days).forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+        $$('section', week).forEach((x) => x.classList.toggle('po-shown', x.dataset.day === d.name));
+      },
+    }, h('span', {}, d.name), h('b', {}, String(d.items.length)))));
+    return withActions([own ? calendarButton(tt, null) : null], [own ? 'Rozvrh' : txt($('#titulek h1')) || 'Rozvrh',
       tt.from && tt.to ? h('div', { class: `po-period ${running ? 'po-running' : ''}` },
         h('strong', {}, `${t('Výučba')} ${shortDate(tt.from)} – ${shortDate(tt.to)}`), h('span', {}, state),
-        free.length ? h('span', {}, `${t('Voľno')}: ${free.join(', ')}`) : null,
-        h('span', { class: 'po-grow' }), /^Osobný rozvrh/.test(txt($('#titulek h1'))) ? calendarButton(tt, null) : null) : null,
-      h('div', { class: 'po-week' }, tt.days.map((d) => h('section', { class: d.name === today ? 'po-today' : '' },
-        h('h2', {}, FULL_DAY[d.name] || d.name),
-        d.items.length ? d.items.map((l) => lessonCard(l, d.name)) : empty('Voľno')))),
-      h('p', { class: 'po-muted' }, 'Klikni na predmet a uvidíš učebňu, poznámky a informácie o predmete. Tlač do PDF je cez „Pôvodná stránka“ hore.'),
-    ];
+        free.length ? h('span', {}, `${t('Voľno')}: ${free.join(', ')}`) : null) : null,
+      days, week,
+      h('p', { class: 'po-muted' }, 'Klikni na predmet a uvidíš učebňu, poznámky a informácie o predmete. Tlač do PDF je cez „Pôvodná stránka“ dole.'),
+    ]);
   }
 
   function todayPanel(tt, doc) {
@@ -960,7 +998,7 @@
     const r = lessonsOn(tt, now);
     const day = DAYS[now.getDay()];
     const out = [];
-    if (r.items.length) out.push(...r.items.map((l) => lessonCard(l, day)));
+    if (r.items.length) out.push(...r.items.map((l) => lessonCard(l, day, true)));
     else if (r.state === 'after') {
       out.push(empty(t('Výučba sa skončila {d}, dnes sa neučí.', { d: shortDate(tt.to) })));
       const link = $$('main a[href*="harmonogram.pl"]', doc)[0];
@@ -981,37 +1019,55 @@
     return out;
   }
 
+  // Zoznam všetkých aplikácií z domovskej stránky UIS.
+  const parseApps = (main) => $$('[id^="sekce-"]', main).map((s) => {
+    const links = $$('.polozky li a', s);
+    const walker = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
+    let title = '';
+    while (!title && walker.nextNode()) {
+      const n = walker.currentNode;
+      if (n.textContent.trim() && !n.parentElement.closest('a,script,style')) title = n.textContent.trim();
+    }
+    return { title, links };
+  }).filter((s) => s.links.length);
+
+  // Prečítané upozornenie sa dá skryť; keď UIS pošle iné, ukáže sa znova.
+  function noticeBox(notes) {
+    const text = notes.map(txt).join('|');
+    let id = 0;
+    for (const ch of text) id = (id * 31 + ch.codePointAt(0)) | 0;
+    if (!text || store.get('uis2:skryte') === String(id)) return null;
+    const box = h('div', { class: 'po-alert po-notice' },
+      h('div', {}, h('strong', {}, 'Upozornenie z UIS'), notes.map((n) => h('p', {}, n.matches('a') ? h('a', { href: n.href }, txt(n)) : txt(n)))),
+      h('button', { class: 'po-iconbtn', type: 'button', title: 'Skryť upozornenie', 'aria-label': 'Skryť upozornenie', onclick: () => { store.set('uis2:skryte', String(id)); box.remove(); } }, icon('close')));
+    return box;
+  }
+
   function viewHome(main) {
     const portal = `${S}moje_studium.pl`;
     const examsUrl = `${S}terminy_seznam.pl`;
     const notes = $$('.zasadka a, .uis_msg', main);
-    const sections = $$('[id^="sekce-"]', main).map((s) => {
-      const links = $$('.polozky li a', s);
-      const walker = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
-      let title = '';
-      while (!title && walker.nextNode()) {
-        const n = walker.currentNode;
-        if (n.textContent.trim() && !n.parentElement.closest('a,script,style')) title = n.textContent.trim();
-      }
-      return { title, links };
-    }).filter((s) => s.links.length);
+    const sections = parseApps(main);
     if (!sections.length) return null;
 
     const portalDoc = load(portal);
     return ['Domov',
-      h('aside', { class: 'po-author' },
-        h('p', {}, h('strong', {}, 'UIS2'), ` ${t('je neoficiálny rebrand školského UIS. Máš pripomienku alebo návrh? Napíš mi na')} `,
-          h('a', { href: `https://www.instagram.com/${INSTAGRAM}/`, target: '_blank', rel: 'noopener noreferrer' }, 'Instagram'), '.')),
-      notes.length ? h('div', { class: 'po-alert' }, h('strong', {}, 'Upozornenie z UIS'), notes.map((n) => h('p', {}, n.matches('a') ? h('a', { href: n.href }, txt(n)) : txt(n)))) : null,
+      noticeBox(notes),
       h('div', { class: 'po-two' },
-        panel('Moje najbližšie skúšky', null, true, lazy(load(examsUrl).then(parseExams), (all) => {
+        h('section', { class: 'po-card' }, lazy(load(examsUrl).then(parseExams), (all) => {
           if (!all) throw new Error('štruktúra');
-          const next = all.filter((x) => x.mine && x.when > new Date());
-          return [next.length ? h('ul', { class: 'po-next' }, next.map((x) => h('li', {},
-            h('span', { class: 'po-time' }, timeLabel(x.when)),
-            h('div', {}, dialogLink(x.subject, x.links.info, 'Podrobnosti o termíne'), h('p', { class: 'po-muted' }, [dateLabel(x.when), x.room].filter(Boolean).join(' · '))),
-            badge(untilLabel(x.when), 'po-soft')))) : empty('Nemáš prihlásený žiadny termín.'),
-          h('a', { class: 'po-more', href: examsUrl }, 'Všetky termíny a prihlasovanie')];
+          const [x, ...next] = all.filter((e) => e.mine && e.when > new Date());
+          const free = all.filter((e) => !e.mine && e.ok).length;
+          if (!x) return h('div', { class: 'po-hero po-hero-none' }, h('h2', {}, 'Nemáš prihlásenú žiadnu skúšku'), h('p', {}, free ? `${t('Termíny, na ktoré sa dá prihlásiť')}: ${free}` : 'Teraz sa nedá prihlásiť na žiadny termín.'), h('a', { class: 'po-btn', href: examsUrl }, 'Pozrieť termíny'));
+          return [
+            clickable(h('div', { class: 'po-hero' },
+              h('p', { class: 'po-hero-top' }, h('span', {}, 'Najbližšia skúška'), h('b', {}, untilLabel(x.when))),
+              h('h2', {}, dialogLink(x.subject, x.links.info, 'Podrobnosti o termíne')),
+              h('p', {}, [dateLabel(x.when), timeLabel(x.when), x.room].filter(Boolean).join(' · '))), () => x.links.info && openDialog(x.links.info, 'Podrobnosti o termíne')),
+            next.length ? h('ul', { class: 'po-next' }, next.map((e) => h('li', {},
+              h('div', {}, dialogLink(e.subject, e.links.info, 'Podrobnosti o termíne'), h('p', { class: 'po-muted' }, [dateLabel(e.when), timeLabel(e.when), e.room].filter(Boolean).join(' · '))),
+              badge(untilLabel(e.when), 'po-soft')))) : null,
+            h('a', { class: 'po-more', href: examsUrl }, 'Všetky termíny a prihlasovanie')];
         }, examsUrl)),
         panel(`${t('Dnešný rozvrh')}, ${dateLabel(new Date())}`, null, true, lazy(Promise.all([load(timetableUrl()).then(parseTimetable), portalDoc]), ([tt, doc]) => {
           if (!tt) throw new Error('štruktúra');
@@ -1029,13 +1085,13 @@
             ['Štipendiá', link(/vypl_stip/, portal)],
             ['Mobility', link(/podani_prihlasky/, portal)],
             ['Harmonogram akademického roka', link(/harmonogram\.pl/, portal)],
-          ], 'Ďalšie položky štúdia', 'po-red')),
+          ], 'Ďalšie položky štúdia')),
           h('div', { class: 'po-quick' }, [
-            ['book', 'Predmety', link(/pruchod_studiem/, `${S}pruchod_studiem.pl`)],
             ['points', 'Priebežné hodnotenie', link(/student\/list\.pl/, `${S}list.pl`)],
             ['pen', 'Zápis predmetov', link(/registrace\.pl/, `${S}registrace.pl`)],
             ['paper', 'Záverečná práca', link(/zp_temata/, `${S}zp_temata.pl`)],
-            ['cap', 'Štátne skúšky', link(/vysledky_sz/, `${S}vysledky_sz.pl`)],
+            ['euro', 'Školné a poplatky', link(/financovani\.pl/, `${S}financovani.pl`)],
+            ['paper', 'Potvrdenie o štúdiu', `${S}potvrzeni_o_studiu.pl`],
             ['calendar', 'Harmonogram roka', link(/harmonogram\.pl/, portal)],
           ].map(([i, l, u]) => h('a', { href: u }, icon(i), l))),
           table && table.rows.length > 2 ? h('a', { class: 'po-more', href: portal }, 'Prepnúť na iné štúdium') : null,
@@ -1043,6 +1099,8 @@
       }, portal)),
       panel('Všetky aplikácie UIS', sections.reduce((n, s) => n + s.links.length, 0), false,
         h('div', { class: 'po-all' }, sections.map((s) => h('section', {}, h('h3', {}, s.title), h('ul', {}, s.links.map((a) => h('li', {}, h('a', { href: a.href }, txt(a))))))))),
+      h('p', { class: 'po-muted po-foot' }, h('strong', {}, 'UIS2'), ` ${t('je neoficiálny rebrand školského UIS. Máš pripomienku alebo návrh? Napíš mi na')} `,
+        h('a', { href: `https://www.instagram.com/${INSTAGRAM}/`, target: '_blank', rel: 'noopener noreferrer' }, 'Instagram'), '.'),
     ];
   }
 
@@ -1151,9 +1209,57 @@
     }
   }
 
+  /* ---------- hľadanie: skratka na ktorúkoľvek časť UIS ---------- */
+
+  const ALSO = {
+    'Skúšky': 'terminy zapis na skusku prihlasenie exam', 'Rozvrh': 'hodiny vyuka timetable', 'Predmety': 'znamky kredity priemer index', 'Priebežné hodnotenie': 'body zapocet pisomka',
+    'Školné a poplatky': 'platba peniaze', 'Potvrdenie o štúdiu': 'tlacivo navsteva skoly', 'Ubytovanie': 'internat', 'Pošta': 'mail spravy', 'Záverečná práca': 'bakalarka diplomovka',
+  };
+  let searchData = null;
+  function openSearch() {
+    if ($('.po-layer')) return;
+    if (root.classList.contains('po-nav-open')) $('.po-burger').click();
+    layer('po-dialog-search', t('Hľadať v UIS'), (box, close) => {
+      const items = NAV().flatMap(([g, list]) => list.map(([i, label, href]) => ({ icon: i, label: t(label), group: t(g || 'Hlavné menu'), href, also: `${label} ${ALSO[label] || ''}` })));
+      let shown = [], at = 0;
+      const list = h('div', { class: 'po-results' });
+      const input = h('input', { type: 'search', 'data-focus': true, placeholder: 'Kam chceš ísť?', 'aria-label': 'Hľadať v UIS', autocomplete: 'off', oninput: () => { at = 0; draw(); } });
+      const mark = () => $$('a', list).forEach((a, i) => { a.classList.toggle('po-on-it', i === at); if (i === at) a.scrollIntoView({ block: 'nearest' }); });
+      const draw = () => {
+        const words = norm(input.value).split(/\s+/).filter(Boolean);
+        const first = (x) => (words.length && norm(x.label).startsWith(words[0]) ? 0 : 1);
+        shown = items.filter((x) => words.every((w) => norm(`${x.label} ${x.group} ${x.also || ''}`).includes(w)))
+          .sort((a, b) => first(a) - first(b)).slice(0, words.length ? 12 : 6);
+        list.replaceChildren(...shown.map((x) => h('a', {
+          href: withLang(x.href),
+          onclick: (e) => { if (!x.act || e.metaKey || e.ctrlKey) return; e.preventDefault(); close(); x.act(); },
+        }, icon(x.icon), h('span', {}, x.label), h('small', {}, x.group))));
+        if (!shown.length) list.append(empty('Nič sa nenašlo.'));
+        mark();
+      };
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = Math.max(0, Math.min(shown.length - 1, at + (e.key === 'ArrowDown' ? 1 : -1))); mark(); }
+        if (e.key === 'Enter') { e.preventDefault(); $$('a', list)[at]?.click(); }
+      });
+      box.append(h('div', { class: 'po-searchbar' }, icon('search'), input, h('button', { class: 'po-iconbtn', type: 'button', 'aria-label': 'Zavrieť', title: 'Zavrieť', onclick: close }, icon('close'))), list);
+      draw();
+      // Vlastné predmety a všetky aplikácie UIS sa dočítajú až pri prvom hľadaní.
+      searchData ||= Promise.all([
+        load(`${S}pruchod_studiem.pl`).then(parseSubjects).catch(() => null),
+        load('/auth/', LANG).then((d) => parseApps($('main', d))).catch(() => null),
+      ]);
+      searchData.then(([subjects, apps]) => {
+        const have = new Set(items.map((x) => norm(x.label)));
+        for (const s of subjects || []) if (s.syllabus) items.push({ icon: 'book', label: t(s.name), group: t('Môj predmet'), also: `${s.name} ${s.code}`, href: s.syllabus, act: () => openSubject(s.name, s.syllabus) });
+        for (const a of (apps || []).flatMap((s) => s.links.map((l) => ({ icon: 'apps', label: txt(l), group: s.title, href: l.href })))) if (!isAction(a.href) && !have.has(norm(a.label))) items.push(a);
+        if (box.isConnected) draw();
+      });
+    });
+  }
+
   /* ---------- rám stránky ---------- */
 
-  function shell() {
+  function shell(hasView) {
     const name = txt($('.user-info a')) || txt($$('#header .info div').pop());
     const photo = $('#pfp img')?.src;
     const pickLang = (code) => {
@@ -1165,16 +1271,20 @@
       const open = root.classList.toggle('po-nav-open');
       burger.setAttribute('aria-expanded', String(open));
     };
-    const burger = h('button', { class: 'po-iconbtn po-burger', type: 'button', 'aria-label': 'Menu', 'aria-expanded': 'false', onclick: toggleNav }, icon('menu'));
+    const isHere = (href) => new URL(href, location.origin).pathname === location.pathname;
+    const burger = h('button', { class: 'po-burger', type: 'button', 'aria-expanded': 'false', onclick: toggleNav }, icon('menu'), h('span', {}, 'Viac'));
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform);
     const top = h('header', { class: 'po-top' },
-      burger,
       h('a', { class: 'po-logo', href: '/auth/' }, 'UIS2', h('small', {}, 'EUBA')),
-      h('span', { class: 'po-grow' }),
+      h('button', { class: 'po-find', type: 'button', 'aria-label': 'Hľadať v UIS', onclick: openSearch }, icon('search'), h('span', {}, 'Hľadať v UIS'), h('kbd', {}, mac ? '⌘K' : 'Ctrl K')),
       h('a', { class: 'po-user', href: $('.user-info a')?.href || '/auth/' }, photo ? h('img', { src: photo, alt: '' }) : icon('person'), h('span', {}, name)),
       menuButton([
         ['Nastavenia UIS', '/auth/personalizace/pref.pl'],
         ['Správa účtov', '/auth/ca/ucet.pl'],
+        hasView && ['Pôvodná stránka', () => $('.po-flip').click()],
         ['Vypnúť nový vzhľad', () => { store.set(OFF_KEY, '1'); location.reload(); }],
+        ['-'],
+        ...themeItems(),
         ['-'],
         ['Jazyk', null],
         ...[['Slovenčina', 'sk'], ['English', 'en'], ['Čeština', 'cz']].map(([l, c]) => [l, () => pickLang(c), c === LANG]),
@@ -1182,16 +1292,22 @@
         ['Odhlásiť sa', '/auth/system/logout.pl'],
       ], 'Ďalšie možnosti'));
 
-    const nav = h('nav', { class: 'po-nav', 'aria-label': 'Hlavné menu' }, NAV().map(([group, items]) => [
-      group ? h('h2', {}, group) : null,
-      items.map(([i, label, href]) => {
-        const active = new URL(href, location.origin).pathname === location.pathname;
-        return h('a', { href, class: active ? 'po-active' : '', 'aria-current': active ? 'page' : null }, icon(i), h('span', {}, label));
-      }),
-    ]));
+    const nav = h('nav', { class: 'po-nav', 'aria-label': 'Hlavné menu' }, NAV().map(([group, items]) => {
+      const links = items.map(([i, label, href]) => h('a', { href, class: isHere(href) ? 'po-active' : '', 'aria-current': isHere(href) ? 'page' : null }, icon(i), h('span', {}, label)));
+      if (!group) return h('div', { class: 'po-nav-main' }, links);
+      const key = `uis2:menu:${norm(group)}`;
+      return h('details', { open: items.some(([, , href]) => isHere(href)) || store.get(key) === '1' },
+        h('summary', { onclick: (e) => store.set(key, e.currentTarget.parentElement.open ? null : '1') }, h('span', {}, group), icon('down', 'po-i-down')), links);
+    }));
+    const tabs = h('nav', { class: 'po-tabs', 'aria-label': 'Rýchle menu' },
+      NAV()[0][1].slice(0, 4).map(([i, label, href]) => h('a', { href, class: isHere(href) ? 'po-active' : '', 'aria-current': isHere(href) ? 'page' : null }, icon(i), h('span', {}, label))), burger);
     const shade = h('div', { class: 'po-shade', onclick: toggleNav });
-    document.body.prepend(top, nav, shade);
-    if (picked) $$('a', nav).forEach((a) => { a.href = withLang(a.href); });
+    document.body.prepend(top, nav, shade, tabs);
+    document.addEventListener('keydown', (e) => {
+      const typing = e.target.closest?.('input,textarea,select,[contenteditable]');
+      if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey)) { e.preventDefault(); openSearch(); }
+    });
+    if (picked) $$('a', nav).concat($$('a', tabs)).forEach((a) => { a.href = withLang(a.href); });
     // Skrytá šípka „hore“ z UIS pri každom posune spúšťala animáciu naprázdno.
     $('#automatic-go-to-container')?.remove();
     prefetchNav();
@@ -1223,6 +1339,15 @@
     history.replaceState(null, '', location.pathname + clean);
   }
 
+  // Pod obsahom odkaz na pôvodnú stránku, na pôvodnej stránke hore tlačidlo späť.
+  function originalSwitch() {
+    const turn = (on) => { root.classList.toggle('po-original', on); scrollTo(0, 0); };
+    return [
+      h('p', { class: 'po-tooriginal po-muted' }, `${t('Niečo ti tu chýba?')} `, h('button', { class: 'po-linkbtn po-flip', type: 'button', onclick: () => turn(true) }, 'Pôvodná stránka')),
+      h('button', { class: 'po-btn po-btn-main po-back', type: 'button', onclick: () => turn(false) }, 'Späť na nový vzhľad'),
+    ];
+  }
+
   function build() {
     const main = $('#stranka main') || $('main');
     // Prihlasovacia stránka a tlačové výstupy ostávajú pôvodné.
@@ -1248,7 +1373,7 @@
     }
     const crumbs = $$('nav .breadcrumb-item');
     root.classList.add('po-on');
-    shell();
+    shell(!!content);
     confirmQuickLinks();
     const active = $('.po-nav .po-active');
     if (active) active.parentElement.closest('.po-nav').scrollTop = Math.max(0, active.offsetTop - 200);
@@ -1259,17 +1384,12 @@
       const view = h('div', { class: 'po-view' },
         messages.map((m) => h('div', { class: `po-alert ${/error|chyb/i.test(m.className) ? 'po-error' : /info|ok|success/i.test(m.className) ? 'po-info' : ''}` }, h('p', {}, txt(m)))),
         content.slice(1));
-      const flip = h('button', {
-        class: 'po-btn po-flip', type: 'button',
-        onclick: () => {
-          const orig = root.classList.toggle('po-original');
-          flip.textContent = t(orig ? 'Nové zobrazenie' : 'Pôvodná stránka');
-        },
-      }, 'Pôvodná stránka');
-      holder.prepend(h('div', { class: 'po-pagehead' }, h('h1', {}, content[0]), flip), view);
+      const [bottom, flip] = originalSwitch();
+      view.append(bottom);
+      holder.prepend(h('div', { class: 'po-pagehead' }, h('h1', {}, content[0]), h('div', { class: 'po-actions' }, content.actions), flip), view);
       root.classList.add('po-has-view');
       // Odpoveď servera na akciu môže byť len v pôvodnom obsahu, preto ju ukážeme celú.
-      if (acted && !messages.length) flip.click();
+      if (acted && !messages.length) $('.po-flip').click();
     } else {
       const nav = NAV().flatMap(([, items]) => items).find(([, , u]) => new URL(u, location.origin).pathname === location.pathname);
       const own = txt($('#titulek h1', main));
@@ -1378,10 +1498,7 @@
       return GLYPHS[GLYPHS.findIndex((x, i) => i % 2 === 0 && x === id) + 1] || 'folder';
     };
 
-    const flip = h('button', {
-      class: 'po-btn po-flip', type: 'button',
-      onclick: () => { flip.textContent = t(root.classList.toggle('po-original') ? 'Nové zobrazenie' : 'Pôvodná stránka'); },
-    }, 'Pôvodná stránka');
+    const [bottom, flip] = originalSwitch();
     const view = h('div', { class: 'po-view po-public-view' },
       h('section', { class: 'po-login' },
         h('div', {},
@@ -1398,6 +1515,7 @@
         h('ul', {}, g.links.map((l) => h('li', {}, h('a', { class: l.main ? 'po-strong' : '', href: l.href }, l.text))))))));
 
     const holder = $('#stranka');
+    view.append(bottom);
     holder.prepend(h('div', { class: 'po-pagehead' }, h('h1', {}, pageTitle || 'UIS'), flip), view);
     document.body.prepend(h('header', { class: 'po-top' },
       h('a', { class: 'po-logo', href: `/?lang=${LANG}` }, 'UIS2', h('small', {}, 'EUBA')),
@@ -1405,7 +1523,7 @@
       h('div', { class: 'po-langs', role: 'group', 'aria-label': 'Jazyk' }, [['SK', 'sk', 'Slovenčina'], ['EN', 'en', 'English'], ['CZ', 'cz', 'Čeština']].map(([l, c, full]) => h('button', {
         type: 'button', title: full, 'aria-label': full, 'aria-pressed': String(c === LANG), onclick: () => pickLang(c),
       }, l))),
-      menuButton([['Vypnúť nový vzhľad', () => { store.set(OFF_KEY, '1'); location.reload(); }]], 'Ďalšie možnosti')));
+      menuButton([...themeItems(), ['-'], ['Vypnúť nový vzhľad', () => { store.set(OFF_KEY, '1'); location.reload(); }]], 'Ďalšie možnosti')));
     document.addEventListener('click', () => openMenu?.());
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenu?.(); });
     $('#automatic-go-to-container')?.remove();
@@ -1420,8 +1538,8 @@
     carryLang();
     try { PUBLIC ? buildPublic() : build(); } catch (e) {
       console.error('[UIS2]', e);
-      root.classList.remove('po-on', 'po-has-view', 'po-embed', 'po-public');
-      $$('.po-top,.po-nav,.po-shade,.po-view,.po-pagehead,.po-crumbs').forEach((n) => n.remove());
+      root.classList.remove('po-on', 'po-has-view', 'po-embed', 'po-public', 'po-dark');
+      $$('.po-top,.po-nav,.po-tabs,.po-shade,.po-view,.po-pagehead,.po-crumbs').forEach((n) => n.remove());
     } finally {
       root.classList.remove('po-loading');
     }
