@@ -56,5 +56,5 @@ else new MutationObserver((_, o) => { if (document.documentElement) { o.disconne
 })();
 `);
 // Rozšírenie pre Chrome, Edge, Operu, Brave a Vivaldi. Súbory sú v koreni ZIPu, aby po rozbalení nevznikol priečinok v priečinku.
-execFileSync('zip', ['-q', '-X', '-r', '-FS', fileURLToPath(new URL('stiahnut/UIS2.zip', import.meta.url)), 'manifest.json', 'icon.js', 'i18n.js', 'content.js', 'style.css', 'icons', '-x', '*.DS_Store'], { cwd: fileURLToPath(new URL('uis2/', import.meta.url)) });
+execFileSync('zip', ['-q', '-X', '-r', '-FS', fileURLToPath(new URL('stiahnut/UIS2.zip', import.meta.url)), 'manifest.json', 'icon.js', 'i18n.js', 'meniny.js', 'oslavy.js', 'content.js', 'style.css', 'icons', '-x', '*.DS_Store'], { cwd: fileURLToPath(new URL('uis2/', import.meta.url)) });
 console.log(`UIS 2 ${version}: stiahnut/`);

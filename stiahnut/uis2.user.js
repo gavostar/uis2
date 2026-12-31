@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         UIS 2
 // @namespace    https://github.com/gavostar/uis2
-// @version      1.3.0
+// @version      1.4.0
 // @description  Prehľadný vzhľad pre UIS Ekonomickej univerzity v Bratislave. Neoficiálne, zadarmo.
 // @author       double_g.__
 // @homepageURL  https://github.com/gavostar/uis2
@@ -19,7 +19,7 @@
 
 (function boot() {
 'use strict';
-const UIS2_VERSION = '1.3.0';
+const UIS2_VERSION = '1.4.0';
 globalThis.UIS2_BOOT = `(${boot})()`;
 const CSS = `
 /* UIS2 – vzhľad podľa AiS2. Všetko platí len pod triedou .po-on. */
@@ -711,6 +711,139 @@ html.po-on.po-signin #loginform[data-new-design="1"] > .loginform-section { grid
 html.po-on.po-signin #loginform { color: inherit; }
 html.po-on.po-signin #loginform[data-new-design="1"] > .loginform-section.alternatives > .loginalternative > span { display: flex; padding: 8px 16px; }
 html.po-on.po-signin #stranka > main { border: 0; }
+
+/* ---------- oslavy sviatkov ---------- */
+.po-party, .po-party * { box-sizing: border-box; }
+.po-party { position: fixed; inset: 0; z-index: 2000; display: flex; overflow: hidden auto; padding: 20px; background: radial-gradient(circle at 50% 40%, var(--b1), var(--b2) 75%); color: #fff; font-family: Roboto, "Helvetica Neue", Arial, sans-serif; text-align: center; cursor: crosshair; animation: po-party-in .3s ease both; }
+.po-party canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.po-party-rays { position: fixed; left: 50%; top: 42%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; background: repeating-conic-gradient(rgb(255 255 255 / .1) 0 9deg, transparent 9deg 18deg); -webkit-mask: radial-gradient(circle, #000, transparent 45%); mask: radial-gradient(circle, #000, transparent 45%); pointer-events: none; animation: po-party-spin 50s linear infinite; transition: opacity .4s; }
+.po-party-card { position: relative; width: 100%; max-width: 1100px; margin: auto; transition: opacity .1s; }
+.po-party-dark .po-party-card { opacity: 0; pointer-events: none; }
+.po-party-dark .po-party-rays { opacity: 0; }
+html.po-on .po-party p { margin: 0; color: #fff; }
+.po-party-face { display: block; font-size: clamp(54px, 11vh, 104px); line-height: 1.1; animation: po-party-bob 1.1s ease-in-out infinite alternate; }
+.po-party-flag { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 60%22%3E%3Cpath fill=%22%23fff%22 d=%22M0 0h90v20H0z%22/%3E%3Cpath fill=%22%230b4ea2%22 d=%22M0 20h90v20H0z%22/%3E%3Cpath fill=%22%23ee1c25%22 d=%22M0 40h90v20H0z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M12 11h32v20q0 14-16 20Q12 45 12 31z%22/%3E%3Cpath fill=%22%23ee1c25%22 d=%22M14 13h28v18q0 12.500-14 18Q14 43.500 14 31z%22/%3E%3Cpath fill=%22%230b4ea2%22 d=%22M16 38.500q2.500-4.500 6-2.500 1.500-5 6-5t6 5q3.500-2 6 2.500-3 7-12 10.500-9-3.500-12-10.500z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M26.500 15.500h3v4h5v3h-5v3.500h7v3h-7V34h-3v-5h-7v-3h7v-3.500h-5v-3h5z%22/%3E%3C/svg%3E") center / cover; }
+.po-party-face.po-party-flag { width: clamp(76px, 14vh, 128px); height: clamp(52px, 9.4vh, 86px); margin: 0 auto 16px; border-radius: 8px; box-shadow: 0 10px 40px rgb(0 0 0 / .5); }
+html.po-on .po-party :is(.po-party-name, .po-party-title, .po-party-big) { font-weight: 900; line-height: 1.04; letter-spacing: -.02em; text-transform: uppercase; overflow-wrap: anywhere; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .45)) drop-shadow(0 0 26px rgb(0 0 0 / .55)); }
+html.po-on .po-party .po-party-name { font-size: min(96px, 13vh, calc(125vw / var(--n)), calc(1500px / var(--n))); }
+html.po-on .po-party :is(.po-party-title, .po-party-big) { padding: .04em 0; background: linear-gradient(100deg, var(--p1), var(--p2) 30%, var(--p3) 55%, #fff 70%, var(--p1)) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: po-party-shine 3.2s linear infinite; }
+html.po-on .po-party .po-party-title { font-size: min(104px, 13vh, 11.5vw, max(38px, calc(1560px / var(--n)))); text-wrap: balance; }
+html.po-on .po-party .po-party-big { font-size: min(250px, 27vh, calc(140vw / var(--n)), calc(1500px / var(--n))); line-height: .95; }
+html.po-on .po-party .po-party-timer { margin-top: 8px; font-size: clamp(20px, 3.6vh, 32px); font-weight: 800; font-variant-numeric: tabular-nums; }
+html.po-on .po-party .po-party-now { font-size: clamp(34px, 7vh, 64px); color: #ffd23f; }
+html.po-on .po-party .po-party-text { width: fit-content; max-width: 34em; margin: 14px auto 0; padding: 7px 18px; border-radius: 14px; background: rgb(0 0 0 / .42); font-size: clamp(17px, 2.6vh, 23px); font-weight: 600; line-height: 1.4; text-shadow: 0 2px 10px #000, 0 0 3px #000; }
+html.po-on .po-party .po-party-sign { margin-top: 10px; font-size: 16px; text-shadow: 0 2px 8px #000; }
+html.po-on .po-party .po-party-sign a { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 1px solid; padding-bottom: 3px; }
+.po-party-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+html.po-on .po-party .po-party-row button { min-height: 52px; margin: 0; padding: 0 28px; border: 2px solid #fff; border-radius: 26px; background: #fff; color: #14101f; font: 800 17px/1 Roboto, "Helvetica Neue", Arial, sans-serif; cursor: pointer; }
+html.po-on .po-party .po-party-row .po-party-more { background: rgb(0 0 0 / .45); color: #fff; }
+html.po-on .po-party .po-party-row button:hover { transform: scale(1.05); }
+html.po-on .po-party .po-party-x { position: fixed; top: 14px; right: 14px; width: 46px; height: 46px; margin: 0; padding: 0 0 4px; border: 0; border-radius: 50%; background: rgb(0 0 0 / .5); color: #fff; font: 400 32px/1 Arial, sans-serif; cursor: pointer; }
+html.po-on .po-party :is(button, a):focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
+.po-party:not(.po-party-dark, .po-party-calm, .po-party-still) .po-party-slam { animation: po-party-slam .75s cubic-bezier(.2, 1.5, .4, 1) both, po-party-shake .5s .2s linear; }
+.po-party-flip:not(.po-party-dark) .po-party-slam { animation: po-party-flip 4.2s ease-in-out both !important; }
+.po-party-calm { cursor: default; }
+.po-party-calm .po-party-rays { display: none; }
+.po-party-calm .po-party-face { animation: none; }
+html.po-on .po-party.po-party-calm :is(.po-party-name, .po-party-title) { text-transform: none; letter-spacing: 0; filter: none; }
+html.po-on .po-party.po-party-calm .po-party-name { font-size: 24px; font-weight: 500; }
+html.po-on .po-party.po-party-calm .po-party-title { margin-top: 6px; background: none; color: #fff; font-size: min(56px, 9vw); font-weight: 700; animation: none; }
+html.po-on .po-party.po-party-calm .po-party-text { font-weight: 400; }
+.po-party-still, .po-party-still * { animation: none !important; }
+.po-party.po-party-gone { opacity: 0; pointer-events: none; transition: opacity .3s; animation: none; }
+@keyframes po-party-in { from { opacity: 0; } }
+@keyframes po-party-spin { to { transform: rotate(1turn); } }
+@keyframes po-party-bob { from { transform: translateY(5px) rotate(-7deg); } to { transform: translateY(-9px) rotate(7deg) scale(1.08); } }
+@keyframes po-party-shine { to { background-position: -300% 0; } }
+@keyframes po-party-slam { from { transform: scale(4.5) rotate(-7deg); opacity: 0; } 60% { opacity: 1; } }
+@keyframes po-party-shake { 0%, 100% { translate: 0 0; } 15% { translate: -14px 8px; } 30% { translate: 12px -9px; } 45% { translate: -9px -6px; } 60% { translate: 7px 6px; } 80% { translate: -4px 2px; } }
+@keyframes po-party-flip { 0% { transform: rotate(180deg) scale(.2); opacity: 0; } 14%, 78% { transform: rotate(180deg); opacity: 1; } 100% { transform: none; } }
+
+.po-party-btns { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 690; display: flex; flex-direction: column; gap: 12px; }
+html.po-on .po-party-btns .po-party-btn { display: grid; place-items: center; width: 58px; height: 58px; margin: 0; padding: 0; border: 3px solid #ffd23f; border-radius: 50%; background: #1b1036; font-size: 29px; line-height: 1; cursor: pointer; animation: po-party-pulse 2s ease-in-out infinite; }
+html.po-on .po-party-btns .po-party-btn:hover { transform: scale(1.1); }
+html.po-on .po-party-btns .po-party-btn:focus-visible { outline: 3px solid #0069cb; outline-offset: 3px; }
+.po-party-ico.po-party-flag { width: 34px; height: 24px; border-radius: 4px; }
+@keyframes po-party-pulse { 0%, 100% { box-shadow: 0 3px 12px rgb(0 0 0 / .35), 0 0 0 0 rgb(255 210 63 / .7); } 60% { box-shadow: 0 3px 12px rgb(0 0 0 / .35), 0 0 0 14px rgb(255 210 63 / 0); } }
+@media (max-width: 900px) { .po-party-btns { right: 14px; bottom: calc(82px + env(safe-area-inset-bottom)); } html.po-on .po-party-btns .po-party-btn { width: 52px; height: 52px; font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { html.po-on .po-party-btns .po-party-btn { animation: none; } }
+@media print { .po-party, .po-party-btns { display: none; } }
+html.po-on .po-party.po-party-tall .po-party-face { font-size: clamp(44px, 7.5vh, 80px); }
+html.po-on .po-party.po-party-tall .po-party-name { font-size: min(80px, 10vh, calc(125vw / var(--n)), calc(1500px / var(--n))); }
+html.po-on .po-party.po-party-tall .po-party-title { font-size: min(92px, 11vh, 11.5vw, max(38px, calc(1560px / var(--n)))); }
+html.po-on .po-party.po-party-tall .po-party-big { font-size: min(230px, 22vh, calc(140vw / var(--n)), calc(1500px / var(--n))); }
+html.po-on .po-party.po-party-tall .po-party-now { font-size: clamp(30px, 5vh, 48px); }
+
+/* scény */
+.po-sc { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.po-sc i, .po-sc b { position: absolute; display: block; }
+.po-party-flags { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 60%22%3E%3Cpath fill=%22%23fff%22 d=%22M0 0h90v30H0z%22/%3E%3Cpath fill=%22%23d7141a%22 d=%22M0 30h90v30H0z%22/%3E%3Cpath fill=%22%2311457e%22 d=%22M0 0l45 30L0 60z%22/%3E%3C/svg%3E") left center / 47% auto no-repeat, url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 60%22%3E%3Cpath fill=%22%23fff%22 d=%22M0 0h90v20H0z%22/%3E%3Cpath fill=%22%230b4ea2%22 d=%22M0 20h90v20H0z%22/%3E%3Cpath fill=%22%23ee1c25%22 d=%22M0 40h90v20H0z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M12 11h32v20q0 14-16 20Q12 45 12 31z%22/%3E%3Cpath fill=%22%23ee1c25%22 d=%22M14 13h28v18q0 12.500-14 18Q14 43.500 14 31z%22/%3E%3Cpath fill=%22%230b4ea2%22 d=%22M16 38.500q2.500-4.500 6-2.500 1.500-5 6-5t6 5q3.500-2 6 2.500-3 7-12 10.500-9-3.500-12-10.500z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M26.500 15.500h3v4h5v3h-5v3.500h7v3h-7V34h-3v-5h-7v-3h7v-3.500h-5v-3h5z%22/%3E%3C/svg%3E") right center / 47% auto no-repeat; border-radius: 0; box-shadow: none !important; }
+.po-party-face.po-party-flags { width: clamp(170px, 30vh, 270px); }
+.po-sc-flag { inset: -6% -8%; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 60%22%3E%3Cpath fill=%22%23fff%22 d=%22M0 0h90v20H0z%22/%3E%3Cpath fill=%22%230b4ea2%22 d=%22M0 20h90v20H0z%22/%3E%3Cpath fill=%22%23ee1c25%22 d=%22M0 40h90v20H0z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M12 11h32v20q0 14-16 20Q12 45 12 31z%22/%3E%3Cpath fill=%22%23ee1c25%22 d=%22M14 13h28v18q0 12.500-14 18Q14 43.500 14 31z%22/%3E%3Cpath fill=%22%230b4ea2%22 d=%22M16 38.500q2.500-4.500 6-2.500 1.500-5 6-5t6 5q3.500-2 6 2.500-3 7-12 10.500-9-3.500-12-10.500z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M26.500 15.500h3v4h5v3h-5v3.500h7v3h-7V34h-3v-5h-7v-3h7v-3.500h-5v-3h5z%22/%3E%3C/svg%3E") center / cover; opacity: .34; filter: blur(1px); animation: po-sc-wave 7s ease-in-out infinite alternate; }
+.po-sc-heart b { left: 50%; top: 46%; color: var(--p1); font: 400 min(120vw, 105vh)/1 Arial, sans-serif; opacity: .3; translate: -50% -50%; animation: po-sc-beat 1.1s ease-in-out infinite; }
+.po-sc-beam { left: calc(12% + var(--i) * 25%); top: -10%; width: 26vw; height: 130%; margin-left: -13vw; background: linear-gradient(rgb(255 255 255 / .42), transparent 85%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); transform-origin: 50% 0; animation: po-sc-swing calc(3s + var(--i) * .7s) ease-in-out infinite alternate; }
+.po-sc-cloud { left: calc(var(--i) * 28% - 4%); top: calc(6% + var(--i) * 19% - (var(--i) - 1) * 9%); width: 230px; height: 74px; border-radius: 60px; background: #fff; opacity: .85; animation: po-sc-drift calc(16s + var(--i) * 5s) ease-in-out infinite alternate; }
+.po-sc-cloud::before { content: ''; position: absolute; left: 52px; top: -44px; width: 108px; height: 108px; border-radius: 50%; background: #fff; }
+.po-sc-candle { left: calc((var(--i) + .5) * 100% / 11); bottom: 0; width: 26px; height: 84px; margin-left: -13px; border-radius: 5px 5px 0 0; background: linear-gradient(#fff3d6, #d8b98a); box-shadow: 0 -34px 90px 26px rgb(255 170 60 / .3); }
+.po-sc-candle::before { content: ''; position: absolute; left: 50%; top: -33px; width: 14px; height: 30px; margin-left: -7px; border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%; background: radial-gradient(circle at 50% 75%, #fff, #ffd35c 45%, #ff8a1f); transform-origin: 50% 100%; animation: po-sc-flame calc(1.1s + var(--i) * .13s) ease-in-out infinite alternate; }
+.po-sc-xmas::before { content: ''; position: absolute; left: -2%; right: -2%; top: -46px; height: 76px; border-bottom: 3px solid #06331d; border-radius: 0 0 50% 50%; }
+.po-sc-bulb { left: calc((var(--i) + .5) * 100% / 22); top: 22px; width: 17px; height: 25px; border-radius: 45% 45% 50% 50%; background: #ffd23f; box-shadow: 0 0 22px 6px rgb(255 210 63 / .65); animation: po-sc-blink 1.5s calc(var(--i) * -.37s) ease-in-out infinite alternate; }
+.po-sc-bulb:nth-child(3n) { background: #ff4b4b; box-shadow: 0 0 22px 6px rgb(255 75 75 / .65); }
+.po-sc-bulb:nth-child(3n+1) { background: #45b6ff; box-shadow: 0 0 22px 6px rgb(69 182 255 / .65); }
+.po-sc-moon b { right: 3%; top: 9%; width: min(30vw, 210px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e2d6a8 0 7%, transparent 8%), radial-gradient(circle at 64% 60%, #e2d6a8 0 11%, transparent 12%), radial-gradient(circle at 30% 70%, #e2d6a8 0 5%, transparent 6%), #fdf3cd; box-shadow: 0 0 90px 30px rgb(255 235 170 / .4); }
+.po-sc-fog { left: -30%; bottom: -14vh; width: 160%; height: 44vh; background: radial-gradient(closest-side at 22% 60%, rgb(200 180 230 / .45), transparent), radial-gradient(closest-side at 55% 70%, rgb(200 180 230 / .4), transparent), radial-gradient(closest-side at 82% 55%, rgb(200 180 230 / .4), transparent); animation: po-sc-drift calc(13s + var(--i) * 6s) ease-in-out infinite alternate; }
+.po-sc-dark { --mx: 50vw; --my: 72vh; z-index: 1; }
+.po-sc-dark::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx) var(--my), rgb(255 200 90 / .2), rgb(0 0 0 / .1) 130px, rgb(0 2 8 / .96) 300px); }
+.po-sc-dark span { position: absolute; font-size: 62px; translate: -50% -50%; }
+.po-party-lucia .po-party-card, .po-party-lucia .po-party-x { z-index: 2; }
+.po-sc-board { border: 18px solid #8a5a2b; box-shadow: inset 0 0 60px rgb(0 0 0 / .55); background: radial-gradient(60% 30% at 30% 25%, rgb(255 255 255 / .08), transparent), radial-gradient(50% 25% at 75% 75%, rgb(255 255 255 / .07), transparent); }
+.po-sc-paper { inset: 16px; border: 3px double #8f5a1c; border-radius: 6px; box-shadow: inset 0 0 90px rgb(120 70 10 / .35); }
+@keyframes po-sc-wave { from { transform: perspective(900px) rotateY(-9deg) skewY(-2deg) scale(1.08); } to { transform: perspective(900px) rotateY(9deg) skewY(2deg) scale(1.12); } }
+@keyframes po-sc-beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.13); } 30% { transform: scale(1.02); } 42% { transform: scale(1.09); } }
+@keyframes po-sc-swing { from { transform: rotate(-19deg); } to { transform: rotate(19deg); } }
+@keyframes po-sc-drift { from { transform: translateX(-40px); } to { transform: translateX(60px); } }
+@keyframes po-sc-flame { from { transform: scale(.9, .92) rotate(-4deg); } to { transform: scale(1.04, 1.12) rotate(4deg); } }
+@keyframes po-sc-blink { from { opacity: .3; } to { opacity: 1; } }
+
+/* odlišné podoby jednotlivých sviatkov */
+html.po-on .po-party .po-party-when { margin-top: 10px; font-size: 16px; font-weight: 600; opacity: .85; text-shadow: 0 1px 6px rgb(0 0 0 / .6); }
+html.po-on .po-party .po-party-mute { right: 70px; padding: 0; font-size: 20px; }
+.po-party-soft:not(.po-party-dark, .po-party-still) .po-party-slam { animation: po-party-rise .9s ease-out both !important; }
+@keyframes po-party-rise { from { transform: translateY(50px); opacity: 0; } }
+html.po-on .po-party-light p { color: #26123a; text-shadow: none !important; }
+html.po-on .po-party-light :is(.po-party-name, .po-party-title, .po-party-big) { filter: none; }
+html.po-on .po-party-light .po-party-title { background: none; color: var(--p1); animation: none; }
+html.po-on .po-party-light .po-party-text { background: rgb(255 255 255 / .78); }
+html.po-on .po-party-light .po-party-sign a { color: inherit; }
+html.po-on .po-party-light .po-party-row button { border-color: #26123a; background: #26123a; color: #fff; }
+html.po-on .po-party-light .po-party-row .po-party-more { background: rgb(255 255 255 / .8); color: #26123a; }
+.po-party-light .po-party-rays { background: repeating-conic-gradient(rgb(255 255 255 / .5) 0 9deg, transparent 9deg 18deg); }
+html.po-on :is(.po-party-mdz, .po-party-matky, .po-party-prvy-maj, .po-party-cyril-metod) :is(.po-party-name, .po-party-title) { font-family: Georgia, "Times New Roman", serif; font-weight: 700; text-transform: none; }
+html.po-on :is(.po-party-mdz, .po-party-matky, .po-party-prvy-maj) :is(.po-party-name, .po-party-title) { font-style: italic; }
+html.po-on .po-party-ucitelia :is(.po-party-title, .po-party-text) { font-family: "Chalkboard SE", "Segoe Print", "Comic Sans MS", cursive; text-transform: none; }
+html.po-on .po-party-ucitelia .po-party-title { background: none; color: #fff; filter: none; opacity: .94; animation: none; }
+html.po-on .po-party-ucitelia .po-party-text { background: none; color: #ffe58a; text-shadow: none; }
+html.po-on :is(.po-party-vznik-sr, .po-party-ustava, .po-party-csr, .po-party-november) .po-party-title { background: none; color: #fff; text-transform: none; animation: none; }
+html.po-on .po-party-halloween .po-party-title { background: none; color: #ff7a00; font-family: Impact, "Arial Black", sans-serif; font-weight: 400; letter-spacing: .02em; filter: drop-shadow(0 0 22px rgb(255 90 0 / .8)); animation: po-party-flicker 4s linear infinite; }
+html.po-on .po-party-meniny .po-party-name { font-size: min(210px, 26vh, calc(132vw / var(--n)), calc(1600px / var(--n))); background: linear-gradient(100deg, var(--p1), var(--p2) 30%, var(--p3) 55%, #fff 70%, var(--p1)) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: po-party-shine 3.2s linear infinite; }
+html.po-on .po-party-meniny .po-party-title { background: none; color: #fff; font-size: min(58px, 7.5vh, 8.5vw); animation: none; }
+@keyframes po-party-flicker { 0%, 41%, 44%, 78%, 81%, 100% { opacity: 1; } 42%, 43% { opacity: .45; } 79%, 80% { opacity: .6; } }
+@media (max-width: 699px) { .po-sc-candle { left: calc((var(--i) + .5) * 20%); } .po-sc-bulb { left: calc((var(--i) + .5) * 100% / 9); } .po-sc-cloud { scale: .6; } .po-sc-board { border-width: 10px; } .po-sc-dark span { font-size: 44px; } }
+
+html.po-on .po-party-btns .po-party-btn:not(:first-child) { width: 44px; height: 44px; align-self: center; border-width: 2px; font-size: 21px; animation: none; }
+.po-party-btn:not(:first-child) .po-party-flag { width: 26px; height: 18px; }
+.po-party-ico.po-party-flags { width: 42px; height: 24px; }
+
+/* ---------- meniny na domovskej stránke ---------- */
+.po-col { display: grid; gap: 16px; min-width: 0; }
+.po-col > * { margin: 0 !important; }
+.po-nameday { display: flex; align-items: center; gap: 16px; padding: 16px 18px; }
+.po-nameday-i { flex: none; font-size: 34px; line-height: 1; }
+.po-nameday > div { min-width: 0; }
+.po-nameday p { margin: 0; }
+html.po-on .po-nameday h2 { margin: 0; font-size: 20px; line-height: 1.3; }
+.po-sc-candle:nth-child(2n) { height: 118px; }
+.po-sc-candle:nth-child(3n) { height: 60px; }
 `;
 
 const run = () => {
@@ -724,6 +857,9 @@ globalThis.UIS2_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACA
 
 /* UIS2 – preklady rozhrania. Kľúč je slovenský text, hodnoty sú [angličtina, čeština]. */
 globalThis.UIS2_DICT = {
+  'Meniny má dnes': ['Name day today', 'Svátek má dnes'],
+  'Všetko najlepšie!': ['Happy name day!', 'Všechno nejlepší!'],
+  'Zajtra': ['Tomorrow', 'Zítra'],
   // ľavé menu a nadpisy
   'Domov': ['Home', 'Domů'],
   'Moje štúdium': ['My studies', 'Moje studium'],
@@ -958,6 +1094,528 @@ globalThis.UIS2_DICT = {
   'Dochádzku a nastavenie upozornení nájdeš cez „Pôvodná stránka“ dole.': ['Attendance and notification settings are under “Original page” below.', 'Docházku a nastavení upozornění najdeš přes „Původní stránka“ dole.'],
   'Klikni na predmet a uvidíš učebňu, poznámky a informácie o predmete. Tlač do PDF je cez „Pôvodná stránka“ dole.': ['Click a course to see the room, notes and course details. PDF printing is under “Original page” below.', 'Klikni na předmět a uvidíš učebnu, poznámky a informace o předmětu. Tisk do PDF je přes „Původní stránka“ dole.'],
 };
+
+/* UIS2 – slovenský kalendár mien. Riadok je mesiac, dni oddeľuje |.
+ * NAMES sú mená z tlačeného kalendára, MORE ďalšie podoby, podľa ktorých sa hľadajú meniny používateľa. */
+globalThis.UIS2_MENINY = (() => {
+  const NAMES = [
+    '|Alexandra Karina|Daniela|Drahoslav|Andrea|Antónia|Bohuslava|Severín|Alexej|Dáša|Malvína|Ernest|Rastislav|Radovan|Dobroslav|Kristína|Nataša|Bohdana|Drahomíra Mário Sára|Dalibor|Vincent|Zora|Miloš|Timotej|Gejza|Tamara|Bohuš|Alfonz|Gašpar|Ema|Emil',
+    'Tatiana|Erik Erika|Blažej|Veronika|Agáta|Dorota|Vanda|Zoja|Zdenko|Gabriela|Dezider|Perla|Arpád|Valentín|Pravoslav|Ida Liana|Miloslava|Jaromír|Vlasta|Lívia|Eleonóra|Etela|Roman Romana|Matej|Frederik Frederika|Viktor|Alexander|Zlatica|Radomír',
+    'Albín|Anežka|Bohumil Bohumila|Kazimír|Fridrich|Radoslav Radoslava|Tomáš|Alan Alana|Františka|Branislav Bruno|Angela Angelika|Gregor|Vlastimil|Matilda|Svetlana|Boleslav|Ľubica|Eduard|Jozef|Víťazoslav|Blahoslav|Beňadik|Adrián|Gabriel|Marián|Emanuel|Alena|Soňa|Miroslav|Vieroslava|Benjamín',
+    'Hugo|Zita|Richard|Izidor|Miroslava|Irena|Zoltán|Albert|Milena|Igor|Július|Estera|Aleš|Justína|Fedor|Dana Danica|Rudolf|Valér|Jela|Marcel|Ervín|Slavomír|Vojtech|Juraj|Marek|Jaroslava|Jaroslav|Jarmila|Lea|Anastázia',
+    '|Žigmund|Galina Timea|Florián|Lesana Lesia|Hermína|Monika|Ingrida|Roland|Viktória|Blažena|Pankrác|Servác|Bonifác|Žofia|Svetozár|Gizela|Viola|Gertrúda|Bernard|Zina|Júlia Juliána|Želmíra|Ela|Urban|Dušan|Iveta|Viliam|Vilma|Ferdinand|Petrana Petronela',
+    'Žaneta|Oxana Xénia|Karolína|Lenka|Laura|Norbert|Róbert|Medard|Stanislava|Margaréta|Dobroslava|Zlatko|Anton|Vasil|Vít|Bianka Blanka|Adolf|Vratislav|Alfréd|Valéria|Alojz|Paulína|Sidónia|Ján|Tadeáš Olívia|Adriána|Ladislav Ladislava|Beáta|Peter Pavol Petra|Melánia',
+    'Diana|Berta|Miloslav|Prokop|Cyril Metod|Patrik Patrícia|Oliver|Ivan|Lujza|Amália|Milota|Nina|Margita|Kamil|Henrich|Drahomír|Bohuslav|Kamila|Dušana|Eliáš Iľja|Daniel|Magdaléna|Oľga|Vladimír|Jakub Timur|Anna Hana|Božena|Krištof|Marta|Libuša|Ignác',
+    'Božidara|Gustáv|Jerguš|Dominik Dominika|Hortenzia|Jozefína|Štefánia|Oskar|Ľubomíra|Vavrinec|Zuzana|Darina|Ľubomír|Mojmír|Marcela|Leonard|Milica|Elena Helena|Lýdia|Anabela|Jana|Tichomír|Filip|Bartolomej|Ľudovít|Samuel|Silvia|Augustín|Nikola Nikolaj|Ružena|Nora',
+    'Drahoslava|Linda Rebeka|Belo|Rozália|Regína|Alica|Marianna|Miriama|Martina|Oleg|Bystrík|Mária|Ctibor|Ľudomil|Jolana|Ľudmila|Olympia|Eugénia|Konštantín|Ľuboslav Ľuboslava|Matúš|Móric|Zdenka|Ľubor Ľuboš|Vladislav|Edita|Cyprián Damián|Václav|Michal Michaela|Jarolím',
+    'Arnold|Levoslav|Stela|František|Viera|Natália|Eliška|Brigita|Dionýz|Slavomíra|Valentína|Maximilián|Koloman|Boris|Terézia Tereza|Vladimíra|Hedviga|Lukáš|Kristián|Vendelín|Uršuľa|Sergej|Alojzia|Kvetoslava|Aurel|Demeter|Sabína|Dobromila|Klára|Šimon Simona|Aurélia',
+    'Denis Denisa||Hubert|Karol|Imrich|Renáta|René|Bohumír|Teodor|Tibor|Maroš Martin|Svätopluk|Stanislav|Irma|Leopold|Agnesa|Klaudia|Eugen|Alžbeta|Félix|Elvíra|Cecília|Klement|Emília|Katarína|Kornel|Milan|Henrieta|Vratko|Andrej Ondrej',
+    'Edmund|Bibiána|Oldrich|Barbora Barbara|Oto|Mikuláš|Ambróz|Marína|Izabela|Radúz|Hilda|Otília|Lucia|Branislava Bronislava|Ivica|Albína|Kornélia|Sláva|Judita|Dagmara|Bohdan|Adela|Nadežda Naďa|Adam Eva||Štefan|Filoména|Ivana Ivona|Milada|Dávid|Silvester'];
+  const MORE = [
+    '|Sandra Ábel Makar Karin Kara Saša|Danila Danuta Genovéva Radmila|Drahoľub Drahomil Drahoň Drahoš Duchoslav León Títus Drahoľuba Drahomila Duchoslava Leóna Leónia|Artur|Melchior Melichar Menhard|Atila Attila Lucián Bohuna Boleslava Božislava Luciána|Čestmír Pravomil Čestmíra Pravomila Severína|Alex Alexia Domoľub Julián Pravoľub Vladan Vladen Pravoľuba Vladana Vladena|Agatón Dalimil Dalimír Dalimila Dalimíra|Honorát Tasilo Honoráta|Ernestína Arkád Arnošt Arkádia Arnoštka Erna|Čistomil Čistoslav Rastic Rastimír Ratislav Vidor Čistomila Čistoslava Rastislava Ratislava|Radovana Hilár Uriáš Uriel Hilária|Dobrotín Domoslav Loránt Múdroslav Domoslava|||Priskus Piroška Priska|Zara Márius Dúbravka|Sebastián Fabián Fábius Fábia Fabiána Fabiola Sebastiána|Vincencia|Zoran Auróra Dorián Sírius Slavoľub Slavomil Cyntia Doriána Sinda Slavomila Zorana|Miloň Selma|Timon Ctiboh Timotea|Saul Šavol|Tamia Polykarp Slavibor Slavislav Slaviboj Slavoboj Svätoboj Svätobor Xenofón Žarko Polykarpa|Pribislav Pribiš|Manfréd Alfonzia|Pribina|Jasna|Emilián Emiliána Marika',
+    'Táňa Hynek Trifon Girron Tanya|Erich Aida|Celerín Celerína|Nika Verena Verona|Moderát Modest Leda Moderáta Modesta|Dorisa Titanila Titanika|Romuald|Zoe|Zdeno Ronald Rainold Rinaldo Apolena Apoliena Apolónia|Scholastika Školastika|Želislav Dezidera Želislava|Ron Zoro Zoroslav Eulália Slavena Solveiga Zoroslava|Jordán Jordána|Velimír|Faust Faustína Georgia Georgína Pravoslava|Pamfil Pamfília|Flavián Flávius Silván Silvín Flávia Milomíra Miluša Silvána|Jaromíra Simeon Konkordia Bernadetta|Konrád Kurt|Aladár Lívio Lívius Udo Ulrich Alma Ulrika Ulriška Aimee||Etel|Romina|Matiáš Jazmína Goran Mateja Mateo Yasmine Jasmína|Taras Federika|Porfýr Edina|Leander Sandro Skender Drahotína Dražica Leandra|Elemír Elo Lumír Zlata|Radomíra',
+    '||Ticián Ginda Kunigunda Ticiána|Gerazim Romeo Jadrana Kazimíra|Lucius Teofil Friderika Teofila|Fridolín Koriolán Radislav Felícia Fridolína Radislava|Tomislav Tomáška Tomislava||Erhard|Bronislav Bratislav Bratislava|Angel Volfram Algelína Jurina|Teofan Gregora Gregoria Gregorína|Letícia Kira Rozína|Metaneta|Agap Belomír Rodan Roderich Roderik Torkvát Agapa Agapia Rodana Roderika|Amos Bolemír Heribert Bolemíra|Ľuban Ľuben Zbignev Zbyšek Ľuba|Ctislav Salvátor Ctislava Eduarda|Sibyla|Klaudius Klaudián Klaudín Klaudio Víťazoslava|Blahoboj Blahosej Radek Radko|Benedikt Oktavián Oktávius Benedikta Benilda Benita Izolda Oktávia|Apián Viktorián Apia||Humbert Anunciáta Irida Irisa|Eman Manuel Emanuela Manuela|Rupert Ruprecht Dita Leia|Ilarion|Mieroslav Bertold Bertolda Mieroslava|Vieroľub Vieromil Vieroslav|Kvído Balbína',
+    'Hugolín|Áron|Richarda|Izidora|Mira|Irína Celestín Ruben Sixtus Celestína Venuša|Armand Herman Rufínus Rúfus Armanda Rufína Rumjana|Albertín Albrecht Valter Alberta Albertína Albrechta|Mileva|Ezechiel Ivar Ivor Radomil Igora Radomila|Antip Ariel Ariela Arleta Lev|Aster Davorín Zenon Astéria|Artem Artemon Artemia Artemida Norma|Justín Hrdoslav Hrdoš Davorína Hrdoslava Justa|Fedora||Rudolfa Ralf Rolf Rudolfína Rudko|Apolón Verner Ilma|Krescenc Krescencia|Hvezdoň|Abelard Adelard Anzelm Žitoslav Anzelma Ervína Saskia Žitoslava Elissa|Slávo Tvrdomír Jelena|Adalbert Roger Adalberta Vojtecha Vojteška|Fidél Gaston Georg Helmut Jorik Jürgen Deora Fidélia Jorga Jorika Juraja|Marko Markus Mayjoe Izmael Marco||Aristid Tulius Aristída Tulia|Prudencius Prudencia|Leo|Anastáz Blahomil Asia Blahomila Nasťa Nastasia',
+    'Amarila Pamela|Atanáz Atanázia Aténa|Horác Desana Halina|Flór Aglája Floriána Florína Pelagia|Gothard Pius Pia Toska|Ovídius Radivoj Tankréd Elfrída Frída Herina Mineta|Napoleon Stanimír Mona|Ina Inga|Rolanda Christopher|Armín Armína Beatrica|Miranda Svatava|Achiles|Chraniboj Chranibor Chranislav Servián Chranislava Imelda Konzuela||Sofia Brenda Raisa Zosia Sophia Sophie|Peregrín Peregrína|Andronik Ditmar Paskal Andronika Paskália||Gerda|Bernardín Hviezdoslav Bernadeta Bernarda Bernardína Hviezdoslava|Dobromír Hostimil Hostirad Hostislav Hostisvit Teobald Dobromíra Hostimila Hostislava|Rita|Želmír Želimír|Vanesa Ella Elora|||Vadim Valdemar Valdemara|Vilhelm Elektra Elma Vilhelmína William|Elmar Maxima|Neander Ferdinanda|Nela Petrónius Petrónia Nelly',
+    '|Karmen Karmena Erazim Erazmus Jaromil Vlastimila|Kevin Lino Linus Palmíro Kaja Klotilda Lina Lineta Palmíra|Lena|Dorotej Fatima Laurencia Loreta Loriána|Norman Romulus Norberta Perzida|Róberta Borislav Robin Teodot Dalma Oriána Robina Silver||Felicián Prímus Vojeslav Berenika Vojeslava|Gréta|Jesika Barnabáš Dobrava Dobrota Dobrotína Flóra Pavoslava|Svätoslav Svetislav Svetoslav Zlatan Zlatomír Zlatoň Zlatoš Svätoslava Svetislava Svetoslava Zlatana Zlatomíra|Genadij|Bazil Elizej Kvintilián Kvintín Kvintus Herta Kvinta Kvintiliána||Benon Božetech Alina Božetecha|Adolfína|Leontín Milovan Milovín Sedrik Leontína Milovana|Leonid Leonídas Leoš Ruslan Alfréda|Florencián Florentín Florencia Florentína|Elvis Lejla|Paula Pavla Achác Eberhard Paulín Rozvita Zaira|Sidón|Janis Jaško Jens Johan Jovan Nino Sean|Olívius Prosper Febrónia Oliva|Stojan Adriena Ria Riana Stojana|Samson Sulamita|Beátus Slavoj Bea|Pavel Petula|Vlastibor Vlastimír Šárka Vlastimíra',
+    'Dean Dejan Dina Zian Dajana Deana Kalina Tabita|Bertín Bertína|Irenej Miliduch Milomír Milorad Radimír Rodimír Radimíra|Procius Prokopa|Cyrus Cyrila|Patrokles|Donald Kastor Veleslav Velislav Valibals Veleslava Velislava|Ivo Kilián Perikles|Lukrécius Lizelota Lukrécia|Amína Lada|Milutín|Fortunát Fortunáta|Arne Borivoj Merkéta|Lara|Egon Enrik Enriko Henrik Henrika Lota|Karmela Rút Rúta|Božislav Svorad|Rowa|Šarlota|Eliána Ilia Iliana|Dan Dalina|Magda Mahuliena Majda|Apolinár Libérius Libor Liborius Apolinára Libora Lilien|Kinga|Žakelína|Aneta Anita Anica Annamária Naneta Joachim|Gorazd Pantaleon|Inocent Svätomír Svätoš Inocencia Nausika Svätomíra|Olaf Serafín Serafa Serafína|Abdon Ingemar Ingeborga Ľubuša Rowena|Ignát Vatroslav Ignácia',
+    'Božidar Ľudomír Božica Kleopatra Ľudomíra Penelopa|Gustáva|Nikodém Nikodéma|Krasoslav Rainer Krasoslava Donna|Hortenz Milivoj Osvald Snežana|Nehoslav Jozefa|Kajetán Afra Afrodita Kajetána Štefana|Donát Hartvig Virgín Donáta Virgínia||Lars Laurenc Laurus Lorenc Vavro|Trojan Dulcia Dulcinela Dulcínia|Dárius Dária|Hypolit Kasián Kasius Belinda|Eusébius Mojtech Eusébia||Jáchim Linhart Rochus Leonarda|Bertram Bertrand Hyacint Libert Miron Hyacinta|Ilona Aylin|Vratislava|Bela Arabela|Johana Noema Janka Jovana|Sigfríd Tichomil Tichomíra|Vlastislav Filipa Filipína Vlastislava|Bartolomea|Ludvig Radim Ľudovíta|Samo Zemfír Samuela Tália Zemfíra|Silvio Silvius|August Augusta Augustína Gustína|Nikoleta Koleta|Ružica|Rajmund Ramón Rajmunda Ramona',
+    'Egid Egídius Deborah|Absolón Axel Justus Ermelinda Melinda|Antim Klélia|Kandid Mojžiš Rozalín Rozálio Kandida Róza Rozeta Rozita Rusalka|Bojan Bojimír Bojislav Borimír Branimír Chotimír Justinián Otakar Regan Regulus Viktorín Bojana Bojimíra Boislava Branimíra Budislava Chotimíra Larisa|Brian Magnus Mansvét Zachariáš Bria|Mariana|Miriana|Gordan Gordián Gordon Omar Gordana Rea Tina|Honór Vitold Honóra Krasava Vitolda|Prótus Zdislav Helga Zdislava|Mia Marlena Maja Manon Manona Marica Mariela Marieta Marila Mariola Marusia Jessica|Tobiáš Amát Amátus Stibor Sven Amáta|Radka Dragan Dragutín Drahan Drahotín Ľudomila Serena|Melissa Melita|Dunja|Melisa Lambert Záviš|Ariadna|Trofín Konstancia Konštantína|Eustach Filibert Liboslav Eustachia Liboslava|Ifigénia Mirela|Maurícius Maurus|Polyxénia Tekla Zdena|Terenc|Vladislava Vladivoj Eufrozina Fruzína|Kozmas Damiána|Mirabela|Chariton Kariton Václava|Michael Michala|Hieronym Jeremiáš Jarolíma Ráchel Ráchela Una',
+    'Remig Remus Arnolda Belina|Leodegar Levoslava|Amadeus Evald Amadea|Edvin Fraňo|Blahomír Placid Blahomíra Karitína Placida||Elisa|Brit Brita|Dionýzia|Gedeon Záboj Krasomila|Belín Zvonimír Zvonislav Bruna Brunhilda Luneta Selena Zvonimíra Zvonislava|Maxim Max Maximiliána|Edgar|Kalist Borislava Kalista||Gál Havel Havla|Jadviga||Christián Izák Christiána Kristiána|Eunika Vendelína|Anatol Anatólia Antília|Dobromil Sergius Zdravomil Kordula Pribislava Saloma Saloména Solomia|Žitomír|Aretas Cvetan Gilbert Harold Herald Krasomil Kvetoň Kvetoslav Rafael Šalamún Areta Cvetana Gilberta Kveta Kvetana Kvetava Rafaela|Krišpín Vojmír Zosim Živan Živko Dália Vojmíra Živa Živana|Amand Dimitrij Evarist Amanda Demetria|Horislav Hromislav Horislava Hromislava Sabrina Zoa Zoana||Kiara Narcis Zenob Klarisa Narcisa Zenóbia Chiara|Arzen Asen Asena Simoneta|Stacho Volfgang',
+    '|Cézar Cezária||Džesika Karola Skarleta Yessica|Emerich Imriška|Renát Renáto Renátus|Engelbert|Bohumíra|Teo Orest Teodorik Teodoz Deodata Tea Teodora Teodózia|Tiber Meluzína Tibora|Martinián|Jonáš Astrid Astrida|Orin|Juventín Mladen Mladoň Mladotín Ima Juventína Mladena Mladotína|Leopolda Leopoldína|Otmar Inéza|Klodeta|Platón|Liliana Betina Elizabeta Líza Lili Lilly Lily|Filemon Homér|Ctirad Ctirada|Cecilián Šejla|Klementín Kliment Kolumbín Klementína Kolumbína|Milín Milina|Katrina|Valerián|Nestor Virgil Milana|Gerhard Tristan Desdemona Eta|Saturnín Zaida|Andreas',
+    'Edmunda|Viviána Budimír Budislav Budimíra Vivien|Sofron Xavér Sofrónia Xavéria|Babeta Barica|Gerald Otokar Geralda Geraldína Jitka Ota Sáva|Nikolas Nikita Niko Mikuláška|Amarant Amaranta Ambrózia||Dalila Leokádia|Herbert|Hildegard Hildegarda|Spiridon Dília Odeta|Rosan Rosana Roxana|Broňa|Detrich Radan Radana|Teofánia|Lazár Kora Korina|Slávka Gracián Grácia Graciána Slavislava|Abrahám Mstislav Neméz Ita Mstislava Neméza|Dagmar Dag Dagobert Daga Damara|Noel|Ada Adelaida Adelgunda Adelína Adina Alida||Evamária Evelína Gaja Gajana Geja|||Filomén|Iva|Nátan Jonatán Miladín Natanel|Lotar|Horst'];
+  const grid = (a) => a.map((m) => m.split('|').map((d) => d.split(' ').filter(Boolean)));
+  const names = grid(NAMES), more = grid(MORE);
+  const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return {
+    on: (date) => names[date.getMonth()][date.getDate() - 1],
+    // Deň menín pre krstné meno: [mesiac, deň], alebo null.
+    find(name) {
+      const n = plain(name);
+      for (const g of [names, more]) for (let m = 0; m < 12; m++) for (let d = 0; d < g[m].length; d++) if (g[m][d].some((x) => plain(x) === n)) return [m + 1, d + 1];
+      return null;
+    },
+  };
+})();
+
+/* UIS2 – oslavy sviatkov. Každý sviatok vyskočí raz, potom ostane ikonka vpravo dole. Mená sú v meniny.js.
+ * Pohyblivé dátumy sa počítajú, takže kalendár platí každý rok.
+ * Ukážka ktorejkoľvek oslavy: is.euba.sk/auth/#oslava=valentin */
+globalThis.UIS2_OSLAVY = (() => {
+  const day = (y, m, d) => new Date(y, m - 1, d);
+  const plus = (date, n) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+  const nthSunday = (y, m, n) => day(y, m, 1 + ((7 - day(y, m, 1).getDay()) % 7) + (n - 1) * 7);
+  function easter(y) {
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+    const d = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+    const e = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - d - (c % 4)) % 7;
+    const m = Math.floor((a + 11 * d + 22 * e) / 451);
+    const n = d + e - 7 * m + 114;
+    return day(y, Math.floor(n / 31), (n % 31) + 1);
+  }
+  const on = (m, d, m2 = m, d2 = d) => (y) => [day(y, m, d), day(y, m2, d2)];
+  const rel = (n, n2 = n) => (y) => [plus(easter(y), n), plus(easter(y), n2)];
+
+  const TRI = ['#ffffff', '#2f6bff', '#ff2b3a'];
+  const PARTY = ['#ffd23f', '#ff3d7f', '#22d3ee', '#7cff6b', '#a970ff', '#ff8a1f'];
+  const GOLD = ['#ffd97a', '#ffb52e', '#fff3cf'];
+
+  /* k: názov, d: samotný sviatok, w: koľko dní pred ním a po ňom sa ukazuje (bez neho v deň sviatku a 6 dní po),
+   * i: ikonka ('flag' = slovenská vlajka, 'flags' = česká a slovenská), sc: scéna, bg: pozadie, c: farby, s: čo lieta,
+   * fx: efekty, word: slovo z ohňostroja namiesto mena, me: hodí sa sem meno, light: svetlé pozadie, soft: jemný príchod,
+   * calm: pietny deň, snd: melódia. Texty: [sk, en, cz]. */
+  const DAYS = [
+    { k: 'novy-rok', d: (y) => [day(y - 1, 12, 31), day(y, 1, 1)], w: [0, 5], i: '🎉', bg: ['#2a0a5e', '#05030f'], c: PARTY, s: ['🥂', '🍾', '✨', '🥳'], fx: 'fire conf rain', me: true, big: (y) => String(y), midnight: true, snd: 'fanfare',
+      t: ['Šťastný nový rok', 'Happy New Year', 'Šťastný nový rok'], m: ['Nech ti v ňom vyjde každá skúška na prvý pokus.', 'May you pass every exam on the first try.', 'Ať ti v něm vyjde každá zkouška na první pokus.'] },
+    { k: 'vznik-sr', d: on(1, 1), i: 'flag', sc: 'flag', bg: ['#0b2a7a', '#050a1f'], c: TRI, fx: 'fire', word: 'SLOVENSKO', snd: 'fanfare',
+      t: ['Všetko najlepšie, Slovensko', 'Happy birthday, Slovakia', 'Všechno nejlepší, Slovensko'], m: ['1. januára 1993 vznikla Slovenská republika.', 'The Slovak Republic was established on 1 January 1993.', '1. ledna 1993 vznikla Slovenská republika.'] },
+    { k: 'traja-krali', d: on(1, 6), i: '👑', bg: ['#1b1f55', '#04051a'], c: GOLD, s: ['⭐', '✨'], fx: 'stars comet rain', me: true, big: (y) => `20*C+M+B*${String(y).slice(2)}`, snd: 'bells',
+      t: ['Veselých Troch kráľov', 'Happy Epiphany', 'Veselé Tři krále'], m: ['Nech ťa hviezda dovedie rovno k zápočtom.', 'May the star lead you straight to your credits.', 'Ať tě hvězda dovede rovnou k zápočtům.'] },
+    { k: 'fasiangy', d: rel(-47), w: [6, 0], i: '🎭', sc: 'spots', bg: ['#6a0f5b', '#14041f'], c: PARTY, s: ['🎭', '🍩', '🎺', '🥳'], fx: 'conf rain', me: true, snd: 'party',
+      t: ['Veselé fašiangy', 'Happy Carnival', 'Veselý masopust'], m: ['Zjedz všetky šišky, kým sa nezačne pôst.', 'Eat all the doughnuts before Lent begins.', 'Sněz všechny koblihy, než začne půst.'] },
+    { k: 'valentin', d: on(2, 14), i: '💘', sc: 'heart', bg: ['#8f0a42', '#1c0210'], c: ['#ff2f6d', '#ff8fb3', '#ffffff', '#ff5c8a'], s: ['❤️', '💖', '💘', '🌹'], fx: 'fire heart up', me: true, snd: 'sweet',
+      t: ['Šťastného Valentína', 'Happy Valentine’s Day', 'Šťastného Valentýna'], m: ['Niekto na teba určite myslí. A nie je to len študijné oddelenie.', 'Someone is surely thinking of you. And not just the study office.', 'Někdo na tebe určitě myslí. A není to jen studijní oddělení.'] },
+    { k: 'mdz', d: on(3, 8), i: '🌷', bg: ['#fff3fa', '#e9b8e4'], c: ['#d94fa0', '#ffffff', '#f58fc4', '#b65fd0'], s: ['🌷', '🌸'], fx: 'petals rain', light: true, soft: true, snd: 'sweet',
+      t: ['Krásny Deň žien', 'Happy Women’s Day', 'Krásný Den žen'], m: ['Veľká kytica pre všetky ženy. Nezabudni nejakú potešiť.', 'A huge bouquet for all women. Make one of them smile.', 'Velká kytice pro všechny ženy. Nezapomeň nějakou potěšit.'] },
+    { k: 'velky-piatok', d: rel(-2), w: [0, 0], i: '🕯️', bg: ['#2b2140', '#0b0914'], c: GOLD, calm: true,
+      t: ['Pokojný Veľký piatok', 'A peaceful Good Friday', 'Klidný Velký pátek'], m: ['Spomaľ, vypni a doprajte si doma pokoj.', 'Slow down, switch off and enjoy some peace.', 'Zpomal, vypni a užijte si doma klid.'] },
+    { k: 'velka-noc', d: rel(0, 1), w: [1, 5], i: '🐣', bg: ['#2f9e57', '#0a3d2a'], c: ['#ffe14d', '#ff8ac2', '#6fe3ff', '#9cff7a', '#ffffff'], s: ['🐣', '🥚', '🐰', '🌼'], fx: 'water rain conf', me: true, snd: 'party',
+      t: ['Veselú Veľkú noc', 'Happy Easter', 'Veselé Velikonoce'], m: ['Veľa šunky, vajíčok a suché oblečenie.', 'Plenty of ham, eggs and dry clothes.', 'Hodně šunky, vajíček a suché oblečení.'] },
+    { k: 'ucitelia', d: on(3, 28), i: '🍎', sc: 'board', bg: ['#1f5a45', '#143d2f'], c: ['#ffffff', '#ffe58a', '#ffb3c7', '#a9e6ff'], s: ['🍎', '📚', '✏️'], fx: 'rain', soft: true, snd: 'bells',
+      t: ['Deň učiteľov', 'Teachers’ Day', 'Den učitelů'], m: ['Poďakuj niekomu, kto ťa naozaj niečo naučil.', 'Thank someone who really taught you something.', 'Poděkuj někomu, kdo tě opravdu něco naučil.'] },
+    { k: 'april', d: on(4, 1), i: '🤡', bg: ['#0c8a7e', '#3a0a5e'], c: PARTY, s: ['🤡', '🤪', '🐟', '🙃'], fx: 'up flip', me: true, snd: 'silly',
+      t: ['Prvý apríl', 'April Fools’ Day', 'První apríl'], m: ['S tvojím monitorom je všetko v poriadku. Never ničomu.', 'Your screen is fine. Trust nothing.', 'S tvým monitorem je všechno v pořádku. Nevěř ničemu.'] },
+    { k: 'prvy-maj', d: on(5, 1), i: '🌸', bg: ['#ffe9ef', '#a9dba0'], c: ['#c2255c', '#ffffff', '#ffc2d6', '#ff8fb5'], s: ['🌸', '💋'], fx: 'petals rain', me: true, light: true, soft: true, snd: 'sweet',
+      t: ['Krásny prvý máj', 'Happy May Day', 'Krásný první máj'], m: ['Sviatok práce, tak nepracuj. Radšej pusa pod čerešňou.', 'It’s Labour Day, so don’t labour. Go kiss under a cherry tree.', 'Svátek práce, tak nepracuj. Radši pusa pod třešní.'] },
+    { k: 'vitazstvo', d: on(5, 8), i: '🕊️', bg: ['#1a2f5c', '#070d1c'], c: TRI, calm: true,
+      t: ['Deň víťazstva nad fašizmom', 'Victory over Fascism Day', 'Den vítězství nad fašismem'], m: ['V roku 1945 sa v Európe skončila druhá svetová vojna. Nezabúdame.', 'The Second World War ended in Europe in 1945. We remember.', 'V roce 1945 skončila v Evropě druhá světová válka. Nezapomínáme.'] },
+    { k: 'matky', d: (y) => Array(2).fill(nthSunday(y, 5, 2)), i: '💐', sc: 'heart', bg: ['#fff1e6', '#ffb09c'], c: ['#e0486b', '#ffffff', '#ff8f7a', '#c93a5c'], s: ['💐', '💖'], fx: 'petals up', light: true, soft: true, snd: 'sweet',
+      t: ['Deň matiek', 'Mother’s Day', 'Den matek'], m: ['Zavolaj mame. Hneď teraz, UIS počká.', 'Call your mum. Right now, UIS can wait.', 'Zavolej mámě. Hned teď, UIS počká.'] },
+    { k: 'deti', d: on(6, 1), i: '🎈', sc: 'sky', bg: ['#dff4ff', '#58b7f2'], c: ['#e6347a', '#1668c7', '#ff7a00', '#13a35b', '#ffd23f'], s: ['🎈', '🎈', '🧸', '🍭', '🦄', '🪁'], fx: 'up conf', me: true, light: true, snd: 'party',
+      t: ['Veselý Deň detí', 'Happy Children’s Day', 'Veselý Den dětí'], m: ['Aj na výške máš nárok na zmrzlinu a balón.', 'Even at university you deserve ice cream and a balloon.', 'I na vysoké máš nárok na zmrzlinu a balónek.'] },
+    { k: 'otcovia', d: (y) => Array(2).fill(nthSunday(y, 6, 3)), i: '🏆', sc: 'spots', bg: ['#14506e', '#04121f'], c: ['#ffd23f', '#4dc3ff', '#ffffff', '#ffb52e'], s: ['🏆', '👔', '🔧', '⚽'], fx: 'rain conf', snd: 'fanfare',
+      t: ['Deň otcov', 'Father’s Day', 'Den otců'], m: ['Zavolaj ockovi. Poteší sa, aj keď povie, že netreba.', 'Call your dad. He’ll love it, even if he says there was no need.', 'Zavolej tátovi. Potěší se, i když řekne, že netřeba.'] },
+    { k: 'cyril-metod', d: on(7, 5), i: '📜', sc: 'paper', bg: ['#fbf0d4', '#dcbf86'], c: ['#6b3d10', '#8f5a1c', '#a8361f'], s: ['Ⰰ', 'Ⰱ', 'Ⰲ', 'Ⰳ', 'Ⰴ', 'Ⰶ'], fx: 'rain', light: true, soft: true, snd: 'bells',
+      t: ['Sviatok Cyrila a Metoda', 'Saints Cyril and Methodius Day', 'Svátek Cyrila a Metoděje'], m: ['Priniesli nám písmo. Tie znaky okolo sú hlaholika.', 'They brought us writing. The signs around you are Glagolitic.', 'Přinesli nám písmo. Ty znaky kolem jsou hlaholice.'] },
+    { k: 'snp', d: on(8, 29), i: 'flag', bg: ['#1c2f57', '#080c18'], c: TRI, calm: true,
+      t: ['Výročie SNP', 'Slovak National Uprising Day', 'Výročí SNP'], m: ['29. augusta 1944 sa začalo Slovenské národné povstanie. Česť pamiatke všetkých, ktorí bojovali.', 'The Slovak National Uprising began on 29 August 1944. We honour all who fought.', '29. srpna 1944 začalo Slovenské národní povstání. Čest památce všech, kdo bojovali.'] },
+    { k: 'ustava', d: on(9, 1), i: 'flag', sc: 'flag', bg: ['#123a96', '#071233'], c: TRI, fx: 'conf', soft: true, snd: 'bells',
+      t: ['Deň Ústavy SR', 'Constitution Day', 'Den Ústavy SR'], m: ['Slovensko má ústavu od roku 1992.', 'Slovakia has had its constitution since 1992.', 'Slovensko má ústavu od roku 1992.'] },
+    { k: 'sedembolestna', d: on(9, 15), i: '🕯️', bg: ['#1d3a63', '#080f1c'], c: ['#cfe4ff', '#ffe9b0', '#ffffff'], calm: true,
+      t: ['Sviatok Sedembolestnej Panny Márie', 'Our Lady of Sorrows', 'Svátek Panny Marie Sedmibolestné'], m: ['Sviatok patrónky Slovenska.', 'The feast of the patron saint of Slovakia.', 'Svátek patronky Slovenska.'] },
+    { k: 'csr', d: on(10, 28), w: [0, 3], i: 'flags', bg: ['#7a0f1c', '#0a1230'], c: TRI, fx: 'fire', word: '1918', snd: 'fanfare',
+      t: ['Deň vzniku Československa', 'Czechoslovak Independence Day', 'Den vzniku Československa'], m: ['28. októbra 1918 vznikol spoločný štát Čechov a Slovákov.', 'The common state of Czechs and Slovaks was founded on 28 October 1918.', '28. října 1918 vznikl společný stát Čechů a Slováků.'] },
+    { k: 'halloween', d: on(10, 31), w: [6, 0], i: '🎃', sc: 'moon', bg: ['#4a1d6b', '#07020d'], c: ['#ff7a00', '#ffb347', '#7dff3a', '#a02bff'], s: ['👻', '👻', '🎃', '💀', '🕷️'], fx: 'bats up', me: true, snd: 'spooky',
+      t: ['Strašidelný Halloween', 'Happy Halloween', 'Strašidelný Halloween'], m: ['Najstrašidelnejšie je aj tak skúškové.', 'Exam season is still the scariest thing.', 'Nejstrašidelnější je stejně zkouškové.'] },
+    { k: 'dusicky', d: on(11, 1, 11, 2), w: [0, 5], i: '🕯️', sc: 'candles', bg: ['#33210f', '#0b0806'], c: GOLD, calm: true,
+      t: ['Spomíname', 'We remember', 'Vzpomínáme'], m: ['Sviatok všetkých svätých a Pamiatka zosnulých. Zapáľ sviečku za tých, ktorí ti chýbajú.', 'All Saints’ and All Souls’ Day. Light a candle for those you miss.', 'Svátek všech svatých a Památka zesnulých. Zapal svíčku za ty, kteří ti chybí.'] },
+    { k: 'november', d: on(11, 17), i: '🔑', sc: 'candles', bg: ['#1b2f6b', '#0a0716'], c: TRI, s: ['🔑', '🗝️'], fx: 'rain', word: '', soft: true, snd: 'keys',
+      t: ['Deň boja za slobodu a demokraciu', 'Freedom and Democracy Day', 'Den boje za svobodu a demokracii'], m: ['V roku 1989 začali študenti a štrngali kľúčmi. Je to aj Medzinárodný deň študentstva.', 'In 1989 students started it, jingling their keys. It is International Students’ Day too.', 'V roce 1989 začali studenti a cinkali klíči. Je to i Mezinárodní den studentstva.'] },
+    { k: 'mikulas', d: on(12, 6), i: '🎅', bg: ['#a3121b', '#2a0408'], c: ['#ffffff', '#ffd23f', '#ff8a8a'], s: ['🍫', '🍊', '🥜', '🍬', '🎁'], fx: 'snow rain', me: true, snd: 'bells',
+      t: ['Veselého Mikuláša', 'Happy St Nicholas Day', 'Veselého Mikuláše'], m: ['Skontroluj si čižmy. Uhlie je len za neospravedlnenú neúčasť.', 'Check your boots. Coal is only for unexcused absences.', 'Zkontroluj si boty. Uhlí je jen za neomluvenou neúčast.'] },
+    { k: 'lucia', d: on(12, 13), i: '🕯️', sc: 'dark', bg: ['#33507a', '#060b1a'], c: ['#ffe9a8', '#ffffff', '#bfe3ff'], s: ['🪶'], fx: 'snow rain', soft: true, snd: 'spooky',
+      t: ['Lucia, stridžia noc', 'St Lucy’s Night', 'Lucie, noci upije'], m: ['Posviť si myšou alebo prstom. V tme niečo je.', 'Light your way with the mouse or a finger. Something is in the dark.', 'Posviť si myší nebo prstem. Ve tmě něco je.'] },
+    { k: 'vianoce', d: on(12, 24, 12, 26), w: [23, 4], i: '🎄', sc: 'xmas', bg: ['#0d5a35', '#04150d'], c: ['#ffd23f', '#ff4b4b', '#ffffff', '#38e07b'], s: ['🎁', '⭐', '🔔', '🎄'], fx: 'snow rain', me: true, wait: ['Do Štedrého dňa: {n}', 'Days until Christmas Eve: {n}', 'Do Štědrého dne: {n}'], snd: 'bells',
+      t: ['Veselé Vianoce', 'Merry Christmas', 'Veselé Vánoce'], m: ['Veľa kapustnice, darčekov a žiadne učenie.', 'Lots of good food, presents and no studying.', 'Hodně kapra, dárků a žádné učení.'] },
+  ];
+  const NAMEDAY = { k: 'meniny', i: '🎂', sc: 'spots', bg: ['#0f5fc2', '#0a0a3a'], c: PARTY, s: ['🎂', '🎁', '🎈', '🥳'], fx: 'fire conf up', me: true, snd: 'party',
+    t: ['Všetko najlepšie k meninám', 'Happy name day', 'Všechno nejlepší k svátku'], m: ['Si hlavná hviezda celého UIS.', 'You are the star of the whole UIS.', 'Jsi hlavní hvězda celého UIS.'] };
+
+  // Sviatok spolu s tým, kedy sa ukazuje a či práve je.
+  function dated(e, year, now) {
+    const [a, b] = e.d(year), [pre, post] = e.w || [0, 6];
+    const t0 = day(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    return { ...e, year, id: `${e.k}-${year}`, a, b, from: plus(a, -pre), to: plus(b, post), phase: t0 < a ? 'pred' : t0 > b ? 'po' : 'dnes', left: Math.round((a - t0) / 864e5), t0 };
+  }
+  const nameday = (words) => {
+    const at = words.map((w) => globalThis.UIS2_MENINY?.find(w)).find(Boolean);
+    return at && { ...NAMEDAY, d: on(at[0], at[1]) };
+  };
+  // Čo sa dnes oslavuje. Prvé sú meniny, potom dnešné sviatky (Nový rok pred ostatnými) a nakoniec dobiehajúce, najnovšie skôr.
+  function today(words = [], now = new Date()) {
+    const mine = nameday(words);
+    return [mine, ...DAYS].filter(Boolean)
+      .flatMap((e) => [now.getFullYear() - 1, now.getFullYear(), now.getFullYear() + 1].map((y) => dated(e, y, now)))
+      .filter((e) => e.t0 >= e.from && e.t0 <= e.to)
+      .sort((x, y) => (y.k === 'meniny') - (x.k === 'meniny') || (y.phase === 'dnes') - (x.phase === 'dnes') || !!y.midnight - !!x.midnight || y.a - x.a);
+  }
+  // Ukážka: sviatok, akoby bol práve dnes.
+  function find(k, words = [], now = new Date()) {
+    const e = k === 'meniny' ? nameday(words) || { ...NAMEDAY, d: (y) => [day(y, now.getMonth() + 1, now.getDate()), day(y, now.getMonth() + 1, now.getDate())] } : DAYS.find((x) => x.k === k);
+    if (!e) return null;
+    const live = [now.getFullYear(), now.getFullYear() + 1].map((y) => dated(e, y, now)).find((x) => x.t0 <= x.to);
+    return live && live.t0 >= live.from ? live : { ...live, phase: 'ukazka' };
+  }
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function face(e, cls) {
+    const flag = e.i.startsWith('flag');
+    const n = el('span', cls, flag ? '' : e.i);
+    if (flag) n.classList.add('po-party-flag');
+    if (e.i === 'flags') n.classList.add('po-party-flags');
+    n.setAttribute('aria-hidden', 'true');
+    return n;
+  }
+
+  /* ---------- plátno: ohňostroj, konfety a všetko, čo lieta ---------- */
+  function sky(canvas, e, word, noise) {
+    const g = canvas.getContext('2d');
+    const small = innerWidth < 700;
+    const MAX = small ? 750 : 1900;
+    const fx = new Set((e.fx || '').split(' '));
+    const R = Math.random;
+    const pick = (a) => a[Math.floor(R() * a.length)];
+    let flood = -9, W = 0, H = 0, ps = [], frame = 0, last = 0, clock = 0, jobs = [], live = true;
+    const size = () => {
+      const q = Math.min(devicePixelRatio || 1, small ? 2 : 1.5);
+      W = innerWidth; H = innerHeight;
+      canvas.width = W * q; canvas.height = H * q;
+      g.setTransform(q, 0, 0, q, 0, 0);
+    };
+    const art = (e.s || []).map((s) => {
+      const c = el('canvas'); c.width = c.height = 96;
+      const x = c.getContext('2d');
+      x.font = '72px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Segoe UI Historic", sans-serif';
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = e.c[0];
+      x.fillText(s, 48, 52);
+      return c;
+    });
+    const add = (p) => { if (ps.length < MAX) ps.push({ a: 0, rot: R() * 6.3, vr: (R() - 0.5) * 9, g: 0, k: 0, ...p }); };
+    const spark = (x, y, vx, vy, c, max, more) => add({ t: 'p', x, y, vx, vy, c, max, g: 130, k: 1.7, z: 1.5 + R() * 1.6, ...more });
+
+    function burst(x, y, power = 1) {
+      const c = pick(e.c), c2 = pick(e.c), heart = fx.has('heart') && R() < 0.7, ring = R() < 0.3;
+      const n = Math.round((small ? 60 : 120) * power), v = (small ? 270 : 430) * Math.sqrt(power);
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * 6.283;
+        if (heart) spark(x, y, (16 * Math.sin(a) ** 3) / 16 * v * 0.8, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 16 * v * 0.8, i % 4 ? c : '#fff', 1.5 + R() * 0.5);
+        else { const s = v * (ring ? 0.95 + R() * 0.05 : Math.sqrt(R())); spark(x, y, Math.cos(a) * s, Math.sin(a) * s, i % 3 ? c : c2, 1.1 + R() * 1.1); }
+      }
+      add({ t: 'glow', x, y, vx: 0, vy: 0, c, max: 0.45, z: small ? 130 : 240 });
+      noise?.boom(power);
+      if (art.length) for (let i = 0; i < 5; i++) add({ t: 'e', x, y, vx: (R() - 0.5) * 520, vy: -R() * 380, g: 420, k: 0.7, s: pick(art), z: 26 + R() * 20, max: 2.6 });
+    }
+    function rocket(x = W * (0.08 + R() * 0.84), y = H * (0.08 + R() * 0.36), done = () => burst(x, y, 0.7 + R() * 0.8)) {
+      const time = 0.75;
+      add({ t: 'r', x: x + (R() - 0.5) * 90, y: H + 10, x0: 0, tx: x, ty: y, vx: 0, vy: 0, c: '#fff2c4', max: time, z: 3, done });
+    }
+    function cannon(side, n) {
+      for (let i = 0; i < n; i++) {
+        const a = -(0.75 + R() * 0.62), s = (0.75 + R() * 0.95) * Math.max(760, H * 1.05);
+        confetti(side < 0 ? -8 : W + 8, H * 0.96, Math.cos(a) * s * -side * Math.min(1, W / 1000 + 0.35), Math.sin(a) * s);
+      }
+    }
+    function confetti(x, y, vx, vy) { add({ t: 'c', x, y, vx, vy, g: 560, k: 1.15, c: pick(e.c), z: 6 + R() * 8, max: 6 }); }
+
+    // Text z ohňostroja: iskry vyletia zo stredu a poskladajú písmená.
+    function write(text, cx, cy, width) {
+      const c = el('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+      const font = (px) => `900 ${px}px Roboto, "Helvetica Neue", Arial, sans-serif`;
+      x.font = font(100);
+      const px = Math.min(small ? 110 : 230, (100 * width) / x.measureText(text).width);
+      c.width = width + 20; c.height = px * 1.3;
+      x.font = font(px); x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText(text, c.width / 2, c.height / 2);
+      const data = x.getImageData(0, 0, c.width, c.height).data, dots = [];
+      const step = Math.max(3, Math.round(px / 26));
+      for (let j = 0; j < c.height; j += step) for (let i = 0; i < c.width; i += step) if (data[(j * c.width + i) * 4 + 3] > 128) dots.push([i - c.width / 2, j - c.height / 2]);
+      const keep = Math.min(1, (MAX * 0.85) / dots.length), k = 5;
+      for (const [i, j] of dots) if (R() < keep) spark(cx, cy, i * k, j * k, R() < 0.25 ? '#fff' : pick(e.c), 2.1 + R() * 0.7, { k, g: 0, hold: 1.7, z: step * 0.62, dot: true });
+      add({ t: 'glow', x: cx, y: cy, vx: 0, vy: 0, c: e.c[0], max: 0.6, z: Math.min(W, 700) * 0.6 });
+    }
+
+    const at = (s, f) => jobs.push({ s: clock + s, f });
+    const every = (gap, f) => { const go = () => { f(); at(gap(), go); }; go(); };
+    const slow = (a, b) => () => (clock < 25 ? a : b) * (0.6 + R() * 0.8);
+    // Výbuch toho, čo k sviatku patrí, z daného miesta.
+    function spray(x, y, n) {
+      for (let i = 0; i < n; i++) {
+        const a = R() * 6.283, v = 160 + R() * 620, go = { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 260, k: 0.9 };
+        if (fx.has('petals') && R() < 0.75) petal(go);
+        else if (art.length && R() < (fx.has('conf') ? 0.35 : 0.8)) add({ t: 'e', g: 420, s: pick(art), z: 26 + R() * 28, max: 4, ...go });
+        else if (fx.has('snow')) add({ t: 'o', g: 160, c: '#fff', z: 2 + R() * 4, max: 5, ...go });
+        else confetti(x, y, go.vx, go.vy);
+      }
+      noise?.pop();
+    }
+    const petal = (more) => add({ t: 'petal', x: R() * W, y: -14, vx: (R() - 0.5) * 60, vy: 45 + R() * 70, vr: (R() - 0.5) * 3, c: pick(e.c), z: 9 + R() * 11, max: 14, ...more });
+    function finale() {
+      if (fx.has('conf')) { cannon(-1, small ? 90 : 220); cannon(1, small ? 90 : 220); noise?.pop(); }
+      if (fx.has('fire')) for (let i = 0; i < (small ? 5 : 9); i++) at(i * 0.13, () => rocket());
+      if (!fx.has('conf') && !fx.has('fire')) spray(W / 2, H * 0.45, small ? 45 : 110);
+      if (fx.has('water')) flood = clock;
+    }
+    function show() {
+      if (e.calm) { every(slow(0.09, 0.14), ember); return; }
+      finale();
+      if (fx.has('fire')) every(slow(small ? 0.75 : 0.42, 1.3), () => rocket());
+      if (fx.has('conf')) { every(slow(4.5, 8), () => { cannon(-1, small ? 30 : 80); cannon(1, small ? 30 : 80); }); every(slow(0.06, 0.1), () => confetti(R() * W, -10, (R() - 0.5) * 160, 60)); }
+      if (fx.has('rain')) every(slow(small ? 0.32 : 0.16, 0.3), () => add({ t: 'e', x: R() * W, y: -40, vx: (R() - 0.5) * 60, vy: 90 + R() * 120, vr: (R() - 0.5) * 3, s: pick(art), z: 24 + R() * 30, max: 11 }));
+      if (fx.has('petals')) every(slow(small ? 0.09 : 0.04, 0.08), () => petal());
+      if (fx.has('stars')) for (let i = 0; i < (small ? 70 : 190); i++) add({ t: 'star', x: R() * W, y: R() * H, vx: 0, vy: 0, c: pick(e.c), z: 0.7 + R() * 1.8, max: 1e6 });
+      if (fx.has('comet')) every(slow(3.2, 6), () => add({ t: 'comet', x: -30, y: H * (0.04 + R() * 0.3), vx: W * 0.42, vy: H * 0.07, c: '#fff6d0', z: 5, max: 4 }));
+      if (fx.has('up')) every(slow(small ? 0.2 : 0.1, 0.2), () => add({ t: 'e', x: R() * W, y: H + 40, vx: (R() - 0.5) * 50, vy: -(130 + R() * 230), rot: 0, vr: (R() - 0.5) * 0.6, s: pick(art), z: 26 + R() * 42, max: 9 }));
+      if (fx.has('snow')) every(slow(0.03, 0.05), () => add({ t: 'o', x: R() * W, y: -8, vx: (R() - 0.5) * 40, vy: 50 + R() * 90, c: '#fff', z: 1.5 + R() * 3, max: 14 }));
+      if (fx.has('bats')) every(slow(0.35, 0.8), () => { const s = R() < 0.5 ? -1 : 1; add({ t: 'bat', x: s < 0 ? W + 40 : -40, y: H * R() * 0.8, vx: s * (190 + R() * 240), vy: 0, z: 16 + R() * 26, max: 8 }); });
+    }
+    const ember = () => add({ t: 'o', x: R() * W, y: H + 6, vx: (R() - 0.5) * 24, vy: -(26 + R() * 60), c: pick(e.c), z: 1.4 + R() * 3.2, max: 15, soft: true });
+
+    function draw(p) {
+      const f = 1 - p.a / p.max;
+      if (p.t === 'p') {
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, f * 1.8); g.strokeStyle = g.fillStyle = p.c;
+        if (p.dot) { g.beginPath(); g.arc(p.x, p.y, p.z, 0, 6.3); g.fill(); } else { g.lineWidth = p.z; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 0.055, p.y - p.vy * 0.055); g.stroke(); }
+      } else if (p.t === 'glow') {
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = f * 0.4;
+        const q = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.z); q.addColorStop(0, p.c); q.addColorStop(1, 'transparent');
+        g.fillStyle = q; g.fillRect(p.x - p.z, p.y - p.z, p.z * 2, p.z * 2);
+      } else if (p.t === 'r') {
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.z, 0, 6.3); g.fill();
+      } else if (p.t === 'c') {
+        g.globalCompositeOperation = 'source-over'; g.globalAlpha = Math.min(1, f * 4); g.fillStyle = p.c;
+        g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, Math.cos(p.a * 7 + p.z)); g.fillRect(-p.z / 2, -p.z / 3.2, p.z, p.z / 1.6); g.restore();
+      } else if (p.t === 'e') {
+        g.globalCompositeOperation = 'source-over'; g.globalAlpha = Math.min(1, f * 4);
+        g.save(); g.translate(p.x, p.y); g.rotate(p.rot % 6.3); g.drawImage(p.s, -p.z / 2, -p.z / 2, p.z, p.z); g.restore();
+      } else if (p.t === 'o') {
+        g.globalCompositeOperation = 'source-over'; g.globalAlpha = Math.min(p.soft ? 0.85 : 0.9, f * 3, p.a * 2) * (p.soft ? 0.7 + 0.3 * Math.sin(p.a * 3 + p.rot) : 1);
+        g.fillStyle = p.c; g.beginPath(); g.arc(p.x + Math.sin(p.a * 1.3 + p.rot) * 14, p.y, p.z, 0, 6.3); g.fill();
+      } else if (p.t === 'petal') {
+        g.globalCompositeOperation = 'source-over'; g.globalAlpha = Math.min(0.95, f * 4); g.fillStyle = p.c;
+        g.save(); g.translate(p.x + Math.sin(p.a * 1.5 + p.z) * 24, p.y); g.rotate(p.rot); g.scale(1, 0.55 + 0.4 * Math.sin(p.a * 2.2 + p.z)); g.beginPath(); g.ellipse(0, 0, p.z, p.z * 0.62, 0, 0, 6.3); g.fill(); g.restore();
+      } else if (p.t === 'star') {
+        g.globalCompositeOperation = 'source-over'; g.globalAlpha = 0.45 + 0.55 * Math.sin(p.a * 2 + p.rot); if (g.globalAlpha > 0) { g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.z, 0, 6.3); g.fill(); }
+      } else if (p.t === 'comet') {
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1;
+        const q = g.createLinearGradient(p.x, p.y, p.x - p.vx * 0.6, p.y - p.vy * 0.6); q.addColorStop(0, p.c); q.addColorStop(1, 'transparent');
+        g.strokeStyle = q; g.lineCap = 'round'; g.lineWidth = p.z * 1.6; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 0.6, p.y - p.vy * 0.6); g.stroke();
+        g.fillStyle = '#fff'; g.beginPath(); g.arc(p.x, p.y, p.z, 0, 6.3); g.fill();
+      } else if (p.t === 'bat') {
+        const w = p.z, u = Math.sin(p.a * 17) * w * 0.55, y = p.y + Math.sin(p.a * 2.4 + p.rot) * 42;
+        g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#05010a'; g.strokeStyle = '#b45cff'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(p.x, y - w * 0.2); g.quadraticCurveTo(p.x - w * 0.7, y - w * 0.5 - u, p.x - w * 1.5, y - u); g.quadraticCurveTo(p.x - w * 0.7, y + w * 0.1, p.x, y + w * 0.4);
+        g.quadraticCurveTo(p.x + w * 0.7, y + w * 0.1, p.x + w * 1.5, y - u); g.quadraticCurveTo(p.x + w * 0.7, y - w * 0.5 - u, p.x, y - w * 0.2); g.fill(); g.stroke();
+      }
+    }
+    function step(now) {
+      if (!live) return;
+      frame = requestAnimationFrame(step);
+      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now; clock += dt;
+      const due = jobs.filter((j) => j.s <= clock); jobs = jobs.filter((j) => j.s > clock); due.forEach((j) => j.f());
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
+      // Oblievačka: voda zaplaví obrazovku a klesne.
+      if (fx.has('water')) {
+        const s = clock - flood, top = H * (s < 0.5 ? 1 - s * 1.7 : Math.min(0.87, 0.15 + (s - 0.5) * 0.4));
+        for (const [n, c] of [[0, 'rgb(70 180 255 / .38)'], [1, 'rgb(150 220 255 / .42)']]) {
+          g.fillStyle = c; g.beginPath(); g.moveTo(0, H);
+          for (let i = 0; i <= W + 20; i += 20) g.lineTo(i, top + n * 16 + Math.sin(i / 95 + clock * (2.2 + n) + n * 2) * 13 + Math.sin(i / 41 - clock * 1.7) * 5);
+          g.lineTo(W + 20, H); g.fill();
+        }
+      }
+      const next = [], boom = [];
+      for (const p of ps) {
+        p.a += dt;
+        if (p.t === 'r') {
+          const q = Math.min(1, p.a / p.max), s = 1 - (1 - q) ** 2; p.x += (p.tx - p.x) * q * 0.2; p.y = H + (p.ty - H) * s;
+          if (R() < 0.8) next.push({ t: 'p', a: 0, x: p.x, y: p.y, vx: (R() - 0.5) * 50, vy: 60 + R() * 60, c: '#ffb347', max: 0.45, g: 90, k: 1, z: 1.6, rot: 0, vr: 0 });
+          if (p.a >= p.max) { boom.push(p.done); continue; }
+        } else {
+          const drag = Math.exp(-p.k * dt);
+          if (p.hold && p.a > p.hold) { p.vy += 260 * dt; p.k = 0.4; }
+          p.vx *= drag; p.vy = p.vy * drag + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        }
+        if (p.a < p.max && p.y < H + 90 && p.y > -H) { draw(p); next.push(p); }
+      }
+      ps = next; boom.forEach((f) => f());
+    }
+    size();
+    addEventListener('resize', size);
+    frame = requestAnimationFrame(step);
+    return {
+      show, finale, at,
+      touch(x, y) { if (fx.has('fire')) burst(x, y); else spray(x, y, small ? 14 : 26); },
+      intro() { rocket(W / 2, H * 0.44, () => write(word, W / 2, H * 0.44, Math.min(W * 0.9, 1100))); at(0.25, () => rocket(W * 0.2, H * 0.25)); at(0.4, () => rocket(W * 0.8, H * 0.25)); },
+      stop() { live = false; cancelAnimationFrame(frame); removeEventListener('resize', size); },
+    };
+  }
+
+  /* ---------- zvuky ----------
+   * Tiché, vyrobené priamo v prehliadači. Kým prehliadač zvuk nepovolí, čaká sa na prvé kliknutie. */
+  const HUSH = 'uis2:ticho';
+  const hushed = () => { try { return !!localStorage.getItem(HUSH); } catch { return false; } };
+  const TUNES = { // [výška v poltónoch od C5, začiatok v sekundách]
+    fanfare: [[0, 0], [4, 0.13], [7, 0.26], [12, 0.42], [7, 0.62], [12, 0.76], [16, 0.76]],
+    party: [[7, 0], [7, 0.12], [9, 0.24], [12, 0.4], [16, 0.56], [12, 0.72], [19, 0.88]],
+    bells: [[12, 0], [16, 0.22], [19, 0.44], [24, 0.7], [19, 0.98], [16, 1.2]],
+    sweet: [[4, 0], [7, 0.24], [11, 0.48], [14, 0.76], [12, 1.08]],
+    silly: [[12, 0], [6, 0.16], [12, 0.32], [6, 0.48], [0, 0.72], [-12, 1]],
+    spooky: [[-12, 0], [-9, 0.36], [-6, 0.72], [-13, 1.15]],
+    keys: [[24, 0], [28, 0.07], [26, 0.15], [31, 0.24], [27, 0.36], [24, 0.45], [30, 0.56], [26, 0.68]],
+    calm: [[-5, 0], [2, 0.9]],
+  };
+  function sound(e) {
+    const Ctx = globalThis.AudioContext || globalThis.webkitAudioContext;
+    if (!Ctx) return null;
+    let x = null, out = null, hiss = null, played = false, lastBoom = 0;
+    const ready = () => !!x && x.state === 'running' && !hushed();
+    function tone(f, t, len, vol, type = 'sine') {
+      const o = x.createOscillator(), v = x.createGain();
+      o.type = type; o.frequency.value = f; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(vol, t + 0.012); v.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(v).connect(out); o.start(t); o.stop(t + len + 0.05); return o;
+    }
+    function puff(t, len, vol, from, to) {
+      const s = x.createBufferSource(), f = x.createBiquadFilter(), v = x.createGain();
+      s.buffer = hiss; f.type = 'lowpass'; f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + len);
+      v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(0.0001, t + len); s.connect(f).connect(v).connect(out); s.start(t, Math.random()); s.stop(t + len);
+    }
+    function tune() {
+      if (!ready() || played) return;
+      played = true;
+      const long = e.calm || /bells|sweet|spooky/.test(e.snd);
+      for (const [n, at] of TUNES[e.calm ? 'calm' : e.snd] || TUNES.party) {
+        const f = 523.25 * 2 ** (n / 12), t = x.currentTime + 0.05 + at;
+        tone(f, t, long ? 1.8 : 0.5, 0.3, e.snd === 'silly' ? 'square' : 'triangle'); tone(f * 2, t, long ? 1 : 0.3, 0.08);
+      }
+    }
+    const wake = () => {
+      if (hushed()) return;
+      if (!x) {
+        x = new Ctx(); out = x.createGain(); out.gain.value = 0.2; out.connect(x.destination);
+        hiss = x.createBuffer(1, x.sampleRate * 2, x.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        x.onstatechange = () => { if (wanted) tune(); };
+      }
+      if (x.state === 'suspended') x.resume().catch(() => {}); else if (wanted) tune();
+    };
+    let wanted = false;
+    return {
+      wake,
+      start() { wanted = true; wake(); tune(); },
+      again() { played = false; tune(); },
+      boom(power = 1) {
+        const now = performance.now();
+        if (!ready() || now - lastBoom < 260) return;
+        lastBoom = now; const t = x.currentTime;
+        puff(t, 0.55, 0.3 * power, 900, 70); const o = tone(95, t, 0.4, 0.4 * power); o.frequency.exponentialRampToValueAtTime(38, t + 0.35);
+        for (let i = 0; i < 5; i++) puff(t + 0.18 + Math.random() * 0.45, 0.04, 0.09, 6000, 2500);
+      },
+      pop() { if (ready()) { const t = x.currentTime; puff(t, 0.16, 0.4, 3200, 300); tone(420, t, 0.12, 0.16).frequency.exponentialRampToValueAtTime(130, t + 0.1); } },
+      hush(on) { try { on ? localStorage.setItem(HUSH, '1') : localStorage.removeItem(HUSH); } catch { /* nevadí */ } if (on) x?.suspend(); else wake(); },
+      stop() { wanted = false; if (x) { out.gain.linearRampToValueAtTime(0, x.currentTime + 0.25); const c = x; x = null; setTimeout(() => c.close().catch(() => {}), 350); } },
+    };
+  }
+
+  /* ---------- scény ---------- */
+  function scene(e, box) {
+    const sc = el('div', `po-sc po-sc-${e.sc}`); sc.setAttribute('aria-hidden', 'true');
+    const many = (n, cls) => { for (let i = 0; i < n; i++) { const b = el('i', cls); b.style.setProperty('--i', i); sc.append(b); } };
+    if (e.sc === 'heart') sc.append(el('b', '', '♥\uFE0E'));
+    if (e.sc === 'spots') many(4, 'po-sc-beam');
+    if (e.sc === 'sky') many(4, 'po-sc-cloud');
+    if (e.sc === 'candles') many(innerWidth < 700 ? 5 : 11, 'po-sc-candle');
+    if (e.sc === 'xmas') many(innerWidth < 700 ? 9 : 22, 'po-sc-bulb');
+    if (e.sc === 'moon') { sc.append(el('b')); many(2, 'po-sc-fog'); }
+    if (e.sc === 'dark') {
+      const move = (ev) => { sc.style.setProperty('--mx', `${ev.clientX}px`); sc.style.setProperty('--my', `${ev.clientY}px`); };
+      box.addEventListener('pointermove', move); box.addEventListener('pointerdown', move);
+      for (const [x, y, t] of [[12, 22, '👀'], [84, 30, '🧹'], [18, 78, '🧙'], [80, 80, '👻'], [50, 9, '🦉']]) { const b = el('span', '', t); b.style.left = `${x}%`; b.style.top = `${y}%`; sc.append(b); }
+    }
+    return sc;
+  }
+
+  /* ---------- samotná oslava ---------- */
+  function play(e, { name = '', lang = 'sk', from, link, close }) {
+    const L = Math.max(0, ['sk', 'en', 'cz'].indexOf(lang));
+    const say = (a) => a[L];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const before = document.activeElement;
+    const who4 = e.me ? name : '';
+    const word = who4 || e.word || '';
+    const noise = sound(e);
+    const box = el('div', `po-party po-party-${e.k}${e.light ? ' po-party-light' : ''}${e.soft ? ' po-party-soft' : ''}${e.calm ? ' po-party-calm' : ''}${still ? ' po-party-still' : ''}${/flip/.test(e.fx) && !still ? ' po-party-flip' : ''}`);
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', say(e.t));
+    const [x1, x2, x3 = x1] = e.c;
+    for (const [k, v] of [['--p1', x1], ['--p2', x2], ['--p3', x3], ['--b1', e.bg[0]], ['--b2', e.bg[1]]]) box.style.setProperty(k, v);
+    const canvas = el('canvas'); canvas.setAttribute('aria-hidden', 'true');
+    const rays = el('div', 'po-party-rays');
+    const line = (cls, text) => { const n = el('p', cls, text); n.style.setProperty('--n', Math.max(4, text.length)); return n; };
+    const card = el('div', 'po-party-card');
+    const timer = el('p', 'po-party-timer');
+    const sign = el('p', 'po-party-sign', say(['Praje, ', 'Best wishes, ', 'Přeje, ']));
+    const who = el('a', '', from); who.href = link; who.target = '_blank'; who.rel = 'noopener noreferrer'; sign.append(who);
+    const ok = el('button', 'po-party-ok', e.calm ? say(['Zavrieť', 'Close', 'Zavřít']) : say(['Ďakujem!', 'Thank you!', 'Děkuji!'])); ok.type = 'button';
+    const more = el('button', 'po-party-more', say(['Ešte raz odpáliť', 'Fire again', 'Ještě jednou odpálit'])); more.type = 'button';
+    const x = el('button', 'po-party-x', '×'); x.type = 'button'; x.setAttribute('aria-label', say(['Zavrieť', 'Close', 'Zavřít']));
+    const row = el('div', 'po-party-row'); row.append(ok); if (!e.calm && !still) row.append(more);
+    card.append(face(e, 'po-party-face'));
+    if (who4) card.append(line('po-party-name', who4));
+    card.append(line('po-party-title', say(e.t)));
+    if (e.big) box.classList.add('po-party-tall');
+    if (e.big) card.append(line('po-party-big', e.big(e.year)));
+    const date = (d) => d.toLocaleDateString(['sk', 'en-GB', 'cs'][L], { day: 'numeric', month: 'long' });
+    const days = date(e.a) + (+e.a === +e.b ? '' : ` – ${date(e.b)}`);
+    const when = e.phase === 'pred' ? (e.wait ? say(e.wait).replace('{n}', e.left) : `${say(['Už', 'Coming up on', 'Už'])} ${days}`) : days;
+    card.append(timer, el('p', 'po-party-text', say(e.m)), e.midnight ? '' : el('p', 'po-party-when', when), e.calm ? '' : sign, row);
+    const mute = el('button', 'po-party-x po-party-mute'); mute.type = 'button';
+    const paintMute = () => { const off = hushed(); mute.textContent = off ? '🔇' : '🔊'; mute.setAttribute('aria-label', off ? say(['Zapnúť zvuk', 'Turn sound on', 'Zapnout zvuk']) : say(['Vypnúť zvuk', 'Turn sound off', 'Vypnout zvuk'])); };
+    paintMute(); mute.onclick = () => { noise?.hush(!hushed()); paintMute(); };
+    if (e.sc) box.append(scene(e, box));
+    if (!e.light && !e.sc || e.sc === 'sky') box.append(rays);
+    box.append(canvas, card, ...(noise ? [mute] : []), x);
+
+    let s = null, tick = 0, gone = false;
+    const later = [];
+    function end() {
+      if (gone) return;
+      gone = true; s?.stop(); noise?.stop(); clearInterval(tick); later.forEach(clearTimeout);
+      document.removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', seen);
+      document.documentElement.classList.remove('po-lock');
+      box.classList.add('po-party-gone'); setTimeout(() => box.remove(), still ? 0 : 300);
+      before?.focus?.({ preventScroll: true }); close?.();
+    }
+    function key(ev) {
+      noise?.wake();
+      if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); end(); return; }
+      if (ev.key === 'Tab') {
+        const all = [...box.querySelectorAll('button, a')], i = all.indexOf(document.activeElement);
+        ev.preventDefault(); ev.stopPropagation(); all[(i + (ev.shiftKey ? -1 : 1) + all.length) % all.length].focus();
+      } else if (ev.key !== 'Enter' && ev.key !== ' ') ev.stopPropagation(); // skratky stránky počas oslavy nefungujú
+    }
+    ok.onclick = x.onclick = end;
+    more.onclick = () => { noise?.again(); s?.finale(); card.classList.remove('po-party-slam'); void card.offsetWidth; card.classList.add('po-party-slam'); };
+    box.addEventListener('pointerdown', (ev) => { if (ev.target.closest('button, a')) return; noise?.wake(); if (!e.calm) s?.touch(ev.clientX, ev.clientY); });
+
+    // Na Silvestra odpočet do polnoci, o polnoci to vybuchne ešte raz.
+    const midnight = e.midnight ? day(e.year, 1, 1).getTime() : 0;
+    if (midnight > Date.now() && midnight - Date.now() < 864e5) {
+      const paint = () => {
+        const n = Math.ceil((midnight - Date.now()) / 1000);
+        if (n <= 0) { clearInterval(tick); timer.textContent = `${say(['Je to tu!', 'It’s here!', 'Je to tady!'])}`; timer.classList.add('po-party-now'); s?.finale(); s?.at(0.9, s.finale); s?.at(1.8, s.finale); return; }
+        timer.textContent = `${say(['Do polnoci', 'Until midnight', 'Do půlnoci'])} ${[n / 3600, (n / 60) % 60, n % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':')}`;
+      };
+      paint(); tick = setInterval(paint, 250);
+    } else timer.remove();
+
+    function go() {
+      document.body.append(box);
+      document.documentElement.classList.add('po-lock');
+      document.addEventListener('keydown', key, true);
+      if (!still) {
+        try { s = sky(canvas, e, word.toLocaleUpperCase('sk'), noise); } catch (err) { console.warn('[UIS2]', err); }
+        // Pri ohňostroji sa najprv na tmavej oblohe rozsvieti meno.
+        if (s && word && /fire/.test(e.fx)) { box.classList.add('po-party-dark'); s.intro(); later.push(setTimeout(() => { box.classList.remove('po-party-dark'); s.show(); noise?.start(); }, 2500)); }
+        else { s?.show(); noise?.start(); }
+      } else noise?.start();
+      card.classList.add('po-party-slam');
+      ok.focus({ preventScroll: true });
+    }
+    // Na karte otvorenej na pozadí počká, kým ju človek uvidí.
+    function seen() { if (!document.hidden) { document.removeEventListener('visibilitychange', seen); go(); } }
+    if (document.hidden) document.addEventListener('visibilitychange', seen); else go();
+    return end;
+  }
+
+  return { DAYS, today, find, face, play };
+})();
 
 /* UIS2 – rozloženie UIS podľa AiS2.
  *
@@ -2039,12 +2697,74 @@ globalThis.UIS2_DICT = {
       }, 200);
     };
     // Na karte otvorenej na pozadí začne odpočet, až keď ju človek uvidí.
-    if (!document.hidden) run();
+    if (!EMBED && PARTY && partyDue()) afterParty.push(run); // počas oslavy odpočet čaká
+    else if (!document.hidden) run();
     else {
       const seen = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', seen); run(); } };
       document.addEventListener('visibilitychange', seen);
     }
     return bar;
+  }
+
+  /* ---------- oslavy sviatkov ----------
+   * Kalendár a efekty sú v oslavy.js. Oslava sama vyskočí len na domovskej stránke, aby nezavadzala pri prihlasovaní na skúšky. */
+  const PARTY_KEY = 'uis2:oslavy';
+  const PARTY_DAY = 'uis2:oslavy-den';
+  const PARTY = globalThis.UIS2_OSLAVY;
+  const WISHER = 'Gabriel'; // podpis pod prianím
+  const once = (f) => { let v; return () => (v ??= f()); };
+  const partySeen = () => (store.get(PARTY_KEY) || '').split(',').filter(Boolean);
+  // Krstné mená bez titulov a priezviska.
+  const firstNames = once(() => {
+    const words = txt($('.user-info a')).split(',')[0].split(/\s+/).filter((w) => w && !w.includes('.'));
+    return words.length > 1 ? words.slice(0, -1) : words;
+  });
+  const partyDays = () => PARTY.today(firstNames());
+  const partyPreview = () => PARTY.find(/#oslava=([\w-]+)/.exec(location.hash)?.[1], firstNames());
+  // V deň sviatku vyskočí vždy, dobiehajúce sviatky najviac jeden za deň.
+  const partyDue = () => partyPreview() || (location.pathname === '/auth/' && partyDays().find((e) => !partySeen().includes(e.id) && (e.phase === 'dnes' || store.get(PARTY_DAY) !== new Date().toDateString()))) || null;
+  const afterParty = [];
+  let partyOn = false;
+
+  function celebrate(e) {
+    if (partyOn) return;
+    partyOn = true;
+    PARTY.play(e, {
+      name: firstNames()[0], lang: LANG, from: WISHER, link: `https://www.instagram.com/${INSTAGRAM}/`,
+      close() {
+        partyOn = false;
+        if (e.phase !== 'ukazka') {
+          store.set(PARTY_DAY, new Date().toDateString());
+          if (!partySeen().includes(e.id)) store.set(PARTY_KEY, [...partySeen(), e.id].slice(-12).join(','));
+        }
+        afterParty.splice(0).forEach((f) => f());
+      },
+    });
+  }
+  // Blok na domovskej stránke: kto má dnes meniny.
+  function namedayCard() {
+    const book = globalThis.UIS2_MENINY;
+    if (!book) return null;
+    const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const list = (d) => book.on(d).join(', ');
+    const mine = firstNames().some((n) => { const at = book.find(n); return at && at[0] === now.getMonth() + 1 && at[1] === now.getDate(); });
+    return h('section', { class: 'po-card po-nameday' }, h('span', { class: 'po-nameday-i', 'aria-hidden': 'true' }, '🎂'),
+      h('div', {}, h('p', { class: 'po-muted' }, 'Meniny má dnes'), h('h2', {}, list(now) || '–'),
+        mine ? h('p', {}, h('button', { type: 'button', class: 'po-linkbtn', onclick: () => celebrate(PARTY.find('meniny', firstNames())) }, 'Všetko najlepšie!')) : null,
+        list(next) ? h('p', { class: 'po-muted' }, `${t('Zajtra')}: ${list(next)}`) : null));
+  }
+  function party() {
+    if (EMBED || !PARTY || !$('.user-info') || !root.classList.contains('po-on')) return;
+    const days = partyDays();
+    if (days.length) {
+      document.body.append(h('div', { class: 'po-party-btns' }, days.map((e) => {
+        const label = e.t[Math.max(0, ['sk', 'en', 'cz'].indexOf(LANG))];
+        return h('button', { type: 'button', class: 'po-party-btn', title: label, 'aria-label': label, onclick: () => celebrate(e) }, PARTY.face(e, 'po-party-ico'));
+      })));
+    }
+    const due = partyDue();
+    if (due) celebrate(due);
+    addEventListener('hashchange', () => { const e = partyPreview(); if (e) celebrate(e); });
   }
 
   /* ---------- nová verzia ----------
@@ -2119,10 +2839,10 @@ globalThis.UIS2_DICT = {
               badge(untilLabel(e.when), 'po-soft')))) : null,
             h('a', { class: 'po-more', href: examsUrl }, 'Všetky termíny a prihlasovanie')];
         }, examsUrl)),
-        panel(`${t('Dnešný rozvrh')}, ${dateLabel(new Date())}`, null, true, lazy(Promise.all([load(timetableUrl()).then(parseTimetable), portalDoc]), ([tt, doc]) => {
+        h('div', { class: 'po-col' }, panel(`${t('Dnešný rozvrh')}, ${dateLabel(new Date())}`, null, true, lazy(Promise.all([load(timetableUrl()).then(parseTimetable), portalDoc]), ([tt, doc]) => {
           if (!tt) throw new Error('štruktúra');
           return [todayPanel(tt, doc), h('a', { class: 'po-more', href: timetableUrl() }, 'Celý rozvrh')];
-        }, timetableUrl()))),
+        }, timetableUrl())), namedayCard())),
       h('section', { class: 'po-study' }, lazy(portalDoc, (doc) => {
         const table = $$('main table', doc).find((x) => /Stav štúdia/.test(txt(x.rows[0])));
         const sub = txt($$('main #titulek b, main form b', doc)[0]);
@@ -2265,7 +2985,7 @@ globalThis.UIS2_DICT = {
   };
   let searchData = null;
   function openSearch() {
-    if ($('.po-layer')) return;
+    if ($('.po-layer, .po-party')) return;
     if (root.classList.contains('po-nav-open')) $('.po-burger').click();
     layer('po-dialog-search', t('Hľadať v UIS'), (box, close) => {
       const items = NAV().flatMap(([g, list]) => list.map(([i, label, href]) => ({ icon: i, label: t(label), group: t(g || 'Hlavné menu'), href, also: `${label} ${ALSO[label] || ''}` })));
@@ -2606,6 +3326,7 @@ globalThis.UIS2_DICT = {
     } finally {
       root.classList.remove('po-loading');
     }
+    try { party(); } catch (e) { console.warn('[UIS2]', e); }
   }
 
   if (store.get(OFF_KEY)) {

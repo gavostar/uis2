@@ -1078,12 +1078,74 @@
       }, 200);
     };
     // Na karte otvorenej na pozadí začne odpočet, až keď ju človek uvidí.
-    if (!document.hidden) run();
+    if (!EMBED && PARTY && partyDue()) afterParty.push(run); // počas oslavy odpočet čaká
+    else if (!document.hidden) run();
     else {
       const seen = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', seen); run(); } };
       document.addEventListener('visibilitychange', seen);
     }
     return bar;
+  }
+
+  /* ---------- oslavy sviatkov ----------
+   * Kalendár a efekty sú v oslavy.js. Oslava sama vyskočí len na domovskej stránke, aby nezavadzala pri prihlasovaní na skúšky. */
+  const PARTY_KEY = 'uis2:oslavy';
+  const PARTY_DAY = 'uis2:oslavy-den';
+  const PARTY = globalThis.UIS2_OSLAVY;
+  const WISHER = 'Gabriel'; // podpis pod prianím
+  const once = (f) => { let v; return () => (v ??= f()); };
+  const partySeen = () => (store.get(PARTY_KEY) || '').split(',').filter(Boolean);
+  // Krstné mená bez titulov a priezviska.
+  const firstNames = once(() => {
+    const words = txt($('.user-info a')).split(',')[0].split(/\s+/).filter((w) => w && !w.includes('.'));
+    return words.length > 1 ? words.slice(0, -1) : words;
+  });
+  const partyDays = () => PARTY.today(firstNames());
+  const partyPreview = () => PARTY.find(/#oslava=([\w-]+)/.exec(location.hash)?.[1], firstNames());
+  // V deň sviatku vyskočí vždy, dobiehajúce sviatky najviac jeden za deň.
+  const partyDue = () => partyPreview() || (location.pathname === '/auth/' && partyDays().find((e) => !partySeen().includes(e.id) && (e.phase === 'dnes' || store.get(PARTY_DAY) !== new Date().toDateString()))) || null;
+  const afterParty = [];
+  let partyOn = false;
+
+  function celebrate(e) {
+    if (partyOn) return;
+    partyOn = true;
+    PARTY.play(e, {
+      name: firstNames()[0], lang: LANG, from: WISHER, link: `https://www.instagram.com/${INSTAGRAM}/`,
+      close() {
+        partyOn = false;
+        if (e.phase !== 'ukazka') {
+          store.set(PARTY_DAY, new Date().toDateString());
+          if (!partySeen().includes(e.id)) store.set(PARTY_KEY, [...partySeen(), e.id].slice(-12).join(','));
+        }
+        afterParty.splice(0).forEach((f) => f());
+      },
+    });
+  }
+  // Blok na domovskej stránke: kto má dnes meniny.
+  function namedayCard() {
+    const book = globalThis.UIS2_MENINY;
+    if (!book) return null;
+    const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const list = (d) => book.on(d).join(', ');
+    const mine = firstNames().some((n) => { const at = book.find(n); return at && at[0] === now.getMonth() + 1 && at[1] === now.getDate(); });
+    return h('section', { class: 'po-card po-nameday' }, h('span', { class: 'po-nameday-i', 'aria-hidden': 'true' }, '🎂'),
+      h('div', {}, h('p', { class: 'po-muted' }, 'Meniny má dnes'), h('h2', {}, list(now) || '–'),
+        mine ? h('p', {}, h('button', { type: 'button', class: 'po-linkbtn', onclick: () => celebrate(PARTY.find('meniny', firstNames())) }, 'Všetko najlepšie!')) : null,
+        list(next) ? h('p', { class: 'po-muted' }, `${t('Zajtra')}: ${list(next)}`) : null));
+  }
+  function party() {
+    if (EMBED || !PARTY || !$('.user-info') || !root.classList.contains('po-on')) return;
+    const days = partyDays();
+    if (days.length) {
+      document.body.append(h('div', { class: 'po-party-btns' }, days.map((e) => {
+        const label = e.t[Math.max(0, ['sk', 'en', 'cz'].indexOf(LANG))];
+        return h('button', { type: 'button', class: 'po-party-btn', title: label, 'aria-label': label, onclick: () => celebrate(e) }, PARTY.face(e, 'po-party-ico'));
+      })));
+    }
+    const due = partyDue();
+    if (due) celebrate(due);
+    addEventListener('hashchange', () => { const e = partyPreview(); if (e) celebrate(e); });
   }
 
   /* ---------- nová verzia ----------
@@ -1158,10 +1220,10 @@
               badge(untilLabel(e.when), 'po-soft')))) : null,
             h('a', { class: 'po-more', href: examsUrl }, 'Všetky termíny a prihlasovanie')];
         }, examsUrl)),
-        panel(`${t('Dnešný rozvrh')}, ${dateLabel(new Date())}`, null, true, lazy(Promise.all([load(timetableUrl()).then(parseTimetable), portalDoc]), ([tt, doc]) => {
+        h('div', { class: 'po-col' }, panel(`${t('Dnešný rozvrh')}, ${dateLabel(new Date())}`, null, true, lazy(Promise.all([load(timetableUrl()).then(parseTimetable), portalDoc]), ([tt, doc]) => {
           if (!tt) throw new Error('štruktúra');
           return [todayPanel(tt, doc), h('a', { class: 'po-more', href: timetableUrl() }, 'Celý rozvrh')];
-        }, timetableUrl()))),
+        }, timetableUrl())), namedayCard())),
       h('section', { class: 'po-study' }, lazy(portalDoc, (doc) => {
         const table = $$('main table', doc).find((x) => /Stav štúdia/.test(txt(x.rows[0])));
         const sub = txt($$('main #titulek b, main form b', doc)[0]);
@@ -1304,7 +1366,7 @@
   };
   let searchData = null;
   function openSearch() {
-    if ($('.po-layer')) return;
+    if ($('.po-layer, .po-party')) return;
     if (root.classList.contains('po-nav-open')) $('.po-burger').click();
     layer('po-dialog-search', t('Hľadať v UIS'), (box, close) => {
       const items = NAV().flatMap(([g, list]) => list.map(([i, label, href]) => ({ icon: i, label: t(label), group: t(g || 'Hlavné menu'), href, also: `${label} ${ALSO[label] || ''}` })));
@@ -1645,6 +1707,7 @@
     } finally {
       root.classList.remove('po-loading');
     }
+    try { party(); } catch (e) { console.warn('[UIS2]', e); }
   }
 
   if (store.get(OFF_KEY)) {

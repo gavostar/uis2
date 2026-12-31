@@ -1,5 +1,8 @@
 /* UIS2 – preklady rozhrania. Kľúč je slovenský text, hodnoty sú [angličtina, čeština]. */
 globalThis.UIS2_DICT = {
+  'Meniny má dnes': ['Name day today', 'Svátek má dnes'],
+  'Všetko najlepšie!': ['Happy name day!', 'Všechno nejlepší!'],
+  'Zajtra': ['Tomorrow', 'Zítra'],
   // ľavé menu a nadpisy
   'Domov': ['Home', 'Domů'],
   'Moje štúdium': ['My studies', 'Moje studium'],
