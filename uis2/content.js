@@ -1035,6 +1035,38 @@
   const authorBar = () => h('aside', { class: 'po-author' }, h('p', {}, h('strong', {}, 'UIS2'), ` ${t('je neoficiálny rebrand školského UIS. Máš pripomienku alebo návrh? Napíš mi na')} `,
     h('a', { href: `https://www.instagram.com/${INSTAGRAM}/`, target: '_blank', rel: 'noopener noreferrer' }, 'Instagram'), '.'));
 
+  /* ---------- nová verzia ----------
+   * Raz za deň sa pozrieme na číslo verzie na GitHube. Nič sa tam neposiela.
+   * Tampermonkey sa aktualizuje sám, tam sa nepýtame. */
+  const REPO = 'gavostar/uis2';
+  const VERSION = typeof UIS2_VERSION === 'string' ? UIS2_VERSION : globalThis.chrome?.runtime?.getManifest?.().version;
+  const newer = (a, b) => {
+    const [x, y] = [a, b].map((v) => v.split('.').map(Number));
+    const i = [0, 1, 2].find((n) => (x[n] || 0) !== (y[n] || 0));
+    return i !== undefined && (x[i] || 0) > (y[i] || 0);
+  };
+  function updateBox() {
+    const slot = h('div', { class: 'po-update-slot' });
+    if (!VERSION || (typeof GM_info !== 'undefined' && GM_info?.scriptHandler === 'Tampermonkey')) return slot;
+    const today = new Date().toDateString();
+    const show = (v) => {
+      if (!/^\d+(\.\d+)+$/.test(v || '') || !newer(v, VERSION) || store.get('uis2:neskor') === `${v} ${today}`) return;
+      slot.replaceChildren(h('div', { class: 'po-alert po-notice po-update', role: 'status' },
+        h('div', {}, h('strong', {}, 'Je tu nová verzia UIS 2'),
+          h('p', {}, h('a', { href: `https://github.com/${REPO}/blob/main/AKTUALIZACIA.md`, target: '_blank', rel: 'noopener noreferrer' }, 'Ako aktualizovať'))),
+        h('button', { class: 'po-iconbtn', type: 'button', title: 'Pripomenúť zajtra', 'aria-label': 'Pripomenúť zajtra', onclick: () => { store.set('uis2:neskor', `${v} ${today}`); slot.replaceChildren(); } }, icon('close'))));
+    };
+    const [day, known] = (store.get('uis2:verzia') || '').split('|');
+    show(known);
+    if (day !== today) {
+      fetch(`https://raw.githubusercontent.com/${REPO}/main/stiahnut/uis2.meta.js`, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache' })
+        .then((r) => (r.ok ? r.text() : ''))
+        .then((s) => { const v = /@version\s+([\d.]+)/.exec(s)?.[1]; if (v) { store.set('uis2:verzia', `${today}|${v}`); show(v); } })
+        .catch(() => { /* bez internetu sa nič nedeje */ });
+    }
+    return slot;
+  }
+
   // Prečítané upozornenie sa dá skryť; keď UIS pošle iné, ukáže sa znova.
   function noticeBox(notes) {
     const text = notes.map(txt).join('|');
@@ -1057,6 +1089,7 @@
     const portalDoc = load(portal);
     return ['Domov',
       authorBar(),
+      updateBox(),
       noticeBox(notes),
       h('div', { class: 'po-two' },
         h('section', { class: 'po-card' }, lazy(load(examsUrl).then(parseExams), (all) => {
@@ -1504,6 +1537,7 @@
     const [bottom, flip] = originalSwitch();
     const view = h('div', { class: 'po-view po-public-view' },
       authorBar(),
+      updateBox(),
       h('section', { class: 'po-login' },
         h('div', {},
           h('h2', {}, 'Vitaj v UIS'),

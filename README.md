@@ -521,7 +521,7 @@ Používaš v Userscripts aj iné skripty? Aplikáciu nechaj a zmaž len súbor 
 <summary><b>Je to bezpečné?</b></summary>
 <br>
 
-UIS 2 beží len u teba v prehliadači a len na is.euba.sk. Heslo, známky ani iné údaje nikam neposiela. Na skúšku ťa samo neprihlási ani neodhlási, vždy sa najprv opýta. Celý kód je tu verejný.
+UIS 2 beží len u teba v prehliadači a len na is.euba.sk. Heslo, známky ani iné údaje nikam neposiela. Raz za deň si len prečíta z GitHubu číslo najnovšej verzie. Na skúšku ťa samo neprihlási ani neodhlási, vždy sa najprv opýta. Celý kód je tu verejný.
 
 Tampermonkey a Userscripts robia iní autori.
 
@@ -531,11 +531,7 @@ Tampermonkey a Userscripts robia iní autori.
 <summary><b>Ako dostanem novú verziu?</b></summary>
 <br>
 
-**Chrome, Edge, Opera, Brave, Vivaldi:** stiahni ZIP znova, súbory v priečinku UIS2 nahraď novými a na stránke s rozšíreniami klikni pri UIS2 na ↻.
-
-**Firefox a Android:** Tampermonkey ju stiahne sám.
-
-**iPhone, iPad a Safari:** zopakuj krok s otvorením súboru UIS 2.
+Keď vyjde nová verzia, UIS 2 ti to samo napíše. **[Ako aktualizovať na každom zariadení](AKTUALIZACIA.md)**
 
 </details>
 

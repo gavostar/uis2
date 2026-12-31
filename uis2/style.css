@@ -623,6 +623,12 @@ html.po-on .po-searchbar input:is(:focus, :focus-visible) { border: 0 !important
 .po-toolbar select { text-overflow: ellipsis; }
 html.po-dark .po-seg b { color: #c9cfd8; }
 
+html.po-on .po-update { margin-bottom: 16px; background: #dcebfb; color: #003f7c; }
+html.po-on .po-update :is(p, strong, a) { color: inherit; }
+html.po-on .po-update a { font-weight: 700; text-decoration: underline; }
+html.po-on .po-update .po-iconbtn { --c: #003f7c; }
+html.po-on.po-dark .po-update { background: #17375a; color: #d3e7ff; }
+html.po-on.po-dark .po-update .po-iconbtn { --c: #d3e7ff; }
 html.po-on .po-author { border: 1px solid #f2c9c5; background: #fdeceb; color: #8c1d18; }
 html.po-on .po-author :is(p, strong, a) { color: inherit; }
 html.po-on.po-dark .po-author { border-color: #6b3a3d; background: #3d2529; color: #ffd0cb; }

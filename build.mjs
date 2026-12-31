@@ -35,6 +35,7 @@ out('uis2.meta.js', meta);
 out('uis2.user.js', `${meta}
 (function boot() {
 'use strict';
+const UIS2_VERSION = '${version}';
 globalThis.UIS2_BOOT = \`(\${boot})()\`;
 const CSS = \`
 ${style}
