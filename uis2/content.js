@@ -13,7 +13,7 @@
   root.setAttribute('data-uis2', '');
 
   const EMBED = window.self !== window.top;
-  const OFF_KEY = 'uis-po-starom:off';
+  const OFF_KEY = 'uis2:vypnute';
   const S = '/auth/student/';
   const PUBLIC = location.pathname === '/' && !EMBED; // úvodná stránka UIS pred prihlásením
   const SIGNIN = location.pathname === '/system/login.pl'; // prihlásenie; UIS ho ukáže aj na /auth/, keď nie si prihlásený
@@ -26,6 +26,9 @@
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* nevadí */ } },
   };
+
+  // Starší názov nastavenia prenesieme pod nový.
+  if (store.get('uis-po-starom:off')) { store.set(OFF_KEY, '1'); store.set('uis-po-starom:off', null); }
 
   /* ---------- jazyk ----------
    * UIS si jazyk nepamätá, drží ho len parameter lang v adrese. Voľbu si preto pamätáme my
@@ -570,6 +573,13 @@
   }
 
   let openMenu = null;
+  // Odhlásenie na jeden klik: odošle to isté, čo tlačidlo na potvrdzovacej stránke UIS.
+  function signOut() {
+    const f = h('form', { method: 'post', action: '/auth/system/logout.pl', hidden: true }, h('input', { type: 'hidden', name: 'odhlaseni', value: 'Odhlásiť sa' }));
+    document.body.append(f);
+    f.submit();
+  }
+
   function menuButton(items, label = 'Ďalšie možnosti', cls = '') {
     const usable = items.filter(Boolean);
     const btn = h('button', { class: `po-iconbtn ${cls}`, type: 'button', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-label': label, title: label }, icon('dots', 'po-i-dots'));
@@ -1032,9 +1042,49 @@
     return { title, links };
   }).filter((s) => s.links.length);
 
-  // Oznam autora je vždy na vrchu a nedá sa zavrieť.
-  const authorBar = () => h('aside', { class: 'po-author' }, h('p', {}, h('strong', {}, 'UIS2'), ` ${t('je neoficiálny rebrand školského UIS. Máš pripomienku alebo návrh? Napíš mi na')} `,
-    h('a', { href: `https://www.instagram.com/${INSTAGRAM}/`, target: '_blank', rel: 'noopener noreferrer' }, 'Instagram'), '.'));
+  /* ---------- oznam autora ----------
+   * Ukáže sa na domovskej stránke po každom novom otvorení UIS a po 10 sekundách sa schová.
+   * Pri prechádzaní medzi stránkami sa už neukazuje. Koniec odpočtu si pamätá len táto karta. */
+  const AUTHOR_KEY = 'uis2:oznam';
+  const AUTHOR_SECONDS = 10;
+  const tab = {
+    get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch { /* nevadí */ } },
+  };
+  function freshVisit() {
+    if (EMBED) return;
+    const how = performance.getEntriesByType?.('navigation')[0]?.type;
+    const outside = !document.referrer.startsWith(`${location.origin}/`);
+    if (PUBLIC || $('#loginform') || how === 'reload' || (outside && how !== 'back_forward')) tab.set(AUTHOR_KEY, null);
+  }
+  function authorBar() {
+    let end = Number(tab.get(AUTHOR_KEY)) || 0;
+    if (end && end <= Date.now()) return null;
+    const left = () => Math.min(AUTHOR_SECONDS, Math.max(0, Math.ceil((end - Date.now()) / 1000)));
+    const count = h('span', { class: 'po-author-count', 'aria-hidden': 'true' }, String(end ? left() : AUTHOR_SECONDS));
+    const bar = h('aside', { class: 'po-author' },
+      h('p', {}, h('strong', {}, 'UIS2'), ` ${t('je neoficiálny rebrand školského UIS. Máš pripomienku alebo návrh? Napíš mi na')} `,
+        h('a', { href: `https://www.instagram.com/${INSTAGRAM}/`, target: '_blank', rel: 'noopener noreferrer' }, 'Instagram'), '.'),
+      count);
+    const run = () => {
+      if (!end) { end = Date.now() + AUTHOR_SECONDS * 1000; tab.set(AUTHOR_KEY, String(end)); }
+      const timer = setInterval(() => {
+        count.textContent = String(left());
+        if (left()) return;
+        clearInterval(timer);
+        bar.style.height = `${bar.offsetHeight}px`;
+        requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('po-author-gone')));
+        setTimeout(() => bar.remove(), 450);
+      }, 200);
+    };
+    // Na karte otvorenej na pozadí začne odpočet, až keď ju človek uvidí.
+    if (!document.hidden) run();
+    else {
+      const seen = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', seen); run(); } };
+      document.addEventListener('visibilitychange', seen);
+    }
+    return bar;
+  }
 
   /* ---------- nová verzia ----------
    * Raz za deň sa pozrieme na číslo verzie na GitHube. Nič sa tam neposiela.
@@ -1326,7 +1376,7 @@
         ['Jazyk', null],
         ...[['Slovenčina', 'sk'], ['English', 'en'], ['Čeština', 'cz']].map(([l, c]) => [l, () => pickLang(c), c === LANG]),
         ['-'],
-        ['Odhlásiť sa', '/auth/system/logout.pl'],
+        ['Odhlásiť sa', signOut],
       ], 'Ďalšie možnosti'));
 
     const nav = h('nav', { class: 'po-nav', 'aria-label': 'Hlavné menu' }, NAV().map(([group, items]) => {
@@ -1522,7 +1572,7 @@
   /* ---------- prihlásenie ----------
    * Formulár ostáva pôvodný, meníme len vzhľad. Meno, heslo ani overovací kód nečítame. */
   function buildSignin(main) {
-    main.before(h('div', { class: 'po-view' }, authorBar(), updateBox()));
+    main.before(h('div', { class: 'po-view' }, updateBox()));
     main.prepend(h('h1', { class: 'po-signin-title' }, 'Prihlásiť sa do UIS'));
     const press = $$('.loginalternative > span, #zpet-na-vyber', main);
     press.forEach((b) => {
@@ -1559,7 +1609,6 @@
 
     const [bottom, flip] = originalSwitch();
     const view = h('div', { class: 'po-view po-public-view' },
-      authorBar(),
       updateBox(),
       h('section', { class: 'po-login' },
         h('div', {},
@@ -1583,6 +1632,7 @@
   }
 
   async function start() {
+    freshVisit();
     if (PUBLIC && picked && picked !== LANG && !here.lang) { location.replace(`/?lang=${picked}`); return; }
     brandTab();
     if (wrongLang()) return;
