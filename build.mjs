@@ -1,12 +1,17 @@
-// Zo zdrojov v uis-po-starom/ poskladá docs/uis2.user.js a docs/uis2.meta.js.
+// Zo zdrojov v uis-po-starom/ poskladá stiahnut/UIS2.zip, uis2.user.js a uis2.meta.js.
 // Spustenie: node build.mjs   (pred vydaním zvýš verziu v uis-po-starom/manifest.json)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+mkdirSync(new URL('stiahnut/', import.meta.url), { recursive: true });
 
 const src = (f) => readFileSync(new URL(`uis-po-starom/${f}`, import.meta.url), 'utf8').trim();
-const out = (f, s) => writeFileSync(new URL(`docs/${f}`, import.meta.url), s);
+const out = (f, s) => writeFileSync(new URL(`stiahnut/${f}`, import.meta.url), s);
 const { version, content_scripts: [{ js, css, matches }] } = JSON.parse(src('manifest.json'));
 const icon = /'(data:[^']+)'/.exec(src('icon.js'))[1];
-const SITE = 'https://gavostar.github.io/uis2/';
+const SITE = 'https://github.com/gavostar/uis2';
+const RAW = 'https://raw.githubusercontent.com/gavostar/uis2/main/stiahnut/';
 
 const meta = `// ==UserScript==
 // @name         UIS 2
@@ -20,8 +25,8 @@ ${matches.map((m) => `// @match        ${m}`).join('\n')}
 // @run-at       document-start
 // @inject-into  content
 // @grant        none
-// @updateURL    ${SITE}uis2.meta.js
-// @downloadURL  ${SITE}uis2.user.js
+// @updateURL    ${RAW}uis2.meta.js
+// @downloadURL  ${RAW}uis2.user.js
 // ==/UserScript==
 `;
 
@@ -49,4 +54,6 @@ if (document.documentElement) run();
 else new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); run(); } }).observe(document, { childList: true });
 })();
 `);
-console.log(`UIS 2 ${version}: docs/uis2.user.js, docs/uis2.meta.js`);
+// Rozšírenie pre Chrome, Edge, Operu, Brave a Vivaldi. Súbory sú v koreni ZIPu, aby po rozbalení nevznikol priečinok v priečinku.
+execFileSync('zip', ['-q', '-X', '-r', '-FS', fileURLToPath(new URL('stiahnut/UIS2.zip', import.meta.url)), 'manifest.json', 'icon.js', 'i18n.js', 'content.js', 'style.css', 'icons', '-x', '*.DS_Store'], { cwd: fileURLToPath(new URL('uis-po-starom/', import.meta.url)) });
+console.log(`UIS 2 ${version}: stiahnut/`);
