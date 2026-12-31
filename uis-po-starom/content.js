@@ -1031,6 +1031,10 @@
     return { title, links };
   }).filter((s) => s.links.length);
 
+  // Oznam autora je vždy na vrchu a nedá sa zavrieť.
+  const authorBar = () => h('aside', { class: 'po-author' }, h('p', {}, h('strong', {}, 'UIS2'), ` ${t('je neoficiálny rebrand školského UIS. Máš pripomienku alebo návrh? Napíš mi na')} `,
+    h('a', { href: `https://www.instagram.com/${INSTAGRAM}/`, target: '_blank', rel: 'noopener noreferrer' }, 'Instagram'), '.'));
+
   // Prečítané upozornenie sa dá skryť; keď UIS pošle iné, ukáže sa znova.
   function noticeBox(notes) {
     const text = notes.map(txt).join('|');
@@ -1052,6 +1056,7 @@
 
     const portalDoc = load(portal);
     return ['Domov',
+      authorBar(),
       noticeBox(notes),
       h('div', { class: 'po-two' },
         h('section', { class: 'po-card' }, lazy(load(examsUrl).then(parseExams), (all) => {
@@ -1099,8 +1104,6 @@
       }, portal)),
       panel('Všetky aplikácie UIS', sections.reduce((n, s) => n + s.links.length, 0), false,
         h('div', { class: 'po-all' }, sections.map((s) => h('section', {}, h('h3', {}, s.title), h('ul', {}, s.links.map((a) => h('li', {}, h('a', { href: a.href }, txt(a))))))))),
-      h('p', { class: 'po-muted po-foot' }, h('strong', {}, 'UIS2'), ` ${t('je neoficiálny rebrand školského UIS. Máš pripomienku alebo návrh? Napíš mi na')} `,
-        h('a', { href: `https://www.instagram.com/${INSTAGRAM}/`, target: '_blank', rel: 'noopener noreferrer' }, 'Instagram'), '.'),
     ];
   }
 
@@ -1500,6 +1503,7 @@
 
     const [bottom, flip] = originalSwitch();
     const view = h('div', { class: 'po-view po-public-view' },
+      authorBar(),
       h('section', { class: 'po-login' },
         h('div', {},
           h('h2', {}, 'Vitaj v UIS'),

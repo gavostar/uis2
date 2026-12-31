@@ -499,8 +499,6 @@ html.po-on .po-searchbar input { flex: 1; min-width: 0; height: 44px; margin: 0;
 .po-notice { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; background: #fff0d1; color: #4a3200; }
 .po-notice > div { flex: 1; }
 .po-notice .po-iconbtn { --c: #4a3200; }
-.po-foot { padding: 6px 0; }
-.po-foot + .po-tooriginal { margin-top: 10px !important; }
 .po-study { padding: 16px 18px 18px; }
 .po-study header { min-height: 0; padding: 0; background: none; color: var(--ink); }
 .po-study header h2 { font-size: 17px; font-weight: 700; color: var(--ink); }
@@ -623,5 +621,10 @@ section + .po-panel { margin-top: 0; }
 html.po-on .po-searchbar input:is(:focus, :focus-visible) { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: none; }
 .po-toolbar select { text-overflow: ellipsis; }
 html.po-dark .po-seg b { color: #c9cfd8; }
+
+html.po-on .po-author { background: #c62820; color: #fff; }
+html.po-on .po-author :is(p, strong, a) { color: #fff; }
+html.po-on .po-login .po-login-more a { color: #fff; }
+html.po-on .po-login .po-login-btn { color: #1d1600; }
 
 @media print { .po-tabs, .po-tooriginal { display: none; } }

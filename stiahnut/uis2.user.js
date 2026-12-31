@@ -521,8 +521,6 @@ html.po-on .po-searchbar input { flex: 1; min-width: 0; height: 44px; margin: 0;
 .po-notice { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; background: #fff0d1; color: #4a3200; }
 .po-notice > div { flex: 1; }
 .po-notice .po-iconbtn { --c: #4a3200; }
-.po-foot { padding: 6px 0; }
-.po-foot + .po-tooriginal { margin-top: 10px !important; }
 .po-study { padding: 16px 18px 18px; }
 .po-study header { min-height: 0; padding: 0; background: none; color: var(--ink); }
 .po-study header h2 { font-size: 17px; font-weight: 700; color: var(--ink); }
@@ -645,6 +643,11 @@ section + .po-panel { margin-top: 0; }
 html.po-on .po-searchbar input:is(:focus, :focus-visible) { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: none; }
 .po-toolbar select { text-overflow: ellipsis; }
 html.po-dark .po-seg b { color: #c9cfd8; }
+
+html.po-on .po-author { background: #c62820; color: #fff; }
+html.po-on .po-author :is(p, strong, a) { color: #fff; }
+html.po-on .po-login .po-login-more a { color: #fff; }
+html.po-on .po-login .po-login-btn { color: #1d1600; }
 
 @media print { .po-tabs, .po-tooriginal { display: none; } }
 `;
@@ -1924,6 +1927,10 @@ globalThis.UIS2_DICT = {
     return { title, links };
   }).filter((s) => s.links.length);
 
+  // Oznam autora je vždy na vrchu a nedá sa zavrieť.
+  const authorBar = () => h('aside', { class: 'po-author' }, h('p', {}, h('strong', {}, 'UIS2'), ` ${t('je neoficiálny rebrand školského UIS. Máš pripomienku alebo návrh? Napíš mi na')} `,
+    h('a', { href: `https://www.instagram.com/${INSTAGRAM}/`, target: '_blank', rel: 'noopener noreferrer' }, 'Instagram'), '.'));
+
   // Prečítané upozornenie sa dá skryť; keď UIS pošle iné, ukáže sa znova.
   function noticeBox(notes) {
     const text = notes.map(txt).join('|');
@@ -1945,6 +1952,7 @@ globalThis.UIS2_DICT = {
 
     const portalDoc = load(portal);
     return ['Domov',
+      authorBar(),
       noticeBox(notes),
       h('div', { class: 'po-two' },
         h('section', { class: 'po-card' }, lazy(load(examsUrl).then(parseExams), (all) => {
@@ -1992,8 +2000,6 @@ globalThis.UIS2_DICT = {
       }, portal)),
       panel('Všetky aplikácie UIS', sections.reduce((n, s) => n + s.links.length, 0), false,
         h('div', { class: 'po-all' }, sections.map((s) => h('section', {}, h('h3', {}, s.title), h('ul', {}, s.links.map((a) => h('li', {}, h('a', { href: a.href }, txt(a))))))))),
-      h('p', { class: 'po-muted po-foot' }, h('strong', {}, 'UIS2'), ` ${t('je neoficiálny rebrand školského UIS. Máš pripomienku alebo návrh? Napíš mi na')} `,
-        h('a', { href: `https://www.instagram.com/${INSTAGRAM}/`, target: '_blank', rel: 'noopener noreferrer' }, 'Instagram'), '.'),
     ];
   }
 
@@ -2393,6 +2399,7 @@ globalThis.UIS2_DICT = {
 
     const [bottom, flip] = originalSwitch();
     const view = h('div', { class: 'po-view po-public-view' },
+      authorBar(),
       h('section', { class: 'po-login' },
         h('div', {},
           h('h2', {}, 'Vitaj v UIS'),
