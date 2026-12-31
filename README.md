@@ -510,7 +510,6 @@ Používaš v Userscripts aj iné skripty? Aplikáciu nechaj a zmaž len súbor 
 <br>
 
 - Obnov stránku UIS.
-- Prihlasovacia stránka s menom a heslom zostáva pôvodná, to je v poriadku. Ostatné stránky vyzerajú po novom.
 - Vpravo dole v UIS môže byť tlačidlo **Zapnúť nový vzhľad**, klikni naň.
 - Na počítači skontroluj, či je UIS2 medzi rozšíreniami zapnuté a či si nezmazal/a jeho priečinok.
 - Na iPhone otvor is.euba.sk, ťukni na ikonku pri adrese a na **Userscripts**. V zozname má byť **UIS 2**. Ak tam nie je, zopakuj krok 5.

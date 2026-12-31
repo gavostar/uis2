@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         UIS 2
 // @namespace    https://github.com/gavostar/uis2
-// @version      1.1.0
+// @version      1.2.0
 // @description  Prehľadný vzhľad pre UIS Ekonomickej univerzity v Bratislave. Neoficiálne, zadarmo.
 // @author       double_g.__
 // @homepageURL  https://github.com/gavostar/uis2
@@ -9,6 +9,7 @@
 // @match        https://is.euba.sk/auth/*
 // @match        https://is.euba.sk/
 // @match        https://is.euba.sk/?*
+// @match        https://is.euba.sk/system/login.pl*
 // @run-at       document-start
 // @inject-into  content
 // @grant        none

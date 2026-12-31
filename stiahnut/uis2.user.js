@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         UIS 2
 // @namespace    https://github.com/gavostar/uis2
-// @version      1.1.0
+// @version      1.2.0
 // @description  Prehľadný vzhľad pre UIS Ekonomickej univerzity v Bratislave. Neoficiálne, zadarmo.
 // @author       double_g.__
 // @homepageURL  https://github.com/gavostar/uis2
@@ -9,6 +9,7 @@
 // @match        https://is.euba.sk/auth/*
 // @match        https://is.euba.sk/
 // @match        https://is.euba.sk/?*
+// @match        https://is.euba.sk/system/login.pl*
 // @run-at       document-start
 // @inject-into  content
 // @grant        none
@@ -18,7 +19,7 @@
 
 (function boot() {
 'use strict';
-const UIS2_VERSION = '1.1.0';
+const UIS2_VERSION = '1.2.0';
 globalThis.UIS2_BOOT = `(${boot})()`;
 const CSS = `
 /* UIS2 – vzhľad podľa AiS2. Všetko platí len pod triedou .po-on. */
@@ -416,17 +417,13 @@ html.po-on main table.po-mail > tbody > tr > td { vertical-align: top; }
   .po-chip { border-radius: 22px; }
 }
 
-/* ---------- oznam pred prihlásením ---------- */
-.po-hello { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; box-sizing: border-box; max-width: 100vw; margin: 0; padding: 14px 18px; background: #0069cb; color: #fff; font: 16px/1.4 Roboto, -apple-system, "Segoe UI", Arial, sans-serif; }
-.po-hello p { flex: 1 1 220px; margin: 0; color: #fff; }
-
 /* ---------- úvodná stránka is.euba.sk ---------- */
 html.po-on.po-public:not(.po-embed) #stranka { padding: calc(var(--top) + 24px) 28px 48px; }
 html.po-public #stranka main { box-sizing: border-box; max-width: 1120px; margin: 0 auto; overflow-x: auto; }
 .po-langs { display: flex; gap: 2px; }
 html.po-on .po-langs button, html.po-on .po-langs button:is(:hover, :focus, :active) { min-width: 40px; min-height: 36px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #fff; font: 600 14px/1 Roboto, Arial, sans-serif; cursor: pointer; }
 html.po-on .po-langs button:hover { background: rgb(0 0 0 / .14); }
-html.po-on .po-langs button[aria-pressed="true"] { background: #fff; color: var(--blue-d); }
+html.po-on .po-langs button[aria-pressed="true"] { background: #fff; color: #0054a4; }
 html.po-on .po-langs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .po-login { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 28px; margin-bottom: 16px; padding: 28px; border-radius: 10px; background: var(--blue); color: #fff; }
 .po-login h2 { font-size: 28px; line-height: 1.2; font-weight: 700; color: #fff; }
@@ -660,6 +657,55 @@ html.po-on .po-login .po-login-btn { color: #1d1600; }
 
 .po-panel .po-period { margin-top: 10px !important; }
 @media print { .po-tabs, .po-tooriginal { display: none; } }
+
+/* ---------- prihlásenie ---------- */
+html.po-on.po-signin #stranka { display: flex !important; flex-direction: column; align-items: center; min-height: 0; }
+html.po-signin #stranka > .po-view { width: 100%; max-width: 460px; margin: 0; }
+html.po-on.po-signin #stranka > main { --edge: #c3c8cf; --lift: #fff; display: block !important; width: 100%; max-width: 460px; min-height: 0; margin: 0; padding: 32px; border-radius: 12px; background: #fff; color: #26282c; box-shadow: 0 1px 3px rgb(0 0 0 / .14); font: 16px/1.5 Roboto, "Helvetica Neue", Arial, sans-serif; overflow: visible; }
+html.po-signin main > * { width: auto; max-width: none; }
+html.po-signin main .po-signin-title { margin: 0 0 24px; padding: 0; color: inherit; font-size: 26px; line-height: 1.2; font-weight: 700; text-align: left; }
+html.po-on.po-signin main > form { margin: 0; padding: 0; }
+html.po-on.po-signin #loginform { display: block; width: auto; min-width: 0; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html.po-on.po-signin #loginform > .loginform-section { width: auto; max-width: none; margin: 0; padding: 0; border: 0; gap: 12px; align-items: stretch; }
+html.po-on.po-signin #loginform .help_rows { margin: 0 0 18px; padding: 0; color: inherit; font-size: 15px; text-align: left; }
+html.po-on.po-signin #loginform .loginalternative { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; background: none; }
+html.po-on.po-signin #loginform .loginalternative > span { display: flex; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 54px; margin: 0; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 8px; background: var(--lift); color: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+html.po-on.po-signin #loginform .loginalternative[data-sysid="azure_ad"] > span { border-color: #0069cb; background: #0069cb; color: #fff; }
+html.po-on.po-signin #loginform .loginalternative > span:hover { border-color: #0069cb; }
+html.po-on.po-signin #loginform .loginalternative[data-sysid="azure_ad"] > span:hover { background: #0054a4; }
+html.po-on.po-signin #loginform .loginalternative > span > span { flex: 0 1 auto; width: auto; margin: 0; padding: 0; color: inherit; text-align: left; }
+html.po-on.po-signin #loginform .loginalternative > span > img { width: 24px; height: 24px; margin: 0; padding: 0; }
+html.po-on.po-signin #loginform .loginalternative[data-sysid="azure_ad"] > span > img { box-sizing: border-box; width: 30px; height: 30px; padding: 4px; border-radius: 5px; background: #fff; }
+html.po-on.po-signin #loginform .login-input { width: 100%; max-width: none; margin: 0 0 4px; padding: 0; }
+html.po-on.po-signin #loginform .login-input-label { width: auto; margin: 0 0 6px; padding: 0; color: inherit; font-size: 15px; font-weight: 600; text-align: left; }
+html.po-on.po-signin #loginform .login-input input { box-sizing: border-box; width: 100%; max-width: none; height: 50px; margin: 0; padding: 0 14px; border: 1px solid #858b94 !important; border-radius: 8px; background: var(--lift); color: inherit; font-size: 17px; text-align: left; }
+html.po-on.po-signin #loginform .login-input input:focus { border-color: #0069cb !important; outline: 2px solid #0069cb; outline-offset: 0; box-shadow: none; }
+html.po-on.po-signin #loginform #login-btn, html.po-on.po-signin #loginform #login-btn:is(:hover, :focus, :active) { width: 100%; max-width: none; height: auto; min-height: 54px; margin: 8px 0 0; padding: 0 20px; border: 0; border-radius: 8px; background: #ffa600; color: #1d1600; font: 700 17px Roboto, "Helvetica Neue", Arial, sans-serif; cursor: pointer; }
+html.po-on.po-signin #loginform #login-btn:hover { background: #ffb833; }
+html.po-on.po-signin #loginform #login-btn:disabled { opacity: .6; cursor: default; }
+html.po-on.po-signin #loginform #zpet-na-vyber { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin: 0; padding: 0; color: #0054a4; font-size: 15px; font-weight: 600; cursor: pointer; }
+html.po-on.po-signin #loginform #zpet-na-vyber > div { width: auto; margin: 0; color: inherit; }
+html.po-on.po-signin #loginform #zpet-na-vyber .uf-icon { display: none; }
+html.po-signin main :is([role="button"], #login-btn, a):focus-visible { outline: 3px solid #ffa600; outline-offset: 2px; }
+html.po-on.po-signin #loginform .cookie_rows label { font-size: 15px; }
+html.po-on.po-signin #loginform .cookie_rows input { width: 20px; height: 20px; margin: 0 8px 0 0; vertical-align: middle; accent-color: #0069cb; }
+html.po-on.po-signin main .loginform_infobox { width: auto; max-width: none; margin: 24px 0 0; padding: 14px 0 0; border: 0; border-top: 1px solid #dcdee2; border-radius: 0; background: none; box-shadow: none; }
+html.po-on.po-signin main .loginform_infobox a { min-height: 40px; color: #0054a4; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+html.po-on.po-signin #errors_place { width: auto; margin: 0; }
+html.po-on.po-signin #errors_place .uis_msg { box-sizing: border-box; width: auto; max-width: none; margin: 0 0 18px; }
+html.po-dark.po-signin #stranka > main { --edge: #59626f; --lift: #2a3038; background: #1f242b; color: #e9ecf0; color-scheme: dark; }
+html.po-dark.po-signin main .loginform_infobox { border-top-color: #363d47; }
+html.po-dark.po-signin main :is(.loginform_infobox a, #zpet-na-vyber) { color: #8cc3fb !important; }
+@media (max-width: 900px) { html.po-on.po-signin #stranka > main { padding: 24px 18px; } }
+html.po-on.po-signin #loginform[data-new-design="1"] > .loginform-section.alternatives > div { width: 100%; max-width: none; }
+html.po-on.po-signin #loginform[data-new-design="1"] > .loginform-section.alternatives > .loginalternative > span > img { mix-blend-mode: normal; filter: none; opacity: 1; }
+html.po-on.po-signin #loginform[data-new-design="1"] > .loginform-section.alternatives > .loginalternative > span > span { flex: 0 1 auto; line-height: 1.25; white-space: nowrap; }
+html.po-on.po-signin #loginform[data-new-design="1"] > .loginform-section > .login-input > .login-input-label { color: inherit; opacity: 1; }
+html.po-on.po-signin main > .po-signin-title { margin: 0 0 22px !important; }
+html.po-on.po-signin #loginform[data-new-design="1"] > .loginform-section { grid-template-columns: minmax(0, 1fr); justify-items: stretch; color: inherit; }
+html.po-on.po-signin #loginform { color: inherit; }
+html.po-on.po-signin #loginform[data-new-design="1"] > .loginform-section.alternatives > .loginalternative > span { display: flex; padding: 8px 16px; }
+html.po-on.po-signin #stranka > main { border: 0; }
 `;
 
 const run = () => {
@@ -926,6 +972,7 @@ globalThis.UIS2_DICT = {
   const OFF_KEY = 'uis-po-starom:off';
   const S = '/auth/student/';
   const PUBLIC = location.pathname === '/' && !EMBED; // úvodná stránka UIS pred prihlásením
+  const SIGNIN = location.pathname === '/system/login.pl'; // prihlásenie; UIS ho ukáže aj na /auth/, keď nie si prihlásený
 
   const INSTAGRAM = 'double_g.__'; // odkaz v ozname na domovskej stránke
 
@@ -952,7 +999,7 @@ globalThis.UIS2_DICT = {
     .map(([l, v]) => [l, () => { store.set(THEME_KEY, v); paintTheme(); }, () => v === theme()])];
   const picked = store.get(LANG_KEY);
   // Úvodná stránka má texty priamo z UIS, preto sa tam riadime jazykom, v ktorom prišla.
-  const LANG = !PUBLIC && ['sk', 'en', 'cz'].includes(picked) ? picked : ({ cs: 'cz', en: 'en' }[root.lang] || 'sk');
+  const LANG = !PUBLIC && !SIGNIN && ['sk', 'en', 'cz'].includes(picked) ? picked : ({ cs: 'cz', en: 'en' }[root.lang] || 'sk');
   const DICT = globalThis.UIS2_DICT || {};
   const names = {}; // slovenský názov predmetu → anglický
   function t(s, vars) {
@@ -2296,9 +2343,9 @@ globalThis.UIS2_DICT = {
 
   function build() {
     const main = $('#stranka main') || $('main');
-    // Prihlasovacia stránka a tlačové výstupy ostávajú pôvodné.
+    // Tlačové výstupy ostávajú pôvodné.
     if (!main || !$('.user-info')) {
-      if (!EMBED && $('input[type=password]')) hello();
+      if (!EMBED && $('#loginform')) buildSignin(main);
       return;
     }
 
@@ -2377,13 +2424,14 @@ globalThis.UIS2_DICT = {
 
   // Stránka prišla v inom jazyku, než treba: otvoríme ju raz v správnom.
   function wrongLang() {
-    if (EMBED || !$('.user-info')) return false;
-    const own = OWN.test(location.pathname) && !here.prubezne;
+    if (EMBED || !$('.user-info, #loginform')) return false;
+    const signin = !!$('#loginform');
+    const own = OWN.test(location.pathname) && !here.prubezne && !signin;
     const want = own ? 'sk' : LANG;
     const has = { cs: 'cz' }[root.lang] || root.lang;
     if (!has || has === want || here.lang === want || isAction(location.href)) return false;
     const outside = !document.referrer.startsWith(location.origin);
-    if (!own && location.pathname !== '/auth/' && !outside) return false;
+    if (!own && !signin && location.pathname !== '/auth/' && !outside) return false;
     location.replace(setLang(location.href, want));
     return true;
   }
@@ -2402,7 +2450,7 @@ globalThis.UIS2_DICT = {
   // Názov a ikonka karty prehliadača.
   let pageTitle = '';
   function brandTab() {
-    if (EMBED || !document.head || !(PUBLIC || $('.user-info'))) return;
+    if (EMBED || !document.head || !(PUBLIC || $('.user-info, #loginform'))) return;
     pageTitle = document.title;
     document.title = 'UIS 2';
     $$('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="mask-icon"], link[rel="manifest"]').forEach((l) => l.remove());
@@ -2412,13 +2460,35 @@ globalThis.UIS2_DICT = {
       h('link', { rel: 'apple-touch-icon', href: globalThis.UIS2_ICON }));
   }
 
-  // Prihlasovaciu stránku nemeníme, len dáme vedieť, že UIS 2 je zapnuté.
-  function hello() {
-    const place = $('#stranka');
-    if (!place || $('.po-hello')) return;
-    const en = root.lang === 'en';
-    place.before(h('div', { class: 'po-hello' },
-      h('p', {}, h('strong', {}, en ? 'UIS 2 is on.' : 'UIS 2 je zapnuté.'), en ? ' You will see the new look after you log in.' : ' Nový vzhľad uvidíš po prihlásení.')));
+  // Hlavička stránok pred prihlásením.
+  function publicTop(langUrl) {
+    const pickLang = (code) => { store.set(LANG_KEY, code); location.assign(langUrl(code)); };
+    document.body.prepend(h('header', { class: 'po-top' },
+      h('a', { class: 'po-logo', href: `/?lang=${LANG}` }, 'UIS2', h('small', {}, 'EUBA')),
+      h('span', { class: 'po-grow' }),
+      h('div', { class: 'po-langs', role: 'group', 'aria-label': 'Jazyk' }, [['SK', 'sk', 'Slovenčina'], ['EN', 'en', 'English'], ['CZ', 'cz', 'Čeština']].map(([l, code, full]) => h('button', {
+        type: 'button', title: full, 'aria-label': full, 'aria-pressed': String(code === LANG), onclick: () => pickLang(code),
+      }, l))),
+      menuButton([...themeItems(), ['-'], ['Vypnúť nový vzhľad', () => { store.set(OFF_KEY, '1'); location.reload(); }]], 'Ďalšie možnosti')));
+    document.addEventListener('click', () => openMenu?.());
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenu?.(); });
+    $('#automatic-go-to-container')?.remove();
+  }
+
+  /* ---------- prihlásenie ----------
+   * Formulár ostáva pôvodný, meníme len vzhľad. Meno, heslo ani overovací kód nečítame. */
+  function buildSignin(main) {
+    main.before(h('div', { class: 'po-view' }, authorBar(), updateBox()));
+    main.prepend(h('h1', { class: 'po-signin-title' }, 'Prihlásiť sa do UIS'));
+    const press = $$('.loginalternative > span, #zpet-na-vyber', main);
+    press.forEach((b) => {
+      b.tabIndex = 0;
+      b.setAttribute('role', 'button');
+      b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } });
+    });
+    $$('.login-input', main).forEach((row) => $('input', row)?.setAttribute('aria-label', txt($('.login-input-label', row))));
+    publicTop((code) => setLang(location.href, code));
+    root.classList.add('po-on', 'po-public', 'po-signin');
   }
 
   /* ---------- úvodná stránka is.euba.sk ----------
@@ -2437,7 +2507,6 @@ globalThis.UIS2_DICT = {
 
     // Všetko mimo tabuľky s odkazmi je oznam školy.
     const news = [...main.children].filter((n) => !$('.sekce-nadpis', n) && txt(n) && !/^(SCRIPT|STYLE)$/.test(n.nodeName));
-    const pickLang = (code) => { store.set(LANG_KEY, code); location.assign(`/?lang=${code}`); };
     const GLYPHS = ['edit-property', 'pen', 'folder-info', 'book', 'is4u', 'apps', 'info', 'info'];
     const glyph = (g) => {
       const id = $$('.sekce-nadpis', main).find((n) => txt(n) === g.title)?.closest('tr').querySelector('[data-sysid]')?.dataset.sysid;
@@ -2465,16 +2534,7 @@ globalThis.UIS2_DICT = {
     const holder = $('#stranka');
     view.append(bottom);
     holder.prepend(h('div', { class: 'po-pagehead' }, h('h1', {}, pageTitle || 'UIS'), flip), view);
-    document.body.prepend(h('header', { class: 'po-top' },
-      h('a', { class: 'po-logo', href: `/?lang=${LANG}` }, 'UIS2', h('small', {}, 'EUBA')),
-      h('span', { class: 'po-grow' }),
-      h('div', { class: 'po-langs', role: 'group', 'aria-label': 'Jazyk' }, [['SK', 'sk', 'Slovenčina'], ['EN', 'en', 'English'], ['CZ', 'cz', 'Čeština']].map(([l, c, full]) => h('button', {
-        type: 'button', title: full, 'aria-label': full, 'aria-pressed': String(c === LANG), onclick: () => pickLang(c),
-      }, l))),
-      menuButton([...themeItems(), ['-'], ['Vypnúť nový vzhľad', () => { store.set(OFF_KEY, '1'); location.reload(); }]], 'Ďalšie možnosti')));
-    document.addEventListener('click', () => openMenu?.());
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenu?.(); });
-    $('#automatic-go-to-container')?.remove();
+    publicTop((code) => `/?lang=${code}`);
     root.classList.add('po-on', 'po-public', 'po-has-view');
   }
 
@@ -2486,7 +2546,7 @@ globalThis.UIS2_DICT = {
     carryLang();
     try { PUBLIC ? buildPublic() : build(); } catch (e) {
       console.error('[UIS2]', e);
-      root.classList.remove('po-on', 'po-has-view', 'po-embed', 'po-public', 'po-dark');
+      root.classList.remove('po-on', 'po-has-view', 'po-embed', 'po-public', 'po-signin', 'po-dark');
       $$('.po-top,.po-nav,.po-tabs,.po-shade,.po-view,.po-pagehead,.po-crumbs').forEach((n) => n.remove());
     } finally {
       root.classList.remove('po-loading');
@@ -2495,7 +2555,7 @@ globalThis.UIS2_DICT = {
 
   if (store.get(OFF_KEY)) {
     if (EMBED) return;
-    const add = () => (PUBLIC || $('.user-info')) && document.body.append(h('button', {
+    const add = () => (PUBLIC || $('.user-info, #loginform')) && document.body.append(h('button', {
       class: 'po-reenable', type: 'button', onclick: () => { store.set(OFF_KEY, null); location.reload(); },
     }, 'Zapnúť nový vzhľad'));
     document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', add) : add();
