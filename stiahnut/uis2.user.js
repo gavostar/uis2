@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         UIS 2
 // @namespace    https://github.com/gavostar/uis2
-// @version      1.5.0
+// @version      1.5.1
 // @description  Prehľadný vzhľad pre UIS Ekonomickej univerzity v Bratislave. Neoficiálne, zadarmo.
 // @author       double_g.__
 // @homepageURL  https://github.com/gavostar/uis2
@@ -20,7 +20,7 @@
 globalThis.UIS2_ZALOHA = () => {
 (function boot() {
 'use strict';
-const UIS2_VERSION = '1.5.0';
+const UIS2_VERSION = '1.5.1';
 globalThis.UIS2_BOOT = `(${boot})()`;
 const CSS = `
 /* UIS2 – vzhľad podľa AiS2. Všetko platí len pod triedou .po-on. */
@@ -910,6 +910,7 @@ globalThis.UIS2_DICT = {
   'Je tu nová verzia UIS 2': ['A new version of UIS 2 is out', 'Je tu nová verze UIS 2'],
   'Ako aktualizovať': ['How to update', 'Jak aktualizovat'],
   'UIS 2 bol aktualizovaný na verziu {v}': ['UIS 2 was updated to version {v}', 'UIS 2 byl aktualizován na verzi {v}'],
+  'Čo je nové (verzia {v})': ['What’s new (version {v})', 'Co je nového (verze {v})'],
   'Čo sa zmenilo': ['What has changed', 'Co se změnilo'],
   'Zavrieť': ['Close', 'Zavřít'],
   'Späť': ['Back', 'Zpět'],
@@ -3061,6 +3062,7 @@ globalThis.UIS2_OSLAVY = (() => {
         ['Správa účtov', '/auth/ca/ucet.pl'],
         hasView && ['Pôvodná stránka', () => $('.po-flip').click()],
         ['Vypnúť nový vzhľad', () => { store.set(OFF_KEY, '1'); location.reload(); }],
+        [t('Čo je nové (verzia {v})', { v: UIS2_VERSION }), () => window.open(`${PAGES}NOVINKY.md`, '_blank', 'noopener')],
         ['-'],
         ...themeItems(),
         ['-'],
@@ -3368,7 +3370,7 @@ if (typeof GM_info !== 'undefined' && GM_info?.scriptHandler === 'Tampermonkey')
 else {
 /* UIS2 – spustí najnovší stiahnutý kód. Musí mať platný podpis autora, inak beží verzia z inštalácie. */
 (async () => {
-  const OWN = '1.5.0', KEY = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEcOaJazYkjd2Jksimni0ZwD7AHRcO2fqB0RLm+ZUGbC8lg6YnZip6EsSBnP+GhmQb7Fr6iXQq2AuXIePCIGyUfA==';
+  const OWN = '1.5.1', KEY = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEcOaJazYkjd2Jksimni0ZwD7AHRcO2fqB0RLm+ZUGbC8lg6YnZip6EsSBnP+GhmQb7Fr6iXQq2AuXIePCIGyUfA==';
   const num = (v) => v.split('.').reduce((a, b) => a * 1000 + Number(b), 0);
   const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   let done = false, forged = false, known = '';

@@ -1442,6 +1442,7 @@
         ['Správa účtov', '/auth/ca/ucet.pl'],
         hasView && ['Pôvodná stránka', () => $('.po-flip').click()],
         ['Vypnúť nový vzhľad', () => { store.set(OFF_KEY, '1'); location.reload(); }],
+        [t('Čo je nové (verzia {v})', { v: UIS2_VERSION }), () => window.open(`${PAGES}NOVINKY.md`, '_blank', 'noopener')],
         ['-'],
         ...themeItems(),
         ['-'],

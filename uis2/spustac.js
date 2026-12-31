@@ -1,6 +1,6 @@
 /* UIS2 – spustí najnovší stiahnutý kód. Musí mať platný podpis autora, inak beží verzia z inštalácie. */
 (async () => {
-  const OWN = '1.5.0', KEY = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEcOaJazYkjd2Jksimni0ZwD7AHRcO2fqB0RLm+ZUGbC8lg6YnZip6EsSBnP+GhmQb7Fr6iXQq2AuXIePCIGyUfA==';
+  const OWN = '1.5.1', KEY = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEcOaJazYkjd2Jksimni0ZwD7AHRcO2fqB0RLm+ZUGbC8lg6YnZip6EsSBnP+GhmQb7Fr6iXQq2AuXIePCIGyUfA==';
   const num = (v) => v.split('.').reduce((a, b) => a * 1000 + Number(b), 0);
   const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   let done = false, forged = false, known = '';

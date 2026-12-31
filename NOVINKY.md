@@ -1,5 +1,9 @@
 # Čo je nové v UIS 2
 
+## Verzia 1.5.1
+
+- V menu ⋮ vpravo hore vidíš číslo verzie a otvoríš z neho novinky.
+
 ## Verzia 1.5.0
 
 - UIS 2 sa odteraz aktualizuje samo. Keď vyjde nová verzia, na Domove sa ukáže, čo sa zmenilo.
