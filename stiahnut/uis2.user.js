@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         UIS 2
 // @namespace    https://github.com/gavostar/uis2
-// @version      1.4.3
+// @version      1.4.4
 // @description  Prehľadný vzhľad pre UIS Ekonomickej univerzity v Bratislave. Neoficiálne, zadarmo.
 // @author       double_g.__
 // @homepageURL  https://github.com/gavostar/uis2
@@ -19,7 +19,7 @@
 
 (function boot() {
 'use strict';
-const UIS2_VERSION = '1.4.3';
+const UIS2_VERSION = '1.4.4';
 globalThis.UIS2_BOOT = `(${boot})()`;
 const CSS = `
 /* UIS2 – vzhľad podľa AiS2. Všetko platí len pod triedou .po-on. */
@@ -517,9 +517,6 @@ html.po-on .po-searchbar input { flex: 1; min-width: 0; height: 44px; margin: 0;
 .po-hero-top { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
 .po-hero h2 { margin: 10px 0 4px; font-size: 24px; line-height: 1.25; font-weight: 700; text-wrap: balance; }
 .po-view .po-hero h2 a { color: #fff; }
-.po-hero-none { background: var(--card); color: var(--ink); }
-.po-hero-none h2 { margin-top: 0; font-size: 20px; }
-.po-view .po-hero-none .po-btn { margin-top: 14px; text-decoration: none; }
 .po-notice { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; background: #fff0d1; color: #4a3200; }
 .po-notice > div { flex: 1; }
 .po-notice .po-iconbtn { --c: #4a3200; }
@@ -609,7 +606,7 @@ html.po-on.po-dark { --card: #1f242b; --ink: #e9ecf0; --muted: #a6adb8; --line: 
 html.po-dark body { background: #14171c; }
 html.po-dark #stranka main, html.po-dark .po-dialog-page iframe { --ink: #26282c; --muted: #63676e; --line: #dcdee2; --soft: #f2f3f5; --card: #fff; --link: #0054a4; --blue-d: #0054a4; color: var(--ink); color-scheme: light; background: #fff; }
 html.po-dark .po-top, html.po-dark .po-dialog-head { background: #0b4a8a; }
-html.po-dark :is(.po-hero:not(.po-hero-none), .po-login) { background: #0b4a8a; }
+html.po-dark :is(.po-hero, .po-login) { background: #0b4a8a; }
 html.po-dark .po-seg { background: #2a3038; }
 html.po-dark .po-seg button[aria-pressed="true"] { background: #414b58 !important; }
 html.po-dark :is(.po-view, .po-actions) :is(select, input) { background-color: var(--card); color: var(--ink); border-color: #59626f; }
@@ -834,7 +831,11 @@ html.po-on .po-party-btns .po-party-btn:not(:first-child) { width: 44px; height:
 
 /* ---------- meniny na domovskej stránke ---------- */
 .po-col { display: grid; gap: 16px; min-width: 0; }
-.po-col > * { margin: 0 !important; }
+.po-two { margin-bottom: 16px; }
+.po-two > .po-card, .po-col > * { margin: 0 !important; }
+/* bez prihlásenej skúšky: rozvrh vľavo, meniny vedľa neho */
+.po-no-exams > .po-exams { display: none; }
+.po-no-exams > .po-col { display: contents; }
 .po-nameday { display: flex; align-items: center; gap: 16px; padding: 16px 18px; }
 .po-nameday-i { flex: none; font-size: 34px; line-height: 1; }
 .po-nameday > div { min-width: 0; }
@@ -1077,9 +1078,6 @@ globalThis.UIS2_DICT = {
   'práve teraz': ['now', 'právě teď'],
   'Deň': ['Day', 'Den'],
   'Skryť upozornenie': ['Hide notice', 'Skrýt upozornění'],
-  'Nemáš prihlásenú žiadnu skúšku': ['You are not signed up for any exam', 'Nemáš přihlášenou žádnou zkoušku'],
-  'Termíny, na ktoré sa dá prihlásiť': ['Dates you can sign up for', 'Termíny, na které se lze přihlásit'],
-  'Pozrieť termíny': ['See dates', 'Zobrazit termíny'],
   'Najbližšia skúška': ['Next exam', 'Nejbližší zkouška'],
   'Hľadať v UIS': ['Search UIS', 'Hledat v UIS'],
   'Kam chceš ísť?': ['Where do you want to go?', 'Kam chceš jít?'],
@@ -2817,16 +2815,29 @@ globalThis.UIS2_OSLAVY = (() => {
     if (!sections.length) return null;
 
     const portalDoc = load(portal);
+    // Bez prihlásenej skúšky sa okno skúšok neukáže. Pamätá sa to, aby stránka pri načítaní neposkakovala.
+    const NONE = 'uis2:bez-skusok';
+    const two = h('div', { class: 'po-two' });
+    const hideExams = (on) => { two.classList.toggle('po-no-exams', on); store.set(NONE, on ? '1' : ''); };
+    two.classList.toggle('po-no-exams', store.get(NONE) === '1');
+    const examsLoad = load(examsUrl).then((doc) => {
+      const all = parseExams(doc);
+      if (all) return all;
+      // Stránka skúšok bez tabuliek znamená, že nie sú žiadne termíny.
+      if (!$('#table_1, #table_2', doc) && /Prihlasovanie na skúšky/i.test(txt(doc.body))) return [];
+      throw new Error('štruktúra');
+    });
+    examsLoad.catch(() => two.classList.remove('po-no-exams'));
+    const fill = (box, ...kids) => { box.append(...kids.filter(Boolean)); return box; };
     return ['Domov',
       authorBar(),
       updateBox(),
       noticeBox(notes),
-      h('div', { class: 'po-two' },
-        h('section', { class: 'po-card' }, lazy(load(examsUrl).then(parseExams), (all) => {
-          if (!all) throw new Error('štruktúra');
+      fill(two,
+        h('section', { class: 'po-card po-exams' }, lazy(examsLoad, (all) => {
           const [x, ...next] = all.filter((e) => e.mine && e.when > new Date());
-          const free = all.filter((e) => !e.mine && e.ok).length;
-          if (!x) return h('div', { class: 'po-hero po-hero-none' }, h('h2', {}, 'Nemáš prihlásenú žiadnu skúšku'), h('p', {}, free ? `${t('Termíny, na ktoré sa dá prihlásiť')}: ${free}` : 'Teraz sa nedá prihlásiť na žiadny termín.'), h('a', { class: 'po-btn', href: examsUrl }, 'Pozrieť termíny'));
+          hideExams(!x);
+          if (!x) return null;
           return [
             clickable(h('div', { class: 'po-hero' },
               h('p', { class: 'po-hero-top' }, h('span', {}, 'Najbližšia skúška'), h('b', {}, untilLabel(x.when))),

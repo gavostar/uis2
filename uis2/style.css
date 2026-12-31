@@ -493,9 +493,6 @@ html.po-on .po-searchbar input { flex: 1; min-width: 0; height: 44px; margin: 0;
 .po-hero-top { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
 .po-hero h2 { margin: 10px 0 4px; font-size: 24px; line-height: 1.25; font-weight: 700; text-wrap: balance; }
 .po-view .po-hero h2 a { color: #fff; }
-.po-hero-none { background: var(--card); color: var(--ink); }
-.po-hero-none h2 { margin-top: 0; font-size: 20px; }
-.po-view .po-hero-none .po-btn { margin-top: 14px; text-decoration: none; }
 .po-notice { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; background: #fff0d1; color: #4a3200; }
 .po-notice > div { flex: 1; }
 .po-notice .po-iconbtn { --c: #4a3200; }
@@ -585,7 +582,7 @@ html.po-on.po-dark { --card: #1f242b; --ink: #e9ecf0; --muted: #a6adb8; --line: 
 html.po-dark body { background: #14171c; }
 html.po-dark #stranka main, html.po-dark .po-dialog-page iframe { --ink: #26282c; --muted: #63676e; --line: #dcdee2; --soft: #f2f3f5; --card: #fff; --link: #0054a4; --blue-d: #0054a4; color: var(--ink); color-scheme: light; background: #fff; }
 html.po-dark .po-top, html.po-dark .po-dialog-head { background: #0b4a8a; }
-html.po-dark :is(.po-hero:not(.po-hero-none), .po-login) { background: #0b4a8a; }
+html.po-dark :is(.po-hero, .po-login) { background: #0b4a8a; }
 html.po-dark .po-seg { background: #2a3038; }
 html.po-dark .po-seg button[aria-pressed="true"] { background: #414b58 !important; }
 html.po-dark :is(.po-view, .po-actions) :is(select, input) { background-color: var(--card); color: var(--ink); border-color: #59626f; }
@@ -810,7 +807,11 @@ html.po-on .po-party-btns .po-party-btn:not(:first-child) { width: 44px; height:
 
 /* ---------- meniny na domovskej stránke ---------- */
 .po-col { display: grid; gap: 16px; min-width: 0; }
-.po-col > * { margin: 0 !important; }
+.po-two { margin-bottom: 16px; }
+.po-two > .po-card, .po-col > * { margin: 0 !important; }
+/* bez prihlásenej skúšky: rozvrh vľavo, meniny vedľa neho */
+.po-no-exams > .po-exams { display: none; }
+.po-no-exams > .po-col { display: contents; }
 .po-nameday { display: flex; align-items: center; gap: 16px; padding: 16px 18px; }
 .po-nameday-i { flex: none; font-size: 34px; line-height: 1; }
 .po-nameday > div { min-width: 0; }

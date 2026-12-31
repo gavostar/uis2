@@ -1200,16 +1200,29 @@
     if (!sections.length) return null;
 
     const portalDoc = load(portal);
+    // Bez prihlásenej skúšky sa okno skúšok neukáže. Pamätá sa to, aby stránka pri načítaní neposkakovala.
+    const NONE = 'uis2:bez-skusok';
+    const two = h('div', { class: 'po-two' });
+    const hideExams = (on) => { two.classList.toggle('po-no-exams', on); store.set(NONE, on ? '1' : ''); };
+    two.classList.toggle('po-no-exams', store.get(NONE) === '1');
+    const examsLoad = load(examsUrl).then((doc) => {
+      const all = parseExams(doc);
+      if (all) return all;
+      // Stránka skúšok bez tabuliek znamená, že nie sú žiadne termíny.
+      if (!$('#table_1, #table_2', doc) && /Prihlasovanie na skúšky/i.test(txt(doc.body))) return [];
+      throw new Error('štruktúra');
+    });
+    examsLoad.catch(() => two.classList.remove('po-no-exams'));
+    const fill = (box, ...kids) => { box.append(...kids.filter(Boolean)); return box; };
     return ['Domov',
       authorBar(),
       updateBox(),
       noticeBox(notes),
-      h('div', { class: 'po-two' },
-        h('section', { class: 'po-card' }, lazy(load(examsUrl).then(parseExams), (all) => {
-          if (!all) throw new Error('štruktúra');
+      fill(two,
+        h('section', { class: 'po-card po-exams' }, lazy(examsLoad, (all) => {
           const [x, ...next] = all.filter((e) => e.mine && e.when > new Date());
-          const free = all.filter((e) => !e.mine && e.ok).length;
-          if (!x) return h('div', { class: 'po-hero po-hero-none' }, h('h2', {}, 'Nemáš prihlásenú žiadnu skúšku'), h('p', {}, free ? `${t('Termíny, na ktoré sa dá prihlásiť')}: ${free}` : 'Teraz sa nedá prihlásiť na žiadny termín.'), h('a', { class: 'po-btn', href: examsUrl }, 'Pozrieť termíny'));
+          hideExams(!x);
+          if (!x) return null;
           return [
             clickable(h('div', { class: 'po-hero' },
               h('p', { class: 'po-hero-top' }, h('span', {}, 'Najbližšia skúška'), h('b', {}, untilLabel(x.when))),
