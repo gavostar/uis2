@@ -50,7 +50,7 @@ globalThis.UIS2_DICT = {
   'Nové zobrazenie': ['New view', 'Nové zobrazení'],
   'Je tu nová verzia UIS 2': ['A new version of UIS 2 is out', 'Je tu nová verze UIS 2'],
   'Ako aktualizovať': ['How to update', 'Jak aktualizovat'],
-  'Pripomenúť zajtra': ['Remind me tomorrow', 'Připomenout zítra'],
+  'Máš verziu {a}, najnovšia je {b}.': ['You have version {a}, the latest is {b}.', 'Máš verzi {a}, nejnovější je {b}.'],
   'Zavrieť': ['Close', 'Zavřít'],
   'Späť': ['Back', 'Zpět'],
   'Otvoriť na celú stránku': ['Open as a full page', 'Otevřít na celou stránku'],

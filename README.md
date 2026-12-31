@@ -520,7 +520,7 @@ Používaš v Userscripts aj iné skripty? Aplikáciu nechaj a zmaž len súbor 
 <summary><b>Je to bezpečné?</b></summary>
 <br>
 
-UIS 2 beží len u teba v prehliadači a len na is.euba.sk. Heslo, známky ani iné údaje nikam neposiela. Raz za deň si len prečíta z GitHubu číslo najnovšej verzie. Na skúšku ťa samo neprihlási ani neodhlási, vždy sa najprv opýta. Celý kód je tu verejný.
+UIS 2 beží len u teba v prehliadači a len na is.euba.sk. Heslo, známky ani iné údaje nikam neposiela. Keď otvoríš UIS, len si prečíta z GitHubu číslo najnovšej verzie. Na skúšku ťa samo neprihlási ani neodhlási, vždy sa najprv opýta. Celý kód je tu verejný.
 
 Tampermonkey a Userscripts robia iní autori.
 

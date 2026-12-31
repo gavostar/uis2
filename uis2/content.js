@@ -1149,7 +1149,8 @@
   }
 
   /* ---------- nová verzia ----------
-   * Raz za deň sa pozrieme na číslo verzie na GitHube. Nič sa tam neposiela.
+   * Pri otvorení UIS, najviac raz za 10 minút, sa pozrieme na číslo verzie na GitHube. Nič sa tam neposiela.
+   * Upozornenie svieti, kým si človek UIS 2 neaktualizuje. Ukážka: is.euba.sk/auth/#aktualizacia
    * Tampermonkey sa aktualizuje sám, tam sa nepýtame. */
   const REPO = 'gavostar/uis2';
   const VERSION = typeof UIS2_VERSION === 'string' ? UIS2_VERSION : globalThis.chrome?.runtime?.getManifest?.().version;
@@ -1160,21 +1161,22 @@
   };
   function updateBox() {
     const slot = h('div', { class: 'po-update-slot' });
-    if (!VERSION || (typeof GM_info !== 'undefined' && GM_info?.scriptHandler === 'Tampermonkey')) return slot;
-    const today = new Date().toDateString();
-    const show = (v) => {
-      if (!/^\d+(\.\d+)+$/.test(v || '') || !newer(v, VERSION) || store.get('uis2:neskor') === `${v} ${today}`) return;
-      slot.replaceChildren(h('div', { class: 'po-alert po-notice po-update', role: 'status' },
-        h('div', {}, h('strong', {}, 'Je tu nová verzia UIS 2'),
-          h('p', {}, h('a', { href: `https://github.com/${REPO}/blob/main/AKTUALIZACIA.md`, target: '_blank', rel: 'noopener noreferrer' }, 'Ako aktualizovať'))),
-        h('button', { class: 'po-iconbtn', type: 'button', title: 'Pripomenúť zajtra', 'aria-label': 'Pripomenúť zajtra', onclick: () => { store.set('uis2:neskor', `${v} ${today}`); slot.replaceChildren(); } }, icon('close'))));
-    };
-    const [day, known] = (store.get('uis2:verzia') || '').split('|');
-    show(known);
-    if (day !== today) {
+    const show = (v) => slot.replaceChildren(h('div', { class: 'po-alert po-notice po-update', role: 'status' },
+      h('div', {}, h('strong', {}, 'Je tu nová verzia UIS 2'),
+        h('p', {}, `${t('Máš verziu {a}, najnovšia je {b}.', { a: VERSION, b: v })} `,
+          h('a', { href: `https://github.com/${REPO}/blob/main/AKTUALIZACIA.md`, target: '_blank', rel: 'noopener noreferrer' }, 'Ako aktualizovať')))));
+    if (!VERSION) return slot;
+    const preview = () => { if (location.hash === '#aktualizacia') show(VERSION.replace(/\d+$/, (n) => Number(n) + 1)); };
+    addEventListener('hashchange', preview);
+    preview();
+    if (slot.firstChild || (typeof GM_info !== 'undefined' && GM_info?.scriptHandler === 'Tampermonkey')) return slot;
+    const check = (v) => { if (/^\d+(\.\d+)+$/.test(v || '') && newer(v, VERSION)) show(v); };
+    const [when, known] = (store.get('uis2:verzia') || '').split('|');
+    check(known);
+    if (!(Math.abs(Date.now() - Number(when)) < 10 * 60000)) {
       fetch(`https://raw.githubusercontent.com/${REPO}/main/stiahnut/uis2.meta.js`, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache' })
         .then((r) => (r.ok ? r.text() : ''))
-        .then((s) => { const v = /@version\s+([\d.]+)/.exec(s)?.[1]; if (v) { store.set('uis2:verzia', `${today}|${v}`); show(v); } })
+        .then((s) => { const v = /@version\s+([\d.]+)/.exec(s)?.[1]; if (v) { store.set('uis2:verzia', `${Date.now()}|${v}`); check(v); } })
         .catch(() => { /* bez internetu sa nič nedeje */ });
     }
     return slot;
